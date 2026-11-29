@@ -176,16 +176,18 @@
       var ps = pri.reduce(function (a, b) { return a + (isFinite(b) ? b : 0); }, 0);
       var nums = pri.map(function (p, i) { return (p / ps) * lik[i]; });
       var tot = nums.reduce(function (a, b) { return a + (isFinite(b) ? b : 0); }, 0);
-      rows.forEach(function (tr, i) { tr.cells[3].textContent = fmt(nums[i], 5); tr.cells[4].textContent = tot > 0 ? fmt(nums[i] / tot, 5) : "—"; });
+      var ok = nums.every(function (v) { return isFinite(v); });
+      rows.forEach(function (tr, i) { tr.cells[3].textContent = isFinite(nums[i]) ? fmt(nums[i], 5) : "—"; tr.cells[4].textContent = ok && tot > 0 ? fmt(nums[i] / tot, 5) : "—"; });
       tfoot.innerHTML = '<tr class="total"><td>Total</td><td>' + fmt(ps, 4) + '</td><td>—</td><td class="num">' + fmt(tot, 5) + '</td><td class="num">1</td></tr>';
       var best = 0; nums.forEach(function (v, i) { if (v > nums[best]) best = i; });
+      if (!ok || !(tot > 0)) { tfoot.innerHTML = '<tr class="total"><td>Total</td><td>' + (isFinite(ps) ? fmt(ps, 4) : "—") + '</td><td>—</td><td class="num">—</td><td class="num">—</td></tr>'; out.innerHTML = "Preencha prior e likelihood de todas as linhas (números ou frações como 1/6). A soma dos numeradores precisa ser maior que 0."; w._post = null; return; }
       out.innerHTML = "Total do numerador = P(D) = <b>" + fmt(tot, 5) + "</b> (prior predictive dos dados). MAP: <b>" + rows[best].querySelector("input").value + "</b>.";
       w._post = nums.map(function (v) { return v / tot; });
     }
     tb.addEventListener("input", calc);
     add.onclick = function () { addRow(["H" + (tbody.rows.length + 1), "1", "0.5"]); calc(); };
     rem.onclick = function () { if (tbody.rows.length > 1) tbody.deleteRow(-1); calc(); };
-    seq.onclick = function () { var rows = tbody.rows; for (var i = 0; i < rows.length; i++) rows[i].querySelectorAll("input")[1].value = (+w._post[i].toFixed(6)); calc(); };
+    seq.onclick = function () { if (!w._post) return; var rows = tbody.rows; for (var i = 0; i < rows.length; i++) rows[i].querySelectorAll("input")[1].value = (+w._post[i].toFixed(6)); calc(); };
     calc();
   }
 
