@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estatística (P2) de Probabilidade e Estatística: inferência bayesiana, MLE, intervalos de confiança e testes de hipótese, com exemplos resolvidos.">
+<title>Formulário Lista 3 · Probest P2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23176b87'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='serif'>θ</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body class="s4">
+<header class="site-header"><a class="brand" href="index.html">Probest P2 · Estatística</a><span class="header-actions"><a class="switch" href="../index.html">↔ Trocar matéria</a><button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">◐ tema</button></span></header>
+<div class="page-wrap">
+<nav class="site-nav" aria-label="Seções"><details ><summary>Seções do site</summary><ol start="0"><li><a href="index.html">Início e roteiro</a></li><li><a href="01-amostras.html">Da probabilidade à estatística</a></li><li><a href="02-bayes-discreto.html">Bayes com hipóteses discretas</a></li><li><a href="03-preditiva-odds.html">Probabilidade preditiva e odds</a></li><li><a href="04-bayes-continuo.html">Priors contínuas e conjugadas</a></li><li><a href="05-map-priors.html">MAP, escolha de priors, MAP × MLE</a></li><li><a href="06-mle.html">Máxima verossimilhança (MLE)</a></li><li><a href="07-intervalos.html">Intervalos de confiança</a></li><li><a href="08-nhst.html">Testes de hipótese: fundamentos</a></li><li><a href="09-testes.html">Catálogo de testes (z, t, χ², F)</a></li><li><a href="10-razao-verossimilhanca.html">Teste da razão de verossimilhança</a></li><li><a href="11-freq-bayes-regressao.html">Frequentista × Bayesiano, bootstrap, regressão</a></li><li><a href="12-exercicios.html">Exercícios de treino (com solução)</a></li><li><a href="13-formulario.html">Formulário + tabelas interativas</a></li><li><a href="14-mapa-listas.html">Mapa das listas, checklist e fontes</a></li><li><a href="15-materiais-mit.html">Materiais: resumos das aulas do MIT</a></li><li><a href="16-formulario-mle.html">Formulário da Lista MLE (consulta rápida)</a></li><li><a href="17-testes-bayesianos.html">Testes bayesianos: fator de Bayes e teste MAP</a></li><li><a href="18-regressao.html">Regressão: inferência, múltipla e logística</a></li><li><a href="19-formulario-lista3.html" aria-current="page">Formulário da Lista 3 (consulta rápida)</a></li></ol></details></nav>
+<main class="content">
+<span class="eyebrow">Extra · Consulta rápida</span>
+<h1>Formulário da Lista 3</h1>
+<p class="lead">Tudo o que você precisa para resolver a Lista 3 (inferência bayesiana), organizado pelos quatro tipos de questão da lista: prior/likelihood discreta ou contínua. As respostas <b>não</b> estão aqui de propósito; cada bloco aponta para a seção do site com a explicação completa e um exemplo resolvido parecido.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Questão</th><th>Prior</th><th>Likelihood</th><th>Ferramenta</th><th>Bloco</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>discreta (proporção $a:b:c:\dots$)</td><td>discreta</td><td>tabela bayesiana + preditiva</td><td><a href="#q1">1</a></td></tr>
+<tr><td>Q2</td><td>Beta (contínua)</td><td>Binomial (discreta)</td><td>conjugada Beta-Binomial</td><td><a href="#q2">2</a></td></tr>
+<tr><td>Q3</td><td>discreta (2 valores)</td><td>Uniforme (contínua)</td><td>tabela com densidade</td><td><a href="#q3">3</a></td></tr>
+<tr><td>Q4</td><td>Normal (contínua)</td><td>Normal (contínua)</td><td>conjugada Normal-Normal</td><td><a href="#q4">4</a></td></tr>
+</tbody></table></div>
+
+<h2 id="base">0. Base comum: Bayes em uma linha</h2>
+$$\underbrace{P(H\mid D)}_{\text{posterior}}=\frac{\overbrace{P(D\mid H)}^{\text{likelihood}}\;\overbrace{P(H)}^{\text{prior}}}{\underbrace{P(D)}_{\text{total da coluna numerador}}}\qquad\text{ou}\qquad \text{posterior}\ \propto\ \text{likelihood}\times\text{prior}.$$
+<ul>
+<li><b>Posterior</b> é sobre as <b>hipóteses</b> ($\theta$). <b>Preditiva</b> é sobre o <b>próximo dado</b> ($x_{\text{novo}}$). Não confunda.</li>
+<li><b>MAP</b> = valor de $\theta$ com a maior posterior. Para achar o MAP basta comparar os <b>numeradores</b> (o denominador é igual para todos).</li>
+<li>Dados independentes dada a hipótese: $P(x_1,x_2\mid H)=P(x_1\mid H)\,P(x_2\mid H)$. Atualizar de uma vez ou um dado por vez dá o mesmo resultado (<a href="02-bayes-discreto.html#sequencial">2.4</a>).</li>
+</ul>
+
+<h2 id="q1">1. Prior discreta + likelihood discreta (Q1)</h2>
+<h3>Tabela bayesiana</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Hipótese $H_i$</th><th class="num">Prior $P(H_i)$</th><th class="num">Likelihood $P(D\mid H_i)$</th><th class="num">Numerador = prior × likelihood</th><th class="num">Posterior = numerador / total</th></tr></thead>
+<tbody>
+<tr><td>$H_1$</td><td class="num">$p_1$</td><td class="num">$\ell_1$</td><td class="num">$p_1\ell_1$</td><td class="num">$p_1\ell_1/T$</td></tr>
+<tr><td>$\vdots$</td><td class="num">$\vdots$</td><td class="num">$\vdots$</td><td class="num">$\vdots$</td><td class="num">$\vdots$</td></tr>
+<tr class="total"><td>Total</td><td class="num">1</td><td class="num">(não soma 1)</td><td class="num">$T=P(D)$</td><td class="num">1</td></tr>
+</tbody></table></div>
+<p>Passo a passo e exemplo: <a href="02-bayes-discreto.html#tabela">2.2</a> e <a href="02-bayes-discreto.html#roletas">2.3</a>.</p>
+
+<div class="grid2">
+<div class="card"><h3>Prior dada em proporção</h3>
+<p>Proporção $r_1:r_2:\dots:r_k$ ⟹ $P(H_i)=\dfrac{r_i}{r_1+r_2+\dots+r_k}$.</p>
+<p>Ex. (não é o da lista): $3:1:4$ dá $\frac38,\ \frac18,\ \frac48$.</p>
+<p>Atalho: dá para usar os $r_i$ direto na coluna prior; o fator comum se cancela na hora de normalizar.</p></div>
+<div class="card"><h3>Likelihood de um dado de $n$ lados</h3>
+<p>Um lançamento: $P(x\mid n)=\begin{cases}\frac1n,&1\le x\le n\\0,&x\gt n\end{cases}$</p>
+<p>$m$ lançamentos independentes, todos $\le n$: $P(x_1,\dots,x_m\mid n)=\left(\frac1n\right)^m$. Se algum $x_j\gt n$, a likelihood é <b>0</b> (hipótese eliminada).</p></div>
+</div>
+
+<h3 id="q1-pred">Posterior predictive (próximo lançamento)</h3>
+$$P(x_{\text{novo}}\mid D)=\sum_i P(x_{\text{novo}}\mid H_i)\,P(H_i\mid D).$$
+<ol class="steps">
+<li>Pegue a coluna <b>posterior</b> da tabela (não a prior).</li>
+<li>Acrescente a coluna $P(x_{\text{novo}}\mid H_i)$: $\frac1{n_i}$ se o dado $n_i$ consegue gerar $x_{\text{novo}}$, senão $0$.</li>
+<li>Multiplique linha a linha e some.</li>
+</ol>
+<ul>
+<li>Um valor que <b>só alguns dados</b> conseguem gerar recebe contribuição só dessas linhas (as outras entram com 0).</li>
+<li>A preditiva só é 0 se <b>nenhuma</b> hipótese com posterior positiva gera o valor.</li>
+<li>Prior predictive (antes dos dados) é a mesma soma com a coluna prior: <a href="03-preditiva-odds.html#prior-pred">3.1</a>.</li>
+</ul>
+<p>Exemplo resolvido com roletas: <a href="03-preditiva-odds.html#post-pred">3.2</a> (Exemplo 3.2) e <a href="03-preditiva-odds.html#pmf-pred">3.3</a>. Calculadora de tabela: <a href="02-bayes-discreto.html#calc">2.6</a>.</p>
+
+<h2 id="q2">2. Prior Beta + dados Binomiais (Q2)</h2>
+<div class="grid2">
+<div class="card"><h3>Beta$(a,b)$, $\theta\in[0,1]$</h3>
+<p>$f(\theta)=\dfrac{(a+b-1)!}{(a-1)!\,(b-1)!}\,\theta^{a-1}(1-\theta)^{b-1}$</p>
+<p>Média $\dfrac{a}{a+b}$ · Moda (MAP) $\dfrac{a-1}{a+b-2}$ ($a,b\gt1$)</p>
+<p>Em geral a constante é $\frac{1}{B(a,b)}$, com $B(a,b)=\frac{(a-1)!\,(b-1)!}{(a+b-1)!}$ para inteiros.</p></div>
+<div class="card"><h3>pmf dos dados dado $\theta$</h3>
+<p>$n$ pessoas independentes, cada uma "sucesso" com probabilidade $\theta$ ⟹ $X\mid\theta\sim\text{Bin}(n,\theta)$:</p>
+<p>$p(x\mid\theta)=\binom{n}{x}\theta^{x}(1-\theta)^{n-x},\quad x=0,1,\dots,n.$</p>
+<p>Diga quem é $n$, o que é "sucesso" e os valores possíveis de $x$.</p></div>
+<div class="card"><h3>Atualização (conjugada)</h3>
+<p>$\text{Beta}(a,b)\ \xrightarrow{\ x\text{ sucessos em }n\ }\ \text{Beta}(a+x,\ b+n-x)$</p>
+<p>Sucessos somam em $a$; <b>fracassos</b> ($n-x$, não $n$) somam em $b$.</p>
+<p>Posterior com constante: $f(\theta\mid x)=\frac{(A+B-1)!}{(A-1)!(B-1)!}\theta^{A-1}(1-\theta)^{B-1}$.</p></div>
+<div class="card"><h3>MAP e outras estimativas</h3>
+<p>Posterior Beta$(A,B)$:</p>
+<p>MAP $=\dfrac{A-1}{A+B-2}$ · Média $=\dfrac{A}{A+B}$ · MLE $=\dfrac{x}{n}$</p>
+<p>O MAP fica entre a moda da prior e o MLE.</p></div>
+</div>
+<p>Explicação e exemplo: <a href="04-bayes-continuo.html#betabin">4.3</a> (Exemplo 4.1, com pmf, posterior e MAP) e <a href="05-map-priors.html#formulas">5.2</a>. Explorador interativo da Beta na mesma seção 4.3.</p>
+
+<h3 id="q2-pred">Posterior predictive de uma nova amostra de $m$ pessoas</h3>
+<p>Com posterior $\theta\sim\text{Beta}(A,B)$, o número $K'$ de sucessos na nova amostra tem distribuição <b>Beta-Binomial</b>:</p>
+$$P(K'=j)=\int_0^1\binom mj\theta^j(1-\theta)^{m-j}f(\theta\mid x)\,d\theta=\binom{m}{j}\frac{B(A+j,\ B+m-j)}{B(A,B)},\qquad j=0,\dots,m.$$
+<p>Com inteiros, usando $B(a,b)=\frac{(a-1)!\,(b-1)!}{(a+b-1)!}$:</p>
+$$P(K'=j)=\binom{m}{j}\cdot\frac{(A+B-1)!}{(A-1)!\,(B-1)!}\cdot\frac{(A+j-1)!\,(B+m-j-1)!}{(A+B+m-1)!}.$$
+<ul>
+<li><b>"Maioria"</b> em $m$ pessoas = <b>mais da metade</b>: em $m=10$, $j\ge6$ (5 é empate, não é maioria).</li>
+<li>$P(\text{maioria})=\sum_{j\gt m/2}P(K'=j)=1-\sum_{j\le m/2}P(K'=j)$. Escolha o lado com menos termos.</li>
+<li><b>Não</b> plugue a média: $\sum\binom mj\bar\theta^j(1-\bar\theta)^{m-j}$ ignora a incerteza sobre $\theta$ e dá outro número (<a href="04-bayes-continuo.html#pred-beta">4.4</a>, "Atenção").</li>
+<li>Integral que resolve a normalização: $\displaystyle\int_0^1\theta^{p}(1-\theta)^{q}\,d\theta=\frac{p!\,q!}{(p+q+1)!}$ (<a href="04-bayes-continuo.html#integrais">4.2</a>).</li>
+<li>Só o próximo ensaio: $P(\text{sucesso})=\frac{A}{A+B}$. Para alguns ensaios dá para encadear: cada sucesso imaginado soma 1 em $A$, cada fracasso soma 1 em $B$ (Exemplo 4.2).</li>
+</ul>
+<div class="box tip"><span class="box-title">Organizando a conta da "maioria"</span>
+<p>Monte uma tabelinha com $j$, $\binom{m}{j}$, $(A+j-1)!\,(B+m-j-1)!$ e o produto. O fator $\frac{(A+B-1)!}{(A-1)!(B-1)!\,(A+B+m-1)!}$ é comum a todas as linhas: multiplique só no final. Conferência: a soma de $j=0$ até $m$ dá 1.</p></div>
+
+<h2 id="q3">3. Prior discreta + likelihood contínua (Q3)</h2>
+<p>A tabela é a mesma do bloco 1, mas a coluna likelihood usa a <b>densidade</b> no valor observado (o $dx$ se cancela).</p>
+<div class="grid2">
+<div class="card"><h3>Likelihood Uniforme$[0,\theta]$</h3>
+<p>$f(x\mid\theta)=\begin{cases}\frac1\theta,&0\le x\le\theta\\0,&x\gt\theta\end{cases}$</p>
+<p>Se o dado passa de $\theta$, aquela hipótese fica com likelihood <b>0</b>.</p>
+<p>Entre as hipóteses que sobram, $\frac1\theta$ favorece o <b>menor</b> $\theta$ compatível.</p></div>
+<div class="card"><h3>Unidades</h3>
+<p>Ponha dado e $\theta$ na mesma unidade <b>antes</b> de comparar $x\le\theta$.</p>
+<p>$1\text{ h}=60\text{ min}$ ⟹ $t$ min $=\frac{t}{60}$ h (ex.: 15 min $=\frac14$ h; 20 min $=\frac13$ h).</p>
+<p>A likelihood $\frac1\theta$ muda com a unidade, mas a posterior e o MAP não.</p></div>
+<div class="card"><h3>Prior com "mesma probabilidade"</h3>
+<p>$k$ valores igualmente prováveis ⟹ prior $\frac1k$ cada.</p>
+<p>Prior uniforme ⟹ o MAP é o $\theta$ de maior likelihood (MAP = MLE, <a href="05-map-priors.html#map-mle">5.5</a>).</p></div>
+<div class="card"><h3>Segundo dado (atualização sequencial)</h3>
+<p>Use a <b>posterior</b> do primeiro dado como prior e multiplique pela likelihood do novo dado, <i>ou</i> faça tudo de uma vez:</p>
+<p>$f(x_1,x_2\mid\theta)=f(x_1\mid\theta)\,f(x_2\mid\theta)=\frac{1}{\theta^2}$ se $\max(x_1,x_2)\le\theta$, senão $0$.</p></div>
+</div>
+<p>Exemplos resolvidos: <a href="04-bayes-continuo.html#disc-cont">4.5</a> (Exemplo 4.4, ônibus com espera Uniforme e o caso em que o segundo dado elimina hipóteses) e <a href="04-bayes-continuo.html#unif-cont">Exemplo 4.4b</a> (a mesma ideia com prior contínua).</p>
+<div class="box warn"><span class="box-title">Se só uma hipótese sobrevive</span><p>Quando o dado elimina todas as outras, a posterior dela vira 1 e ela é o MAP, não importa a prior.</p></div>
+
+<h2 id="q4">4. Prior Normal + medições Normais (Q4)</h2>
+<p>Modelo: $x_1,\dots,x_n\mid\theta\sim N(\theta,\sigma^2)$ com $\sigma^2$ <b>conhecido</b> (erro do instrumento) e prior $\theta\sim N(\mu_{\text{prior}},\sigma^2_{\text{prior}})$.</p>
+<div class="box def"><span class="box-title">Fórmulas de atualização</span>
+$$a=\frac{1}{\sigma^2_{\text{prior}}},\qquad b=\frac{n}{\sigma^2},\qquad \mu_{\text{post}}=\frac{a\,\mu_{\text{prior}}+b\,\bar x}{a+b},\qquad \sigma^2_{\text{post}}=\frac{1}{a+b}.$$
+<p>Posterior: $\theta\mid x\sim N(\mu_{\text{post}},\sigma^2_{\text{post}})$. Com uma medição, $n=1$ e $\bar x=x$. MAP = média = $\mu_{\text{post}}$.</p></div>
+<div class="grid2">
+<div class="card"><h3>Leitura das fórmulas</h3>
+<p>$a$ e $b$ são <b>precisões</b> (1/variância): se somam.</p>
+<p>$\mu_{\text{post}}$ é média ponderada entre $\mu_{\text{prior}}$ e $\bar x$. Instrumento preciso ($\sigma^2$ pequeno) ⟹ $b\gg a$ ⟹ $\mu_{\text{post}}$ quase igual a $\bar x$.</p>
+<p>$\sigma^2_{\text{post}}$ <b>não depende</b> dos valores medidos, só de $n$.</p></div>
+<div class="card"><h3>Quantas medições?</h3>
+<p>$\sigma^2_{\text{post}}\lt v\iff\dfrac{1}{a+n/\sigma^2}\lt v\iff a+\dfrac{n}{\sigma^2}\gt\dfrac1v$</p>
+<p>$\iff n\gt\sigma^2\left(\dfrac1v-a\right)$.</p>
+<p>Arredonde <b>para cima</b>. Se a desigualdade for estrita e der inteiro exato, some 1.</p></div>
+<div class="card"><h3>Potências de 10</h3>
+<p>$\frac{1}{10^{-k}}=10^{k}$ · $10^{a}\cdot10^{b}=10^{a+b}$ · $\frac{10^a}{10^b}=10^{a-b}$</p>
+<p>Ex.: $\frac{n}{10^{-2}}=100\,n$; $\frac{1}{10^{-3}}=1000$.</p></div>
+<div class="card"><h3>Cuidados</h3>
+<p>Use <b>variâncias</b> (não desvios-padrão) em $a$ e $b$. Se o enunciado der desvio $s$, a variância é $s^2$.</p>
+<p>"Erro com média 0 e variância $\sigma^2$" ⟹ $x\mid\theta\sim N(\theta,\sigma^2)$.</p>
+<p>"Número <b>total</b> de medições" conta todas, inclusive a primeira.</p></div>
+</div>
+<p>Explicação e exemplo com as mesmas perguntas (posterior e nº de leituras): <a href="04-bayes-continuo.html#normal">4.6</a> (Exemplo 4.5, passos 1–3 e 5). Calculadora Normal-Normal na mesma seção.</p>
+
+<h2 id="algebra">Álgebra útil</h2>
+<div class="grid2">
+<div class="card"><h3>Frações</h3>
+<p>Normalizar: divida cada numerador pelo total. Com frações, tire o MMC antes de somar.</p>
+<p>Fator comum em todos os numeradores pode ser cancelado antes de normalizar.</p>
+<p>Respostas podem ficar em <b>fração</b> (na P1 era aceito).</p></div>
+<div class="card"><h3>Fatoriais e binomiais</h3>
+<p>$\binom{m}{j}=\frac{m!}{j!\,(m-j)!}$ · $\binom{m}{j}=\binom{m}{m-j}$</p>
+<p>$\frac{(k+1)!}{k!}=k+1$ · $0!=1$ · $\Gamma(k)=(k-1)!$</p>
+<p>$\binom{10}{0..5}=1,10,45,120,210,252$</p></div>
+</div>
+
+<h2 id="conferir">Conferências rápidas</h2>
+<ul>
+<li>☐ A prior soma 1? Converti a proporção dividindo pela soma?</li>
+<li>☐ Hipóteses impossíveis (dado maior que o máximo) receberam likelihood <b>0</b>?</li>
+<li>☐ A posterior soma 1?</li>
+<li>☐ Na preditiva, usei a coluna <b>posterior</b> e $P(x_{\text{novo}}\mid H)$ correto para cada linha?</li>
+<li>☐ Na Beta, somei <b>fracassos</b> em $b$? O MAP ficou entre a moda da prior e $x/n$?</li>
+<li>☐ "Maioria" de 10 começa em 6?</li>
+<li>☐ Converti minutos para horas antes de testar $x\le\theta$?</li>
+<li>☐ Na Normal-Normal usei variâncias, e arredondei $n$ para cima?</li>
+</ul>
+<p class="kbd-hint">Treine antes com os exercícios 1, 2, 4, 6 e 7 da <a href="12-exercicios.html">seção 12</a>. Mapa da lista: <a href="14-mapa-listas.html#l03">14.1</a>. Gabarito oficial para conferir depois: <a href="https://drive.google.com/file/d/1I4lbSd4OxuYgQ9DyE_h3WLB8p5n2wwgx/view" target="_blank" rel="noopener">lista3-gabarito.pdf</a>.</p>
+
+<div class="mit-links"><span>PDFs desta página (Drive):</span><a href="https://drive.google.com/file/d/1-IfPV-srvMrLhYy4SMKkywMwIcA2ibZs/view" target="_blank" rel="noopener" title="MIT 11 · Bayesian Updating: Discrete Priors">M11</a><a href="https://drive.google.com/file/d/1Kpa0gQzUJ63kKbU5iG_hxIhTMJn6rWCV/view" target="_blank" rel="noopener" title="MIT 12 · Probabilistic Prediction; Odds">M12</a><a href="https://drive.google.com/file/d/1JZzKI6Iad26Wgm2oNSGRJQ4Eex-6gPiP/view" target="_blank" rel="noopener" title="MIT 13 · Continuous Priors">M13</a><a href="https://drive.google.com/file/d/1nkNUeimH00v3suIbVcsD3XPl-17bW-TV/view" target="_blank" rel="noopener" title="MIT 15 · Conjugate Priors: Beta and Normal">M15</a><a href="https://drive.google.com/file/d/1Nb8V3KKsByciabbw_dcDfaQ2bYXCVeQm/view" target="_blank" rel="noopener" title="Lista 3">L03</a><a href="15-materiais-mit.html">resumos das aulas →</a></div>
+<div class="pager"><a href="18-regressao.html">← Regressão: inferência, múltipla e logística</a><span></span></div>
+</main>
+</div>
+</body>
+</html>
