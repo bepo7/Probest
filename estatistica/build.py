@@ -30,6 +30,7 @@ PAGES = [
     ("17-testes-bayesianos.html", "Testes bayesianos: fator de Bayes e teste MAP", "Testes bayesianos", "s3", ["CFB", "CBT", "B1"]),
     ("18-regressao.html", "Regressão: inferência, múltipla e logística", "Regressão", "s11", ["CRL", "M26"]),
     ("19-formulario-lista3.html", "Formulário da Lista 3 (consulta rápida)", "Formulário Lista 3", "s4", ["M11", "M12", "M13", "M15", "L03"]),
+    ("20-revisao-guiada.html", "Revisão guiada: resumo + questão resolvida", "Revisão guiada", "s12", ["P2", "L03", "LMLE", "L04", "L05"]),
 ]
 
 # Arquivos da pasta pública da disciplina no Google Drive (código → (id, descrição curta))

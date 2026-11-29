@@ -1,0 +1,389 @@
+<span class="eyebrow">Seção 20 · Revisão para a P2</span>
+<h1>Revisão guiada: resumo + questão resolvida</h1>
+<p class="lead">Os 13 tipos de questão que aparecem nas listas (3, MLE, 4 e 5) e na prova antiga. Para cada um: um <b>resumo curto</b> do que você precisa saber, uma <b>questão no estilo da prova</b> (com números novos) e a <b>resolução passo a passo</b>. Leia o resumo, tente a questão no papel, confira no campo "Sua resposta" e só então abra a resolução.</p>
+
+<div class="toc"><strong>Tópicos</strong><ol>
+<li><a href="#t1">Tabela bayesiana, preditivas e MAP</a> · L03 Q1, P2 Q1</li>
+<li><a href="#t2">Beta-Binomial: posterior, MAP e preditiva</a> · L03 Q2, P2 Q4</li>
+<li><a href="#t3">Prior discreta com likelihood Uniforme</a> · L03 Q3</li>
+<li><a href="#t4">Normal-Normal e número de medições</a> · L03 Q4</li>
+<li><a href="#t5">Odds, fator de Bayes e odds preditivas</a> · L04 (PSet 7)</li>
+<li><a href="#t6">Máxima verossimilhança (MLE)</a> · Lista MLE</li>
+<li><a href="#t7">Intervalos de confiança (z, proporção, t, χ²)</a> · L05 (8.3.4)</li>
+<li><a href="#t8">Teste z: limiar, potência e tamanho de amostra</a> · L04 (PSet 8), L05</li>
+<li><a href="#t9">Teste com distribuição discreta</a> · L05 (8.4.6)</li>
+<li><a href="#t10">t de duas amostras (variâncias iguais)</a> · P2 Q3</li>
+<li><a href="#t11">Razão de verossimilhança generalizada (GLRT)</a> · P2 Q2</li>
+<li><a href="#t12">χ² de aderência com parâmetro estimado</a> · L04 (MEX2 20)</li>
+<li><a href="#t13">Conceitos (verdadeiro ou falso)</a> · P2 Q4</li>
+</ol></div>
+
+<div class="box tip"><span class="box-title">Como usar esta seção</span>
+<ul>
+<li>Faça um tópico por vez: resumo → questão no papel → resposta no campo → resolução.</li>
+<li>Errou? Volte à seção indicada em "Aprofunde" e refaça a questão no dia seguinte sem olhar.</li>
+<li>Depois de cada tópico, resolva a questão correspondente da lista (indicada no índice acima).</li>
+</ul></div>
+
+<!-- ===================================================== T1 -->
+<h2 id="t1">1. Tabela bayesiana, preditivas e MAP</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li><b>Colunas:</b> hipótese · prior · likelihood $P(D\mid H)$ · numerador = prior × likelihood · posterior = numerador / total.</li>
+<li>O <b>total do numerador</b> é $P(D)$, a <b>prior predictive</b> do dado observado.</li>
+<li><b>MAP</b> = hipótese com a maior posterior (basta olhar o maior numerador).</li>
+<li><b>Posterior predictive</b> do próximo resultado: $P(x_{\text{novo}}\mid D)=\sum_i P(x_{\text{novo}}\mid H_i)\,P(H_i\mid D)$, usando a coluna <b>posterior</b>.</li>
+<li>Prior em quantidades (ex.: "3 dados de 6 faces, 2 de 9…"): prior = quantidade / total de objetos.</li>
+</ul></div>
+<div class="exercise"><span class="tag">tabela</span><span class="tag">preditiva</span>
+<p><b>Questão 1.</b> Uma caixa tem 2 dados de 4 faces, 5 dados de 6 faces e 3 dados de 10 faces. Um dado é sorteado e lançado uma vez; o resultado é <b>3</b>. Seja $\theta$ o número de faces do dado sorteado.</p>
+<p>(a) Monte a tabela bayesiana. (b) Qual a prior predictive de $x_1=3$? (c) Qual o MAP de $\theta$? (d) Qual a posterior predictive de o próximo lançamento (mesmo dado) dar <b>5</b>?</p>
+<span class="ans" data-label="(a) P(θ=6 | x₁=3)" data-answer="25/49" data-tol="0.002"></span><span class="ans" data-label="(b) prior predictive P(x₁=3)" data-answer="49/300" data-tol="0.002"></span><span class="ans" data-label="(d) P(x₂=5 | x₁=3)" data-answer="76/735" data-tol="0.002"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>Prior.</b> São $2+5+3=10$ dados, então $P(4)=\frac{2}{10}$, $P(6)=\frac{5}{10}$, $P(10)=\frac{3}{10}$.</li>
+<li><b>Likelihood.</b> Um dado de $n$ faces dá 3 com probabilidade $\frac1n$ (todos os três dados têm a face 3): $\frac14,\ \frac16,\ \frac1{10}$.</li>
+<li><b>Numerador</b> = prior × likelihood. Pondo tudo sobre 300 para facilitar: $\frac{2}{10}\cdot\frac14=\frac{15}{300}$, $\ \frac{5}{10}\cdot\frac16=\frac{25}{300}$, $\ \frac{3}{10}\cdot\frac1{10}=\frac{9}{300}$.</li>
+<li><b>Total</b> $=\frac{15+25+9}{300}=\frac{49}{300}\approx0{,}163$. Isso já responde (b): é a prior predictive $P(x_1=3)$.</li>
+<li><b>Posterior</b> = numerador / total: o 300 cancela e sobra $\frac{15}{49},\ \frac{25}{49},\ \frac{9}{49}$.
+<table><thead><tr><th>$\theta$</th><th class="num">Prior</th><th class="num">Likelihood</th><th class="num">Numerador</th><th class="num">Posterior</th></tr></thead><tbody>
+<tr><td>4</td><td class="num">2/10</td><td class="num">1/4</td><td class="num">15/300</td><td class="num">15/49 ≈ 0,306</td></tr>
+<tr><td>6</td><td class="num">5/10</td><td class="num">1/6</td><td class="num">25/300</td><td class="num">25/49 ≈ 0,510</td></tr>
+<tr><td>10</td><td class="num">3/10</td><td class="num">1/10</td><td class="num">9/300</td><td class="num">9/49 ≈ 0,184</td></tr>
+<tr class="total"><td>Total</td><td class="num">1</td><td></td><td class="num">49/300</td><td class="num">1</td></tr></tbody></table></li>
+<li><b>MAP</b> (c): a maior posterior é a do dado de <b>6 faces</b>, $\hat\theta_{\text{MAP}}=6$.</li>
+<li><b>Posterior predictive</b> (d): o dado de 4 faces não gera 5 (contribui 0).
+$$P(x_2=5\mid x_1=3)=\tfrac{15}{49}\cdot0+\tfrac{25}{49}\cdot\tfrac16+\tfrac{9}{49}\cdot\tfrac1{10}=\tfrac{25}{294}+\tfrac{9}{490}=\tfrac{125+27}{1470}=\tfrac{76}{735}\approx0{,}103.$$</li>
+</ol>
+<div class="box warn"><span class="box-title">Erro comum (visto na prova antiga)</span><p>Responder a preditiva "contando faces" (ex.: dados que têm a face 5 dividido pelo total de faces) ignora a tabela. A preditiva <b>sempre</b> pondera $P(x_{\text{novo}}\mid H)$ pela <b>posterior</b> de cada hipótese.</p></div>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="02-bayes-discreto.html#tabela">2.2</a>, <a href="03-preditiva-odds.html#prior-pred">3.1</a>, <a href="03-preditiva-odds.html#post-pred">3.2</a>.</p>
+
+<!-- ===================================================== T2 -->
+<h2 id="t2">2. Beta-Binomial: posterior, MAP e preditiva</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>Dados: $k$ sucessos em $n$ ⟹ pmf $p(k\mid\theta)=\binom nk\theta^k(1-\theta)^{n-k}$, $k=0,\dots,n$.</li>
+<li><b>Atualização:</b> Beta$(a,b)$ ⟶ Beta$(a+k,\ b+n-k)$ (sucessos em $a$, <b>fracassos</b> em $b$).</li>
+<li>Beta$(A,B)$: MAP $=\frac{A-1}{A+B-2}$, média $=\frac{A}{A+B}$.</li>
+<li><b>Preditiva</b> de vários ensaios: encadeie. Cada sucesso imaginado soma 1 em $A$, cada fracasso soma 1 em $B$; multiplique as frações e conte as ordens com $\binom mj$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">conjugada</span><span class="tag">preditiva</span>
+<p><b>Questão 2.</b> Uma loja quer estimar a fração $\theta$ de clientes que preferem o plano anual. A prior é Beta$(2,3)$. Numa amostra de 8 clientes, <b>5</b> preferem o plano anual.</p>
+<p>(a) Qual a pmf do número $X$ de clientes da amostra que preferem o plano anual? (b) Qual a posterior? (c) Qual o MAP e a média posterior? (d) Serão entrevistados mais 4 clientes. Qual a posterior predictive de a <b>maioria</b> deles preferir o plano anual?</p>
+<span class="ans" data-label="(c) MAP" data-answer="6/11" data-tol="0.002"></span><span class="ans" data-label="(d) P(maioria dos 4)" data-answer="51/130" data-tol="0.002"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>pmf (a).</b> Cada cliente prefere (sucesso) com probabilidade $\theta$, de forma independente, então $X\mid\theta\sim\text{Bin}(8,\theta)$: $p(x\mid\theta)=\binom8x\theta^x(1-\theta)^{8-x}$, $x=0,1,\dots,8$.</li>
+<li><b>Posterior (b).</b> $k=5$ sucessos e $n-k=3$ fracassos: Beta$(2+5,\ 3+3)=$ <b>Beta$(7,6)$</b>. Conferindo pela forma: $\theta^5(1-\theta)^3\cdot\theta^{1}(1-\theta)^{2}=\theta^{6}(1-\theta)^{5}$, isto é, $A-1=6$, $B-1=5$.</li>
+<li><b>MAP e média (c).</b> MAP $=\frac{7-1}{7+6-2}=\frac{6}{11}\approx0{,}545$. Média $=\frac{7}{13}\approx0{,}538$. (O MLE seria $\frac58=0{,}625$: a prior puxou para baixo.)</li>
+<li><b>O que é "maioria" (d).</b> Em 4 clientes, maioria é <b>3 ou 4</b> (2 é empate).</li>
+<li><b>4 sucessos.</b> Começa em Beta$(7,6)$, total $13$; a cada sucesso $A$ e o total sobem 1:
+$$P(4)=\tfrac{7}{13}\cdot\tfrac{8}{14}\cdot\tfrac{9}{15}\cdot\tfrac{10}{16}=\tfrac{5040}{43680}=\tfrac{3}{26}\approx0{,}115.$$</li>
+<li><b>3 sucessos e 1 fracasso.</b> Uma ordem (S,S,S,F): $\frac{7}{13}\cdot\frac{8}{14}\cdot\frac{9}{15}\cdot\frac{6}{16}=\frac{3024}{43680}$. Há $\binom43=4$ ordens, todas com a mesma probabilidade:
+$$P(3)=4\cdot\tfrac{3024}{43680}=\tfrac{12096}{43680}=\tfrac{18}{65}\approx0{,}277.$$</li>
+<li><b>Resposta:</b> $P(\text{maioria})=\frac{3}{26}+\frac{18}{65}=\frac{15+36}{130}=\frac{51}{130}\approx0{,}392$.</li>
+</ol>
+<div class="box warn"><span class="box-title">Não plugue a média</span><p>$\binom43(0{,}538)^3(0{,}462)+(0{,}538)^4\approx0{,}372$ é <b>errado</b>: trata $\theta$ como conhecido. A preditiva certa (0,392) leva em conta a incerteza sobre $\theta$.</p></div>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="04-bayes-continuo.html#betabin">4.3</a>, <a href="04-bayes-continuo.html#pred-beta">4.4</a>, <a href="05-map-priors.html#formulas">5.2</a>.</p>
+
+<!-- ===================================================== T3 -->
+<h2 id="t3">3. Prior discreta com likelihood Uniforme</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>Mesma tabela do tópico 1, mas a likelihood é a <b>densidade</b> no valor observado.</li>
+<li>Uniforme$[0,\theta]$: $f(x\mid\theta)=\frac1\theta$ se $x\le\theta$, senão $0$. Dado maior que $\theta$ <b>elimina</b> a hipótese.</li>
+<li>Converta as unidades antes (minutos ↔ horas).</li>
+<li>Segundo dado: a posterior anterior vira prior (ou multiplique as duas likelihoods).</li>
+</ul></div>
+<div class="exercise"><span class="tag">densidade</span><span class="tag">MAP</span>
+<p><b>Questão 3.</b> O tempo de processamento de um relatório é Uniforme$[0,\theta]$ horas. A prior é $P(\theta=\frac13)=0{,}7$ e $P(\theta=1)=0{,}3$.</p>
+<p>(a) Um relatório levou <b>15 minutos</b>. Qual a posterior e o MAP de $\theta$? (b) O relatório seguinte levou <b>25 minutos</b>. Qual o novo MAP?</p>
+<span class="ans" data-label="(a) P(θ=1/3 | 15 min)" data-answer="7/8" data-tol="0.002"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>Unidades.</b> 15 min $=\frac{15}{60}=\frac14$ h e 25 min $=\frac{25}{60}=\frac{5}{12}$ h.</li>
+<li><b>Likelihood de $x_1=\frac14$.</b> Os dois valores de $\theta$ são $\ge\frac14$, então $f=\frac1\theta$: para $\theta=\frac13$, $f=3$; para $\theta=1$, $f=1$.</li>
+<li><b>Tabela.</b>
+<table><thead><tr><th>$\theta$</th><th class="num">Prior</th><th class="num">Likelihood</th><th class="num">Numerador</th><th class="num">Posterior</th></tr></thead><tbody>
+<tr><td>1/3</td><td class="num">0,7</td><td class="num">3</td><td class="num">2,1</td><td class="num">2,1/2,4 = 7/8</td></tr>
+<tr><td>1</td><td class="num">0,3</td><td class="num">1</td><td class="num">0,3</td><td class="num">0,3/2,4 = 1/8</td></tr>
+<tr class="total"><td>Total</td><td class="num">1</td><td></td><td class="num">2,4</td><td class="num">1</td></tr></tbody></table>
+A likelihood pode passar de 1: é densidade, não probabilidade. MAP (a): $\hat\theta=\frac13$ h.</li>
+<li><b>Segundo dado (b).</b> $x_2=\frac{5}{12}\approx0{,}417\gt\frac13$: impossível se $\theta=\frac13$, likelihood <b>0</b>. Para $\theta=1$, likelihood 1.</li>
+<li><b>Nova tabela</b> (prior = posterior anterior): numeradores $\frac78\cdot0=0$ e $\frac18\cdot1=\frac18$. Posterior: $P(\theta=1)=1$. Novo MAP: <b>$\theta=1$ h</b>.</li>
+</ol>
+<p><b>Ideia:</b> o primeiro dado favoreceu o $\theta$ menor (densidade $\frac1\theta$ maior); o segundo o eliminou. Não importa quão grande era a posterior: likelihood zero zera a hipótese.</p>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="04-bayes-continuo.html#disc-cont">4.5</a> (Exemplo 4.4).</p>
+
+<!-- ===================================================== T4 -->
+<h2 id="t4">4. Normal-Normal e número de medições</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<p>Prior $\theta\sim N(\mu_0,\sigma_0^2)$, medições $x_i\mid\theta\sim N(\theta,\sigma^2)$ com $\sigma^2$ conhecido.</p>
+$$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{a\mu_0+b\bar x}{a+b},\quad \sigma^2_{\text{post}}=\frac1{a+b}.$$
+<p>Nº de medições: resolva $\frac{1}{a+n/\sigma^2}\lt v$ para $n$ e arredonde <b>para cima</b>.</p></div>
+<div class="exercise"><span class="tag">conjugada</span><span class="tag">precisão</span>
+<p><b>Questão 4.</b> Uma balança mede a massa $\theta$ (em g) de uma peça com erro $N(0;\ 0{,}04)$. A prior para $\theta$ é $N(50;\ 4)$.</p>
+<p>(a) Uma pesagem dá $x=51$. Qual a posterior de $\theta$? (b) Quantas pesagens no total são necessárias para que a variância posterior fique abaixo de $10^{-3}$?</p>
+<span class="ans" data-label="(a) média posterior" data-answer="50.990" data-tol="0.01"></span><span class="ans" data-label="(b) nº de pesagens" data-answer="40" data-tol="0.1"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>Identifique.</b> $\mu_0=50$, $\sigma_0^2=4$ (variância, não desvio), $\sigma^2=0{,}04$, $n=1$, $\bar x=51$.</li>
+<li><b>Precisões.</b> $a=\frac14=0{,}25$ e $b=\frac{1}{0{,}04}=25$.</li>
+<li><b>Média.</b> $\mu_{\text{post}}=\frac{0{,}25\cdot50+25\cdot51}{25{,}25}=\frac{12{,}5+1275}{25{,}25}=\frac{1287{,}5}{25{,}25}\approx50{,}99$.</li>
+<li><b>Variância.</b> $\sigma^2_{\text{post}}=\frac1{25{,}25}\approx0{,}0396$. Posterior (a): $\theta\mid x\sim N(50{,}99;\ 0{,}0396)$. A balança é muito mais precisa que a prior, então a média ficou quase em 51.</li>
+<li><b>Desigualdade (b).</b> $\frac{1}{0{,}25+n/0{,}04}\lt10^{-3}\iff0{,}25+25n\gt1000\iff n\gt\frac{999{,}75}{25}=39{,}99$.</li>
+<li><b>Arredonde para cima:</b> $n=40$ pesagens. Conferindo: $n=40$ dá $\frac1{1000{,}25}\lt10^{-3}$ ✔; $n=39$ dá $\frac1{975{,}25}\gt10^{-3}$ ✘.</li>
+</ol>
+<p>Repare que (b) não depende do valor medido: a variância posterior só depende de $n$.</p>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="04-bayes-continuo.html#normal">4.6</a>.</p>
+
+<!-- ===================================================== T5 -->
+<h2 id="t5">5. Odds, fator de Bayes e odds preditivas</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>Odds de $H$: $O(H)=\frac{P(H)}{P(H^c)}$; de volta: $P(H)=\frac{O}{1+O}$.</li>
+<li><b>Fator de Bayes</b> $=\frac{P(D\mid H)}{P(D\mid H^c)}$. Posterior odds = BF × prior odds.</li>
+<li>Com várias hipóteses, $P(D\mid H^c)$ é a média das likelihoods das <b>outras</b> hipóteses ponderada pelas priors delas.</li>
+<li>Odds preditivas: calcule a preditiva $p$ do próximo dado e faça $\frac{p}{1-p}$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">odds</span><span class="tag">BF</span>
+<p><b>Questão 5.</b> Chips vêm de três fornecedores: A (50% dos chips, 1% defeituosos), B (30%, 5% defeituosos) e C (20%, 10% defeituosos). Um chip escolhido ao acaso é testado e está <b>defeituoso</b>.</p>
+<p>(a) Quais as prior odds de o chip ser de C? (b) Qual o fator de Bayes a favor de C? (c) Quais as posterior odds e a probabilidade posterior de C? (d) Quais as odds de que um segundo chip do <b>mesmo</b> fornecedor também seja defeituoso?</p>
+<span class="ans" data-label="(b) fator de Bayes" data-answer="4" data-tol="0.01"></span><span class="ans" data-label="(c) P(C | defeito)" data-answer="1/2" data-tol="0.002"></span><span class="ans" data-label="(d) odds do 2º defeituoso" data-answer="7/93" data-tol="0.002"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>Prior odds (a).</b> $O(C)=\frac{0{,}2}{0{,}8}=\frac14$.</li>
+<li><b>Likelihood de "não C".</b> Junte A e B pesando pelas priors <b>dentro</b> de "não C": $P(D\mid C^c)=\frac{0{,}5\cdot0{,}01+0{,}3\cdot0{,}05}{0{,}8}=\frac{0{,}005+0{,}015}{0{,}8}=0{,}025$.</li>
+<li><b>Fator de Bayes (b).</b> $BF=\frac{P(D\mid C)}{P(D\mid C^c)}=\frac{0{,}10}{0{,}025}=4$: o defeito é 4 vezes mais provável se o chip for de C.</li>
+<li><b>Posterior odds (c).</b> $4\cdot\frac14=1$, logo $P(C\mid D)=\frac{1}{1+1}=\frac12$. Conferindo pela tabela: numeradores $0{,}005;\ 0{,}015;\ 0{,}020$, total $0{,}04$; $P(C\mid D)=\frac{0{,}02}{0{,}04}=0{,}5$ ✔.</li>
+<li><b>Posterior de todos</b> (para a preditiva): $P(A\mid D)=\frac{0{,}005}{0{,}04}=0{,}125$, $P(B\mid D)=0{,}375$, $P(C\mid D)=0{,}5$.</li>
+<li><b>Preditiva (d).</b> $P(D_2\mid D_1)=0{,}125\cdot0{,}01+0{,}375\cdot0{,}05+0{,}5\cdot0{,}10=0{,}00125+0{,}01875+0{,}05=0{,}07$.</li>
+<li><b>Odds preditivas:</b> $\frac{0{,}07}{0{,}93}=\frac{7}{93}\approx0{,}075$. (Antes de qualquer teste, a preditiva era $0{,}04$: o defeito observado aumentou o peso de C.)</li>
+</ol>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="03-preditiva-odds.html#odds">3.4</a>, <a href="03-preditiva-odds.html#bf">3.5</a>, <a href="03-preditiva-odds.html#pred-odds">3.7</a>.</p>
+
+<!-- ===================================================== T6 -->
+<h2 id="t6">6. Máxima verossimilhança (MLE)</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ol>
+<li>$L(\theta)=\prod_i f(x_i\mid\theta)$ → $\ell=\ln L$ → $\ell'(\theta)=0$ → confira o domínio.</li>
+<li>Se o <b>suporte depende de $\theta$</b> (Uniforme, numeração de 1 a $N$), não derive: escreva $L$ por partes e ache o máximo na borda.</li>
+<li>Invariância: o MLE de $g(\theta)$ é $g(\hat\theta)$.</li>
+</ol></div>
+<div class="exercise"><span class="tag">derivada</span><span class="tag">sem derivada</span>
+<p><b>Questão 6.</b> (a) Os dados $3,1,4,2$ vêm de uma Geométrica$(p)$ (nº de tentativas até o 1º sucesso, contando ele). Ache o MLE de $p$ e o MLE da média $\frac1p$. (b) Uma rifa tem bilhetes numerados de 1 a $N$. Três bilhetes sorteados sem reposição têm números $4, 12, 9$. Ache o MLE de $N$.</p>
+<span class="ans" data-label="(a) p̂" data-answer="0.4" data-tol="0.002"></span><span class="ans" data-label="(b) N̂" data-answer="12" data-tol="0.1"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<p><b>(a) Geométrica</b></p>
+<ol class="steps">
+<li><b>pmf:</b> $f(x\mid p)=(1-p)^{x-1}p$.</li>
+<li><b>Likelihood:</b> $L(p)=\prod_{i=1}^{4}(1-p)^{x_i-1}p=p^{4}(1-p)^{\sum x_i-4}$. Como $\sum x_i=10$: $L(p)=p^4(1-p)^6$.</li>
+<li><b>Log:</b> $\ell(p)=4\ln p+6\ln(1-p)$.</li>
+<li><b>Derivada:</b> $\ell'(p)=\frac4p-\frac{6}{1-p}=0\Rightarrow4(1-p)=6p\Rightarrow p=\frac{4}{10}$.</li>
+<li><b>Confira:</b> $\ell''=-\frac4{p^2}-\frac6{(1-p)^2}\lt0$ (máximo) e $0\lt0{,}4\lt1$ ✔. Em geral, $\hat p=\frac{n}{\sum x_i}=\frac1{\bar x}$.</li>
+<li><b>Invariância:</b> MLE da média $=\frac1{\hat p}=2{,}5=\bar x$. Faz sentido.</li>
+</ol>
+<p><b>(b) Numeração</b></p>
+<ol class="steps">
+<li><b>Likelihood:</b> cada conjunto de 3 bilhetes tem probabilidade $\frac{1}{\binom N3}$, <b>se</b> todos os números forem $\le N$. Logo $L(N)=\frac{1}{\binom N3}$ para $N\ge12$ e $L(N)=0$ para $N\lt12$.</li>
+<li><b>Sem derivada:</b> $\binom N3$ cresce com $N$, então $L(N)$ <b>decresce</b> para $N\ge12$.</li>
+<li><b>Máximo na borda:</b> $\hat N=12=\max x_i$, o menor $N$ compatível com os dados.</li>
+</ol>
+<p>O MLE subestima $N$ (nunca passa do maior número visto), mas é o que a likelihood manda.</p>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="06-mle.html#receita">6</a>, <a href="06-mle.html#uniforme">6.5</a> e o <a href="16-formulario-mle.html">formulário da Lista MLE</a>.</p>
+
+<!-- ===================================================== T7 -->
+<h2 id="t7">7. Intervalos de confiança</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<div class="table-wrap"><table>
+<thead><tr><th>Situação</th><th>Intervalo</th></tr></thead><tbody>
+<tr><td>Média, $\sigma$ conhecido (ou $n$ grande)</td><td>$\bar x\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}$</td></tr>
+<tr><td>Média, $\sigma$ desconhecido, dados normais</td><td>$\bar x\pm t_{\alpha/2,\,n-1}\frac{s}{\sqrt n}$</td></tr>
+<tr><td>Proporção, tamanho de amostra para margem $m$</td><td>$n\ge\left(\frac{z_{\alpha/2}}{2m}\right)^2$ (usa $p(1-p)\le\frac14$)</td></tr>
+<tr><td>Variância, dados normais</td><td>$\left[\frac{(n-1)s^2}{\chi^2_{\alpha/2,\,n-1}},\ \frac{(n-1)s^2}{\chi^2_{1-\alpha/2,\,n-1}}\right]$ (χ² maior → limite inferior)</td></tr>
+</tbody></table></div>
+<p>95%: $z_{0{,}025}=1{,}96$. 90%: $z_{0{,}05}=1{,}645$.</p></div>
+<div class="exercise"><span class="tag">IC</span>
+<p><b>Questão 7.</b> (a) 25 medições de um sensor com $\sigma=2$ conhecido dão $\bar x=12{,}4$. Ache o IC de 95% para $\mu$. (b) Quantas pessoas entrevistar para estimar uma proporção com margem de erro de 3 pontos percentuais e 95% de confiança, sem nenhuma ideia prévia de $p$? (c) 9 medições (normais) dão $\bar x=20$ e $s=3$. Ache o IC de 95% para $\mu$ e para $\sigma^2$.</p>
+<span class="ans" data-label="(b) n" data-answer="1068" data-tol="0.1"></span><span class="ans" data-label="(c) limite superior do IC de μ" data-answer="22.306" data-tol="0.01"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<p><b>(a)</b></p>
+<ol class="steps">
+<li>$\sigma$ conhecido ⟹ $z$. Erro padrão: $\frac{\sigma}{\sqrt n}=\frac{2}{5}=0{,}4$.</li>
+<li>Margem: $1{,}96\cdot0{,}4=0{,}784$.</li>
+<li>IC: $12{,}4\pm0{,}784=[11{,}616;\ 13{,}184]$.</li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>Margem de $\hat p$: $z_{\alpha/2}\sqrt{\frac{p(1-p)}{n}}\le z_{\alpha/2}\frac{1}{2\sqrt n}$ (o pior caso é $p=\frac12$).</li>
+<li>Exija $\frac{1{,}96}{2\sqrt n}\le0{,}03\iff\sqrt n\ge\frac{1{,}96}{0{,}06}=32{,}67\iff n\ge1067{,}1$.</li>
+<li>Arredonde para cima: <b>$n=1068$</b>.</li>
+</ol>
+<p><b>(c)</b></p>
+<ol class="steps">
+<li>$\sigma$ desconhecido, $n$ pequeno ⟹ $t$ com $\nu=n-1=8$: $t_{0{,}025;8}=2{,}306$.</li>
+<li>Erro padrão: $\frac{s}{\sqrt n}=\frac33=1$. IC de $\mu$: $20\pm2{,}306=[17{,}694;\ 22{,}306]$.</li>
+<li>Variância: $(n-1)s^2=8\cdot9=72$. Da tabela χ² com 8 g.l.: $\chi^2_{0{,}025}=17{,}535$ (cauda superior) e $\chi^2_{0{,}975}=2{,}180$.</li>
+<li>IC de $\sigma^2$: $\left[\frac{72}{17{,}535},\ \frac{72}{2{,}180}\right]=[4{,}11;\ 33{,}03]$. Não é simétrico em torno de $s^2=9$, e é assim mesmo.</li>
+</ol>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="07-intervalos.html#z">7.3</a>, <a href="07-intervalos.html#prop">7.5</a>, <a href="07-intervalos.html#t">7.7</a>, <a href="07-intervalos.html#var">7.8</a>. Tabelas interativas: <a href="13-formulario.html">seção 13</a>.</p>
+
+<!-- ===================================================== T8 -->
+<h2 id="t8">8. Teste z: limiar, potência e tamanho de amostra</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>Estatística: $Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)$ sob $H_0$.</li>
+<li>Unilateral à direita, nível $\alpha$: rejeite se $\bar x\gt\mu_0+z_\alpha\frac{\sigma}{\sqrt n}$ (o <b>limiar</b>).</li>
+<li><b>Potência</b> em $\mu_1$: $P(\bar X\gt\text{limiar}\mid\mu=\mu_1)$ (agora a normal está centrada em $\mu_1$).</li>
+<li>$n$ para potência $1-\beta$: $\frac{\mu_1-\mu_0}{\sigma/\sqrt n}\ge z_\alpha+z_\beta$.</li>
+<li>p-valor: $P(Z\ge z_{\text{obs}}\mid H_0)$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">limiar</span><span class="tag">potência</span>
+<p><b>Questão 8.</b> Um sensor mede uma grandeza com erro de desvio-padrão $\sigma=4$. Usa-se a média de $n=16$ medições para testar $H_0:\mu=10$ contra $H_1:\mu=12$, com $\alpha=0{,}05$.</p>
+<p>(a) Qual o limiar de rejeição para $\bar x$? (b) Qual a potência do teste? (c) Se $\bar x=11{,}9$, qual o p-valor e a decisão? (d) Quantas medições são necessárias para potência 0,9?</p>
+<span class="ans" data-label="(a) limiar" data-answer="11.645" data-tol="0.01"></span><span class="ans" data-label="(b) potência" data-answer="0.639" data-tol="0.005"></span><span class="ans" data-label="(d) n" data-answer="35" data-tol="0.1"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>Erro padrão:</b> $\frac{\sigma}{\sqrt n}=\frac{4}{4}=1$. Como $\mu_1\gt\mu_0$, o teste é unilateral à direita.</li>
+<li><b>Limiar (a):</b> $10+1{,}645\cdot1=11{,}645$. Rejeite $H_0$ se $\bar x\gt11{,}645$.</li>
+<li><b>Potência (b):</b> sob $H_1$, $\bar X\sim N(12,1)$: $P(\bar X\gt11{,}645)=P\big(Z\gt\frac{11{,}645-12}{1}\big)=P(Z\gt-0{,}355)\approx0{,}639$. Logo $\beta\approx0{,}361$.</li>
+<li><b>p-valor (c):</b> $z=\frac{11{,}9-10}{1}=1{,}9$; p $=P(Z\gt1{,}9)\approx0{,}029\lt0{,}05$ ⟹ rejeita $H_0$ (equivale a $11{,}9\gt11{,}645$).</li>
+<li><b>Tamanho (d):</b> $z_{0{,}05}=1{,}645$ e $z_{0{,}10}=1{,}2816$. Exija $\frac{12-10}{4/\sqrt n}\ge2{,}926\iff\sqrt n\ge5{,}853\iff n\ge34{,}26$.</li>
+<li><b>Arredonde para cima:</b> $n=35$ (com 35, potência $\approx0{,}905$; com 34, $\approx0{,}898$).</li>
+</ol>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="08-nhst.html#z-poder">8.6</a>, <a href="09-testes.html#z">9.2</a>.</p>
+
+<!-- ===================================================== T9 -->
+<h2 id="t9">9. Teste com distribuição discreta</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>A estatística é uma contagem (Binomial, Geométrica…): a região de rejeição é "$X\ge c$" com $c$ <b>inteiro</b>.</li>
+<li>Escolha o <b>menor</b> $c$ com $P(X\ge c\mid H_0)\le\alpha$. O nível real costuma ficar abaixo de $\alpha$.</li>
+<li>Potência = $P(X\ge c\mid H_1)$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">Binomial</span><span class="tag">limiar inteiro</span>
+<p><b>Questão 9.</b> Para testar se uma moeda favorece cara, ela é lançada 10 vezes. $H_0:p=0{,}5$ contra $H_1:p\gt0{,}5$; rejeita-se $H_0$ se o número de caras $X$ for $\ge c$.</p>
+<p>(a) Ache o menor $c$ com nível $\le0{,}05$ e o nível real. (b) Qual a potência se $p=0{,}8$?</p>
+<span class="ans" data-label="(a) c" data-answer="9" data-tol="0.1"></span><span class="ans" data-label="(b) potência" data-answer="0.376" data-tol="0.005"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>Sob $H_0$</b>, $P(X=k)=\binom{10}{k}/1024$.</li>
+<li><b>Caudas:</b> $P(X\ge10)=\frac{1}{1024}$; $P(X\ge9)=\frac{1+10}{1024}=\frac{11}{1024}\approx0{,}011$; $P(X\ge8)=\frac{11+45}{1024}=\frac{56}{1024}\approx0{,}055$.</li>
+<li><b>Escolha (a):</b> $c=8$ passa de 0,05; $c=9$ não. Logo $c=9$, nível real $\approx0{,}011$.</li>
+<li><b>Potência (b):</b> $P(X\ge9\mid p=0{,}8)=\binom{10}{9}0{,}8^9\,0{,}2+0{,}8^{10}=0{,}268+0{,}107\approx0{,}376$.</li>
+</ol>
+<p>Com $n$ pequeno, o teste discreto tem pouca potência mesmo contra uma alternativa forte como $p=0{,}8$.</p>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="08-nhst.html#binomial">8.4</a>, <a href="08-nhst.html#exp">8.7</a>.</p>
+
+<!-- ===================================================== T10 -->
+<h2 id="t10">10. t de duas amostras com variâncias iguais</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li><b>Hipóteses:</b> $H_0:\mu_X=\mu_Y$ (nada mudou). O que você quer <b>provar</b> vai em $H_1$ (ex.: $\mu_X\gt\mu_Y$).</li>
+<li>$s_p^2=\frac{(n_X-1)s_X^2+(n_Y-1)s_Y^2}{n_X+n_Y-2}$ · $T=\frac{\bar x-\bar y}{\sqrt{s_p^2\left(\frac1{n_X}+\frac1{n_Y}\right)}}$ · $\nu=n_X+n_Y-2$.</li>
+<li>Regiões: unilateral à direita, rejeite se $T\gt t_{\alpha,\nu}$; aceite caso contrário.</li>
+<li>Note o <b>sinal de +</b> em $\frac1{n_X}+\frac1{n_Y}$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">pooled</span><span class="tag">unilateral</span>
+<p><b>Questão 10.</b> Um banco de dados antigo (X) e um novo (Y) foram medidos: $n_X=8$, $\bar x=62$ ms, $s_X^2=40$; $n_Y=10$, $\bar y=55$ ms, $s_Y^2=50$. Suponha dados normais com variâncias iguais.</p>
+<p>(a) Formule um teste para saber se o banco novo responde mais rápido. (b) Calcule a estatística, as regiões de aceitação e rejeição para $\alpha=0{,}05$ e decida.</p>
+<span class="ans" data-label="(b) T observado" data-answer="2.185" data-tol="0.01"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>Hipóteses (a).</b> "Mais rápido" = tempo menor no novo. $H_0:\mu_X=\mu_Y$ contra $H_1:\mu_X\gt\mu_Y$ (unilateral à direita, com $\bar x-\bar y$ no numerador).</li>
+<li><b>Variância combinada.</b> $s_p^2=\frac{7\cdot40+9\cdot50}{16}=\frac{280+450}{16}=45{,}625$.</li>
+<li><b>Erro padrão.</b> $\sqrt{45{,}625\left(\frac18+\frac1{10}\right)}=\sqrt{45{,}625\cdot0{,}225}=\sqrt{10{,}266}\approx3{,}204$.</li>
+<li><b>Estatística.</b> $T=\frac{62-55}{3{,}204}\approx2{,}185$, com $\nu=8+10-2=16$.</li>
+<li><b>Regiões.</b> $t_{0{,}05;16}=1{,}746$. Rejeição: $T\gt1{,}746$. Aceitação: $T\le1{,}746$.</li>
+<li><b>Decisão.</b> $2{,}185\gt1{,}746$: rejeita $H_0$ a 5%. Há evidência de que o banco novo é mais rápido (p-valor $\approx0{,}022$).</li>
+</ol>
+<div class="box warn"><span class="box-title">Erros comuns (vistos na prova antiga)</span><ul>
+<li>Pôr a conclusão desejada em $H_0$. $H_0$ é sempre a igualdade / "nada mudou".</li>
+<li>Escrever $\frac1{n_X}-\frac1{n_Y}$ (com $n_X=n_Y$ daria zero no denominador). É <b>soma</b>.</li>
+<li>Dizer que "$H_0$ é verdadeira". O teste só <b>rejeita</b> ou <b>não rejeita</b> $H_0$.</li>
+</ul></div>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="09-testes.html#t2">9.4</a>.</p>
+
+<!-- ===================================================== T11 -->
+<h2 id="t11">11. Razão de verossimilhança generalizada (GLRT)</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>$\Lambda=\dfrac{\max_{\theta\in\Theta_0}L(\theta)}{\max_{\theta\in\Theta}L(\theta)}=\dfrac{L(\theta_0)}{L(\hat\theta_{\text{MLE}})}$ quando $H_0$ é simples. $0\le\Lambda\le1$; $\Lambda$ pequeno contra $H_0$.</li>
+<li>Para $n$ grande: $-2\ln\Lambda\approx\chi^2_{k}$, $k$ = nº de parâmetros livres a mais em $H_1$ (aqui, 1).</li>
+<li>Rejeite se $-2\ln\Lambda\gt\chi^2_{\alpha,k}$ (com 1 g.l. e $\alpha=0{,}05$: $3{,}841$). p-valor $=P(\chi^2_k\gt-2\ln\Lambda)$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">GLRT</span><span class="tag">Binomial</span>
+<p><b>Questão 11.</b> Em $n$ tentativas de transmissão houve $x$ sucessos, $X\sim\text{Bin}(n,p)$. Teste $H_0:p=0{,}5$ contra $H_1:p\ne0{,}5$ com o GLRT.</p>
+<p>(a) Escreva $\Lambda$ em função de $n$ e $x$. (b) Com $x=60$ e $n=100$, decida para $\alpha=0{,}05$. (c) Calcule o p-valor.</p>
+<span class="ans" data-label="(b) −2 ln Λ" data-answer="4.027" data-tol="0.01"></span><span class="ans" data-label="(c) p-valor" data-answer="0.0448" data-tol="0.002"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>Numerador:</b> sob $H_0$ não há o que maximizar: $L(0{,}5)=\binom nx0{,}5^x0{,}5^{n-x}=\binom nx0{,}5^n$.</li>
+<li><b>Denominador:</b> o máximo em todo $p$ é no MLE $\hat p=\frac xn$: $L(\hat p)=\binom nx\left(\frac xn\right)^x\left(1-\frac xn\right)^{n-x}$.</li>
+<li><b>Razão (a):</b> o $\binom nx$ cancela:
+$$\Lambda(x)=\frac{0{,}5^n}{\left(\frac xn\right)^x\left(\frac{n-x}{n}\right)^{n-x}}.$$</li>
+<li><b>Forma prática:</b> $-2\ln\Lambda=2\left[x\ln\frac{x}{n/2}+(n-x)\ln\frac{n-x}{n/2}\right]$ (observado sobre esperado sob $H_0$).</li>
+<li><b>Números (b):</b> $n/2=50$. $-2\ln\Lambda=2[60\ln1{,}2+40\ln0{,}8]=2[10{,}939-8{,}926]=4{,}027$. ($\Lambda\approx0{,}134$.)</li>
+<li><b>Decisão:</b> $4{,}027\gt3{,}841$: rejeita $H_0$ a 5%.</li>
+<li><b>p-valor (c):</b> $P(\chi^2_1\gt4{,}027)\approx0{,}045$. Ficou perto de 0,05: com $\alpha=0{,}01$ não rejeitaria.</li>
+</ol>
+<p><b>Caso extremo:</b> se $\frac xn$ for exatamente $p_0$, então $\Lambda=1$, $-2\ln\Lambda=0$ e o p-valor é 1 (os dados concordam ao máximo com $H_0$).</p>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="10-razao-verossimilhanca.html">seção 10</a>.</p>
+
+<!-- ===================================================== T12 -->
+<h2 id="t12">12. χ² de aderência com parâmetro estimado</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ol>
+<li>Estime o parâmetro pelo MLE com os dados agrupados.</li>
+<li>Esperados: $E_j=N\cdot P(\text{categoria } j\mid\hat\theta)$ (de preferência $E_j\ge5$).</li>
+<li>$\chi^2=\sum_j\frac{(O_j-E_j)^2}{E_j}$, com g.l. $=k-1-m$ ($k$ categorias, $m$ parâmetros estimados).</li>
+<li>Rejeite o modelo se $\chi^2\gt\chi^2_{\alpha,\,\text{g.l.}}$.</li>
+</ol></div>
+<div class="exercise"><span class="tag">aderência</span><span class="tag">MLE agrupado</span>
+<p><b>Questão 12.</b> Em 100 lotes, testam-se 2 peças por lote. Número de peças defeituosas por lote: 0 em 60 lotes, 1 em 30 lotes, 2 em 10 lotes. Teste, a 5%, se o número de defeituosas por lote segue uma Bin$(2,\theta)$.</p>
+<span class="ans" data-label="θ̂" data-answer="0.25" data-tol="0.002"></span><span class="ans" data-label="χ² observado" data-answer="4" data-tol="0.01"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>MLE de $\theta$:</b> defeituosas no total $=0\cdot60+1\cdot30+2\cdot10=50$ em $2\cdot100=200$ peças: $\hat\theta=\frac{50}{200}=0{,}25$.</li>
+<li><b>Probabilidades</b> com Bin$(2;0{,}25)$: $P(0)=0{,}75^2=0{,}5625$; $P(1)=2\cdot0{,}25\cdot0{,}75=0{,}375$; $P(2)=0{,}25^2=0{,}0625$.</li>
+<li><b>Esperados</b> (× 100): $56{,}25;\ 37{,}5;\ 6{,}25$ (todos $\ge5$ ✔).</li>
+<li><b>Estatística:</b> $\frac{(60-56{,}25)^2}{56{,}25}+\frac{(30-37{,}5)^2}{37{,}5}+\frac{(10-6{,}25)^2}{6{,}25}=0{,}25+1{,}5+2{,}25=4{,}0$.</li>
+<li><b>Graus de liberdade:</b> $3-1-1=1$ (3 categorias, 1 parâmetro estimado). Crítico: $\chi^2_{0{,}05;1}=3{,}841$.</li>
+<li><b>Decisão:</b> $4{,}0\gt3{,}841$: rejeita o modelo Binomial a 5% (p-valor $\approx0{,}046$). Há lotes com 2 defeitos demais e com 1 defeito de menos: os defeitos parecem se concentrar em alguns lotes.</li>
+</ol>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="06-mle.html#agrupados">6.7</a>, <a href="09-testes.html#gof">9.7</a>.</p>
+
+<!-- ===================================================== T13 -->
+<h2 id="t13">13. Conceitos (verdadeiro ou falso)</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li><b>Espaço de dados × espaço de hipóteses:</b> o tipo da variável (discreta/contínua) é uma coisa; o conjunto de valores possíveis do parâmetro é outra.</li>
+<li><b>MAP</b> maximiza a posterior; <b>MLE</b> maximiza a likelihood. Com prior uniforme, coincidem.</li>
+<li>α menor ⟹ região de rejeição menor ⟹ <b>potência menor</b>.</li>
+<li><b>p-valor</b> = probabilidade, <b>sob $H_0$</b>, de um resultado tão ou mais extremo que o observado. Não é $P(H_0\mid\text{dados})$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">conceitos</span>
+<p><b>Questão 13.</b> Clique em Verdadeiro ou Falso; antes de clicar, justifique em uma frase no papel.</p>
+<div class="vf" data-ans="F"><p><b>1.</b> Se $X\sim\text{Poisson}(\lambda)$ com $\lambda\gt0$ desconhecido, a variável é discreta e o espaço de hipóteses também é discreto.</p><div class="fb">$X$ é discreta (contagens), mas $\lambda$ pode ser qualquer real positivo: o espaço de hipóteses é <b>contínuo</b>.</div></div>
+<div class="vf" data-ans="V"><p><b>2.</b> Com prior Beta$(3,3)$ e 4 sucessos em 6 ensaios, a posterior é Beta$(7,5)$.</p><div class="fb">4 sucessos somam em $a$ e $6-4=2$ fracassos em $b$: Beta$(3+4,\ 3+2)=$ Beta$(7,5)$.</div></div>
+<div class="vf" data-ans="V"><p><b>3.</b> Se a prior de $\theta$ é uniforme no domínio do parâmetro, o MAP e o MLE de $\theta$ são iguais.</p><div class="fb">Posterior ∝ likelihood × constante, então os máximos coincidem.</div></div>
+<div class="vf" data-ans="F"><p><b>4.</b> Diminuir o nível de significância de 5% para 1% aumenta a potência do teste.</p><div class="fb">α menor exige evidência mais forte para rejeitar; a região de rejeição encolhe e a potência <b>cai</b> (β aumenta).</div></div>
+<div class="vf" data-ans="F"><p><b>5.</b> Um p-valor de 0,03 significa que a probabilidade de $H_0$ ser verdadeira é 3%.</p><div class="fb">O p-valor é calculado <b>supondo</b> $H_0$ verdadeira: é $P(\text{dados tão extremos}\mid H_0)$, não $P(H_0\mid\text{dados})$.</div></div>
+<div class="vf" data-ans="F"><p><b>6.</b> Não rejeitar $H_0$ a 5% prova que $H_0$ é verdadeira.</p><div class="fb">Só diz que os dados não trouxeram evidência suficiente contra $H_0$ (pode faltar potência).</div></div>
+</div>
+<p class="kbd-hint">Aprofunde: <a href="04-bayes-continuo.html#espacos">4.10</a>, <a href="05-map-priors.html#map-mle">5.5</a>, <a href="08-nhst.html#erros">8.3</a>, <a href="08-nhst.html#pvalor">8.5</a>.</p>
+
+<div class="box tip"><span class="box-title">Matéria nova (não está na prova antiga)</span>
+<p>Fator de Bayes com verossimilhança marginal, teste MAP, regressão linear e logística e ANOVA foram dados depois da prova antiga. Revise pelas seções <a href="17-testes-bayesianos.html">17</a>, <a href="18-regressao.html">18</a> e <a href="09-testes.html#anova">9.10</a>, e pelos treinos 21–26 da <a href="12-exercicios.html#b-bt">seção 12</a>.</p></div>
