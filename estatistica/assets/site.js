@@ -246,6 +246,40 @@
     w.addEventListener("input", draw); w._redraw = draw; draw();
   }
 
+  /* ---------- Widget: fator de Bayes, H0: θ=0 × H1: θ~N(0,τ²), com Y|θ~N(θ,σ²) ---------- */
+  function bfNormalWidget(w) {
+    var d = (w.getAttribute("data-init") || "1.5,1,4,0.1,30").split(",");
+    w.innerHTML = '<h4>Fator de Bayes: H₀: θ = 0 × H₁: θ ~ N(0, τ²)</h4><div class="controls">' +
+      '<label>y observado<input name="y" value="' + d[0] + '"></label><label>σ² (dados)<input name="s2" value="' + d[1] + '"></label>' +
+      '<label>τ² (prior sob H₁)<input name="t2" value="' + d[2] + '"></label><label>P(H₁)<input name="p1" value="' + d[3] + '"></label>' +
+      '<label>C_M / C_FA<input name="cr" value="' + d[4] + '"></label></div><div class="plot"></div><div class="out"></div>';
+    function draw() {
+      var y = num(q(w, "y")), s2 = num(q(w, "s2")), t2 = num(q(w, "t2")), p1 = num(q(w, "p1")), cr = num(q(w, "cr"));
+      if (!(s2 > 0 && t2 >= 0 && p1 > 0 && p1 < 1 && cr > 0 && isFinite(y))) return;
+      function bf(t) { return Math.sqrt(s2 / (s2 + t)) * Math.exp(y * y / 2 * (1 / s2 - 1 / (s2 + t))); }
+      var m0 = M.normPdf(y, 0, Math.sqrt(s2)), m1 = M.normPdf(y, 0, Math.sqrt(s2 + t2)), B = m1 / m0;
+      var odds = B * p1 / (1 - p1), post = odds / (1 + odds), lim = 1 / (1 + cr);
+      var xmax = Math.max(10, 2 * t2, 2 * y * y);
+      plot(w.querySelector(".plot"), {
+        xmin: 0, xmax: xmax, label: "fator de Bayes em função de tau ao quadrado",
+        curves: [
+          { f: function () { return 1; }, color: cssVar("--muted"), dash: true },
+          { f: bf, color: cssVar("--c2") }
+        ],
+        vlines: [{ x: t2, label: "τ² = " + fmt(t2, 3), color: cssVar("--c1") }],
+        legend: [["BF₁₀ em função de τ²", cssVar("--c2")], ["BF = 1", cssVar("--muted")]]
+      });
+      var o = "p(y | H₀) = " + fmt(m0, 6) + " · p(y | H₁) = " + fmt(m1, 6) + " (Y | H₁ ~ N(0, " + fmt(s2 + t2, 4) + "))" +
+        "<br><b>BF₁₀ = " + fmt(B, 6) + "</b> · BF₀₁ = " + fmt(1 / B, 6) +
+        "<br>Posterior odds = " + fmt(odds, 6) + " · <b>P(H₁ | y) = " + fmt(post, 6) + "</b>" +
+        "<br>MAP (custos iguais): <b>" + (post > 0.5 ? "H₁" : "H₀") + "</b> (precisa de BF &gt; " + fmt((1 - p1) / p1, 4) + ")" +
+        "<br>Com custos: limiar 1/(1 + C_M/C_FA) = " + fmt(lim, 4) + " ⇒ <b>" + (post > lim ? "alertar (H₁)" : "não alertar (H₀)") + "</b>";
+      if (y * y > s2) o += "<br>Maior BF possível com esta prior: τ² = y² − σ² = " + fmt(y * y - s2, 4) + ", BF = " + fmt(bf(y * y - s2), 4);
+      w.querySelector(".out").innerHTML = o;
+    }
+    w.addEventListener("input", draw); w._redraw = draw; draw();
+  }
+
   /* ---------- Widget: intervalo de confiança ---------- */
   function ciWidget(w) {
     w.innerHTML = '<h4>Calculadora de intervalos de confiança</h4><div class="controls">' +
@@ -423,7 +457,7 @@
   }
   function el2(t, c) { var e = document.createElement(t); if (c) e.className = c; return e; }
 
-  var registry = { square: squareWidget,  "bayes-table": bayesTable, beta: betaWidget, normal: normalWidget, ci: ciWidget, power: powerWidget, tables: tablesWidget, mle: mleWidget };
+  var registry = { square: squareWidget,  "bayes-table": bayesTable, beta: betaWidget, normal: normalWidget, ci: ciWidget, power: powerWidget, tables: tablesWidget, mle: mleWidget, "bf-normal": bfNormalWidget };
   function boot() {
     document.querySelectorAll("[data-widget]").forEach(function (w) { var f = registry[w.getAttribute("data-widget")]; w.classList.add("widget"); if (f) try { f(w); } catch (e) { w.textContent = "Erro no widget: " + e.message; } });
     document.querySelectorAll(".ans[data-answer]").forEach(setupAns);

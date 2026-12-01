@@ -1,0 +1,150 @@
+<span class="eyebrow">Seção 21 · Classroom, 30/11</span>
+<h1>Exercícios de teste de hipótese (material de 30/11)</h1>
+<p class="lead">Em 30/11 a professora postou no Classroom o material "Exercícios de teste de hipótese": dois problemas resolvidos de <b>decisão bayesiana</b> (<a href="{{CPF}}" target="_blank" rel="noopener">alarme de falha</a> e <a href="{{CPA}}" target="_blank" rel="noopener">anomalia de desempenho</a>) e as versões novas das <a href="{{CL4N}}" target="_blank" rel="noopener">Lista 4</a> e <a href="{{CL5N}}" target="_blank" rel="noopener">Lista 5</a>. Esta página traduz os dois problemas, deixa conferir a resposta antes de abrir a solução e diz o que estudar para cada item das listas.</p>
+
+<div class="box tip"><span class="box-title">O que a professora escreveu no post</span>
+<p>Os exercícios da Lista 4, com as soluções, estão no site do curso do MIT (ver bibliografia). Os da Lista 5 estão no livro online (probabilitycourse.com, também na bibliografia).</p></div>
+
+<div class="toc"><strong>Nesta página</strong><ol>
+<li><a href="#falha">Problema 1: alertar a manutenção? (custos assimétricos)</a></li>
+<li><a href="#anomalia">Problema 2: anomalia de desempenho (fator de Bayes com prior Normal)</a></li>
+<li><a href="#calc">Calculadora: BF em função de τ²</a></li>
+<li><a href="#juntos">Juntando os dois problemas</a></li>
+<li><a href="#l4">Lista 4 (versão de 30/11)</a></li>
+<li><a href="#l5">Lista 5 (versão de 30/11)</a></li>
+<li><a href="#vf">Teste conceitual</a></li>
+</ol></div>
+
+<h2 id="falha">21.1 Problema 1 — alertar a manutenção?</h2>
+<div class="exercise"><span class="tag">decisão bayesiana</span><span class="tag">custos</span>
+<p>Um sistema de monitoramento detecta máquinas com defeito numa fábrica. As hipóteses são</p>
+$$H_0:\ \text{não há falha},\qquad H_1:\ \text{há falha}.$$
+<p>O sistema avisa a equipe de manutenção se aceitar $H_1$. Depois de processar os dados, obteve-se $P(H_1\mid y)=0{,}10$. O custo de <b>deixar passar uma falha</b> (decidir $H_0$ sendo $H_1$ verdadeira) é <b>30 vezes</b> o custo de um <b>alarme falso</b> (decidir $H_1$ sendo $H_0$ verdadeira).</p>
+<p><b>Pergunta:</b> o sistema deve alertar a equipe (aceitar $H_1$)?</p>
+<span class="ans" data-label="Risco de alertar, R(H₁|y), em unidades de C_FA" data-answer="0.9" data-tol="0.001"></span><span class="ans" data-label="Risco de não alertar, R(H₀|y), em unidades de C_FA" data-answer="3" data-tol="0.001"></span><span class="ans" data-label="Limiar: alertar se P(H₁|y) passar de…" data-answer="1/31" data-tol="0.0005"></span>
+<details class="sol"><summary>Solução (a da professora, em português)</summary><div>
+<p><b>Notação.</b> $C_{FA}$ = custo do alarme falso (decidir $H_1$ sendo $H_0$); $C_M$ = custo de deixar passar (decidir $H_0$ sendo $H_1$). O enunciado dá $C_M=30\,C_{FA}$.</p>
+<ol class="steps">
+<li><b>Posteriores.</b> $P(H_1\mid y)=0{,}10$ e $P(H_0\mid y)=0{,}90$.</li>
+<li><b>Risco (custo esperado) de cada decisão.</b> Só se paga custo quando se erra:
+$$R(H_1\mid y)=P(H_0\mid y)\,C_{FA},\qquad R(H_0\mid y)=P(H_1\mid y)\,C_M.$$</li>
+<li><b>Números.</b> $R(H_1\mid y)=0{,}90\,C_{FA}$ e $R(H_0\mid y)=0{,}10\cdot30\,C_{FA}=3{,}0\,C_{FA}$.</li>
+<li><b>Decisão.</b> $0{,}90\,C_{FA}\lt3{,}0\,C_{FA}$: alertar tem o menor custo esperado ⇒ <b>aceitar $H_1$ e avisar a manutenção</b>.</li>
+</ol>
+<div class="box def"><span class="box-title">Mesma regra em forma de limiar</span>
+$$\text{decida }H_1\iff P(H_1\mid y)\,C_M\gt P(H_0\mid y)\,C_{FA}\iff P(H_1\mid y)\gt\frac{C_{FA}}{C_{FA}+C_M}.$$
+<p>Aqui o limiar é $\frac{C_{FA}}{C_{FA}+30C_{FA}}=\frac1{31}\approx0{,}0323$. Como $0{,}10\gt0{,}0323$, de novo: alertar.</p></div>
+<p><b>Leitura:</b> a falha tem só 10% de chance, mas deixá-la passar custa tanto que o alarme compensa. Com custos iguais ($C_M=C_{FA}$), o limiar vira $\frac12$ e a regra é o <a href="17-testes-bayesianos.html#bf-map">MAP</a>: aí a resposta seria não alertar.</p>
+</div></details></div>
+
+<div class="exercise"><span class="tag">variação</span><span class="tag">custos</span>
+<p><b>Para treinar (números novos).</b> Mesmo sistema, mesma posterior $P(H_1\mid y)=0{,}10$, mas agora deixar passar uma falha custa só <b>5 vezes</b> o alarme falso. (a) Qual o limiar? (b) Deve alertar? (c) Qual a menor razão $C_M/C_{FA}$ que faria o alerta valer a pena?</p>
+<span class="ans" data-label="(a) limiar para P(H₁|y)" data-answer="1/6" data-tol="0.001"></span><span class="ans" data-label="(c) menor razão C_M/C_FA" data-answer="9" data-tol="0.01"></span>
+<details class="sol"><summary>Solução</summary><div>
+<p>(a) $\frac{1}{1+5}=\frac16\approx0{,}167$.</p>
+<p>(b) $0{,}10\lt0{,}167$ ⇒ <b>não</b> alertar. Conferindo pelos riscos: alertar custa $0{,}90\,C_{FA}$; não alertar, $0{,}10\cdot5\,C_{FA}=0{,}50\,C_{FA}$.</p>
+<p>(c) Alerta compensa quando $0{,}10\,C_M\gt0{,}90\,C_{FA}$, isto é, $C_M/C_{FA}\gt9$ (a razão entre as posteriores, $0{,}9/0{,}1$). Em 9 exatamente, os dois riscos empatam.</p>
+</div></details></div>
+
+<h2 id="anomalia">21.2 Problema 2 — anomalia de desempenho</h2>
+<div class="exercise"><span class="tag">fator de Bayes</span><span class="tag">verossimilhança marginal</span><span class="tag">MAP</span>
+<p>Um sistema mede o tempo de resposta $Y$ de um servidor, já centrado e escalado. Queremos decidir se o servidor está normal ou se a média do tempo de resposta mudou:</p>
+$$H_0:\ \text{desempenho normal},\qquad H_1:\ \text{média alterada}.$$
+<p>Dado a média $\theta$, $Y\mid\theta\sim N(\theta,\sigma^2)$ com $\sigma^2=1$. Sob $H_0$, $\theta=0$. Sob $H_1$, $\theta$ é desconhecido, com prior $\theta\sim N(0,\tau^2)$, $\tau^2=4$ (prior simétrica: a média pode ter subido <b>ou</b> descido). As probabilidades a priori são $P(H_0)=0{,}9$ e $P(H_1)=0{,}1$. Observou-se um único valor, $y_{obs}=1{,}5$.</p>
+<p>(a) Calcule a verossimilhança marginal $p(y_{obs}\mid H_1)$ integrando em $\theta$ e mostre que ela depende de $\tau^2$.<br>
+(b) Calcule o fator de Bayes $BF=\dfrac{p(y_{obs}\mid H_1)}{p(y_{obs}\mid H_0)}$ para $\tau^2=4$.<br>
+(c) Com as probabilidades a priori, calcule $P(H_1\mid y_{obs})$ e dê a decisão MAP.<br>
+(d) Mostre como o BF muda com uma prior bem vaga sob $H_1$, $\tau^2=100$.</p>
+<span class="ans" data-label="(a)/(b) p(y|H₀)" data-answer="0.129518" data-tol="0.0005"></span><span class="ans" data-label="(b) p(y|H₁) com τ²=4" data-answer="0.142465" data-tol="0.0005"></span><span class="ans" data-label="(b) BF com τ²=4" data-answer="1.1" data-tol="0.005"></span><span class="ans" data-label="(c) P(H₁ | y)" data-answer="0.108908" data-tol="0.001"></span><span class="ans" data-label="(d) BF com τ²=100" data-answer="0.303098" data-tol="0.002"></span>
+<details class="sol"><summary>Solução (a da professora, em português)</summary><div>
+<p><b>(a) Verossimilhança marginal.</b> Sob $H_0$ não há parâmetro: $Y\mid H_0\sim N(0,1)$ e
+$$p(y\mid H_0)=\frac1{\sqrt{2\pi}}\exp\!\Big(-\frac{y^2}{2}\Big).$$
+Sob $H_1$ o modelo é hierárquico, $Y\mid\theta\sim N(\theta,1)$ e $\theta\sim N(0,\tau^2)$. Integrando $\theta$:</p>
+$$p(y\mid H_1)=\int_{-\infty}^{\infty}p(y\mid\theta)\,\pi(\theta)\,d\theta=\frac1{2\pi\tau}\int_{-\infty}^{\infty}\exp\!\Big[-\frac12\Big((y-\theta)^2+\frac{\theta^2}{\tau^2}\Big)\Big]d\theta.$$
+<p>Completando o quadrado,</p>
+$$(y-\theta)^2+\frac{\theta^2}{\tau^2}=\frac{1+\tau^2}{\tau^2}\Big(\theta-\frac{\tau^2y}{1+\tau^2}\Big)^2+\frac{y^2}{1+\tau^2}.$$
+<p>A integral do núcleo gaussiano que sobra vale $\sqrt{2\pi\tau^2/(1+\tau^2)}$, logo</p>
+$$p(y\mid H_1)=\frac1{\sqrt{2\pi(1+\tau^2)}}\exp\!\Big(-\frac{y^2}{2(1+\tau^2)}\Big),\quad\text{isto é, } Y\mid H_1\sim N(0,\,1+\tau^2).$$
+<p><b>Atalho</b> (o mesmo da <a href="17-testes-bayesianos.html#marginal">seção 17.4</a>): $Y=\theta+\varepsilon$, com $\varepsilon\sim N(0,1)$ independente de $\theta\sim N(0,\tau^2)$; soma de Normais independentes ⇒ variância $1+\tau^2$. A marginal depende de $\tau^2$ na constante <b>e</b> no expoente. Como os dados são contínuos, $p(y\mid H_i)$ é uma <b>densidade</b> no ponto $y$, não a probabilidade de observar exatamente esse valor.</p>
+
+<p><b>(b) BF com $\tau^2=4$.</b> Com $y_{obs}=1{,}5$:</p>
+$$p(y_{obs}\mid H_0)=\tfrac1{\sqrt{2\pi}}e^{-1{,}125}\approx0{,}129518,\qquad p(y_{obs}\mid H_1)=\tfrac1{\sqrt{10\pi}}e^{-0{,}225}\approx0{,}142465\quad(1+\tau^2=5).$$
+$$BF=\sqrt{\tfrac{2}{10}}\;e^{-0{,}225+1{,}125}=\frac{e^{0{,}9}}{\sqrt5}\approx\frac{2{,}459603}{2{,}236068}\approx1{,}099968\approx1{,}10.$$
+<p>Evidência <b>muito fraca</b> a favor de $H_1$: a densidade marginal no valor observado é só uns 10% maior sob $H_1$.</p>
+
+<p><b>(c) Posterior e decisão MAP.</b></p>
+$$\frac{P(H_1\mid y_{obs})}{P(H_0\mid y_{obs})}=BF\cdot\frac{P(H_1)}{P(H_0)}\approx1{,}099968\cdot\frac{0{,}1}{0{,}9}\approx0{,}122219,$$
+$$P(H_1\mid y_{obs})=\frac{BF\,P(H_1)}{P(H_0)+BF\,P(H_1)}\approx\frac{0{,}1099968}{0{,}9+0{,}1099968}\approx0{,}108908,\qquad P(H_0\mid y_{obs})\approx0{,}891092.$$
+<p>Arredondando: 0,109 e 0,891. <b>Decisão MAP: $H_0$</b> (desempenho normal).</p>
+<ul>
+<li>O BF ≈ 1,10 dá uma leve evidência a favor de $H_1$, considerando os modelos e as priors dos parâmetros. Ele <b>não</b> usa $P(H_i)$.</li>
+<li>O MAP escolhe $H_0$ porque junta essa evidência com as probabilidades a priori, que favorecem $H_0$ por 9 a 1. Pela <a href="17-testes-bayesianos.html#bf-map">regra da seção 17.5</a>, só escolheria $H_1$ se $BF\gt9$.</li>
+</ul>
+
+<p><b>(d) Prior vaga, $\tau^2=100$.</b> Agora $1+\tau^2=101$:</p>
+$$p(y_{obs}\mid H_1)=\frac1{\sqrt{202\pi}}\exp\!\Big(-\frac{2{,}25}{202}\Big)\approx0{,}039257,$$
+$$BF_{\tau^2=100}=\frac1{\sqrt{101}}\exp\!\Big(1{,}125-\frac{2{,}25}{202}\Big)\approx0{,}099504\cdot e^{1{,}113861}\approx0{,}303098\approx0{,}30.$$
+<p>Agora o BF <b>favorece $H_0$</b>: $BF_{01}=1/0{,}303\approx3{,}30$, ou seja, o valor observado tem densidade marginal 3,3 vezes maior sob $H_0$.</p>
+<ul>
+<li>O BF depende da prior do parâmetro dentro de cada modelo, via verossimilhança marginal.</li>
+<li>Para o mesmo $y_{obs}=1{,}5$, passar $\tau^2$ de 4 para 100 leva o BF de ≈1,10 para ≈0,30.</li>
+<li>A prior difusa espalha a densidade preditiva por uma faixa muito maior e reduz seu valor perto do dado. <b>Não</b> é uma regra geral de que prior mais larga sempre diminui o BF para qualquer observação.</li>
+<li>A decisão MAP também depende das probabilidades a priori dos modelos, pelas posterior odds.</li>
+</ul>
+</div></details></div>
+
+<div class="box warn"><span class="box-title">Onde se erra neste problema</span>
+<ul>
+<li>Usar $N(0,\tau^2)$ ou $N(0,1)$ como distribuição de $Y$ sob $H_1$. A certa é $N(0,\,\sigma^2+\tau^2)$: as duas incertezas somam.</li>
+<li>Colocar $P(H_1)/P(H_0)$ dentro do BF. O BF só tem as marginais; as priors dos modelos entram depois, nas odds.</li>
+<li>Achar que "BF &gt; 1" obriga a escolher $H_1$. Com $P(H_0)=0{,}9$, o MAP precisa de $BF\gt9$.</li>
+<li>Tomar a prior mais vaga como "neutra". Ela muda o BF (aqui, inverte a evidência).</li>
+</ul></div>
+
+<h2 id="calc">21.3 Calculadora: BF em função de τ²</h2>
+<p>Mude $y$, $\sigma^2$, $\tau^2$ e $P(H_1)$ e veja o BF, a posterior e a decisão MAP. O gráfico mostra o BF como função de $\tau^2$; a linha marca o $\tau^2$ escolhido. Com os valores iniciais você reproduz o item (b); troque $\tau^2$ por 100 para o item (d).</p>
+<div data-widget="bf-normal" data-init="1.5,1,4,0.1,30"></div>
+<p class="kbd-hint">Repare no formato da curva: para $\tau^2$ muito pequeno, $H_1$ vira quase $H_0$ e o BF tende a 1; para $\tau^2$ enorme, a marginal de $H_1$ fica achatada e o BF tende a 0. Quando $y^2\gt\sigma^2$, o máximo fica em $\tau^2=y^2-\sigma^2$ (aqui, $2{,}25-1=1{,}25$, com $BF\approx1{,}25$). Ou seja, <b>com $y=1{,}5$ nenhuma prior $N(0,\tau^2)$ dá evidência mais que fraca para $H_1$</b>.</p>
+
+<h2 id="juntos">21.4 Juntando os dois problemas</h2>
+<div class="example"><span class="box-title">E se o servidor do Problema 2 tivesse os custos do Problema 1?</span>
+<p>Do Problema 2 (com $\tau^2=4$), $P(H_1\mid y_{obs})\approx0{,}109$. O MAP escolhe $H_0$ porque $0{,}109\lt0{,}5$. Mas se deixar passar uma anomalia custar 30 vezes um alarme falso, o limiar do Problema 1 vale $1/31\approx0{,}032$, e $0{,}109\gt0{,}032$ ⇒ <b>alertar</b>.</p>
+<p>Mesmo dado e mesma posterior, decisões diferentes. O MAP é o caso particular de <b>custos iguais</b>. Até com a prior vaga ($\tau^2=100$, $P(H_1\mid y)\approx0{,}0326$) o alerta ainda passaria, por pouco, do limiar de 0,0323.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Fator de Bayes</th><th>MAP</th><th>Risco bayesiano (com custos)</th></tr></thead>
+<tbody>
+<tr><td>Usa priors dos parâmetros ($\tau^2$)?</td><td>sim</td><td>sim (via BF)</td><td>sim (via posterior)</td></tr>
+<tr><td>Usa $P(H_0)$, $P(H_1)$?</td><td>não</td><td>sim</td><td>sim</td></tr>
+<tr><td>Usa custos?</td><td>não</td><td>não (custos iguais)</td><td>sim</td></tr>
+<tr><td>Decide $H_1$ quando</td><td>— (só mede evidência)</td><td>$P(H_1\mid y)\gt\frac12$</td><td>$P(H_1\mid y)\gt\frac{C_{FA}}{C_{FA}+C_M}$</td></tr>
+</tbody></table></div>
+
+<h2 id="l4">21.5 Lista 4 — versão de 30/11</h2>
+<p>Tudo no site do MIT 18.05 (enunciado e solução oficial). PDFs também na pasta do Drive: <a href="{{MEX2}}" target="_blank" rel="noopener">prática da P2</a> (<a href="{{MEX2G}}" target="_blank" rel="noopener">sol.</a>) · <a href="{{MPS07}}" target="_blank" rel="noopener">PSet 7</a> (<a href="{{MPS07G}}" target="_blank" rel="noopener">sol.</a>) · <a href="{{MPS08}}" target="_blank" rel="noopener">PSet 8</a> (<a href="{{MPS08G}}" target="_blank" rel="noopener">sol.</a>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Onde no site do MIT</th><th>Problemas</th><th>Estude</th></tr></thead>
+<tbody>
+<tr><td>EXAMS → Exam 2 Practice Questions</td><td>19, 20</td><td><a href="09-testes.html">§9</a>, <a href="06-mle.html#agrupados">6.7</a>, <a href="09-testes.html#gof">9.7</a>; revisão: <a href="20-revisao-guiada.html#t12">tipo 12</a></td></tr>
+<tr><td>ASSIGNMENTS → Problem Set 7</td><td>2, 3, 5</td><td><a href="02-bayes-discreto.html#sequencial">2.4</a>, <a href="03-preditiva-odds.html">§3</a>; revisão: <a href="20-revisao-guiada.html#t5">tipo 5</a></td></tr>
+<tr><td>ASSIGNMENTS → Problem Set 8</td><td>3</td><td><a href="08-nhst.html#z-poder">8.6</a>; revisão: <a href="20-revisao-guiada.html#t8">tipo 8</a></td></tr>
+</tbody></table></div>
+<div class="box tip"><span class="box-title">Mudou em relação à versão antiga</span><p>Esta versão pede só os problemas 19 e 20 da prática da P2. O "22(e)", que não existia no PDF da pasta, <b>saiu</b> da lista. Detalhe item a item no <a href="14-mapa-listas.html#l04">mapa das listas (14.3)</a>.</p></div>
+
+<h2 id="l5">21.6 Lista 5 — versão de 30/11</h2>
+<p>Tudo no livro online do Pishro-Nik (probabilitycourse.com), com solução na própria página. Os itens são os mesmos já mapeados em <a href="14-mapa-listas.html#l05">14.4</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Seção do livro</th><th>Itens</th><th>Estude</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.probabilitycourse.com/chapter8/8_3_4_solved_probs.php" target="_blank" rel="noopener">8.3.4</a> (problemas resolvidos de IC)</td><td>problemas 2, 3, 4, 5, 6a</td><td><a href="07-intervalos.html">§7</a>; revisão: <a href="20-revisao-guiada.html#t7">tipo 7</a></td></tr>
+<tr><td><a href="https://www.probabilitycourse.com/chapter8/8_4_3_hypothesis_testing_for_mean.php" target="_blank" rel="noopener">8.4.3</a> (testes para a média)</td><td>exemplos 8.24, 8.25, 8.26, 8.27</td><td><a href="09-testes.html#z">9.2</a>, <a href="09-testes.html#t">9.3</a>, <a href="08-nhst.html#beta-mu">8.8</a></td></tr>
+<tr><td><a href="https://www.probabilitycourse.com/chapter8/8_4_6_solved_probs.php" target="_blank" rel="noopener">8.4.6</a> (problemas resolvidos de testes)</td><td>problemas 1, 2, 3, 5</td><td><a href="08-nhst.html">§8</a>, <a href="09-testes.html#z">9.2</a>; revisão: <a href="20-revisao-guiada.html#t8">tipos 8</a> e <a href="20-revisao-guiada.html#t9">9</a></td></tr>
+</tbody></table></div>
+
+<h2 id="vf">21.7 Teste conceitual (clique e veja a explicação)</h2>
+<div class="vf" data-ans="F"><p>1. Se $P(H_1\mid y)=0{,}10$, a decisão bayesiana sempre é ficar com $H_0$.</p><div class="fb">Só com custos iguais (MAP). No Problema 1, com $C_M=30\,C_{FA}$, o limiar cai para 1/31 e a decisão é $H_1$.</div></div>
+<div class="vf" data-ans="V"><p>2. No Problema 2, $Y\mid H_1\sim N(0,\,1+\tau^2)$.</p><div class="fb">$Y=\theta+\varepsilon$ com $\theta\sim N(0,\tau^2)$ e $\varepsilon\sim N(0,1)$ independentes: as variâncias somam.</div></div>
+<div class="vf" data-ans="F"><p>3. Trocar $P(H_0)=0{,}9$ por $0{,}5$ muda o fator de Bayes do Problema 2.</p><div class="fb">O BF só usa as marginais $p(y\mid H_i)$. Muda a posterior e talvez a decisão MAP, não o BF.</div></div>
+<div class="vf" data-ans="V"><p>4. No Problema 2, trocar $\tau^2=4$ por $\tau^2=100$ inverte o lado para o qual o BF aponta.</p><div class="fb">Vai de ≈1,10 (leve, a favor de $H_1$) para ≈0,30 (a favor de $H_0$, $BF_{01}\approx3{,}3$).</div></div>
+<div class="vf" data-ans="F"><p>5. Uma prior mais vaga sob $H_1$ sempre diminui o BF, para qualquer observação.</p><div class="fb">A própria solução da professora avisa que não. Na calculadora, com $y=1{,}5$, o BF cresce de $\tau^2=0$ até $\tau^2=1{,}25$ e só depois cai. Com $y$ grande (teste $y=4$), passar de $\tau^2=1$ para $\tau^2=10$ aumenta o BF.</div></div>
+<div class="vf" data-ans="V"><p>6. O limiar $\frac{C_{FA}}{C_{FA}+C_M}$ vira $\frac12$ quando os dois erros custam o mesmo.</p><div class="fb">Com $C_M=C_{FA}$, o limiar é $\frac{1}{2}$: escolhe-se a hipótese mais provável, que é a regra MAP.</div></div>
+<p class="source-note">Fontes: material "Exercícios de teste de hipótese" postado pela professora Rosa Leão no Classroom em 30/11 (problem_malfunction.pdf, problema_anomalia_desempenho_gabarito.pdf, lista4.pdf, lista5.pdf). Soluções traduzidas; a variação do Problema 1, a calculadora e a seção 21.4 são extras do site.</p>

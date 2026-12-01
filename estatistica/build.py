@@ -31,6 +31,7 @@ PAGES = [
     ("18-regressao.html", "Regressão: inferência, múltipla e logística", "Regressão", "s11", ["CRL", "M26"]),
     ("19-formulario-lista3.html", "Formulário da Lista 3 (consulta rápida)", "Formulário Lista 3", "s4", ["M11", "M12", "M13", "M15", "L03"]),
     ("20-revisao-guiada.html", "Revisão guiada: resumo + questão resolvida", "Revisão guiada", "s12", ["P2", "L03", "LMLE", "L04", "L05"]),
+    ("21-exercicios-teste-hipotese.html", "Exercícios de teste de hipótese (Classroom, 30/11)", "Exercícios de teste de hipótese", "s3", ["CPF", "CPA", "CL4N", "CL5N", "CFB"]),
 ]
 
 # Arquivos da pasta pública da disciplina no Google Drive (código → (id, descrição curta))
@@ -89,6 +90,11 @@ DRIVE = {
     "CAN": ("1yw38Q8VMclPb2NKb86tNXT7xflzQipz7", "Slides: One-way ANOVA (Classroom, 24/11)"),
     "CRL": ("17Av21POARG1dNHueu-fFXODyvaXsmUbv", "Slides: Linear Regression (Classroom, 24/11)"),
     "CL3G": ("1I4lbSd4OxuYgQ9DyE_h3WLB8p5n2wwgx", "Gabarito da Lista 3 (Classroom, 24/11)"),
+    # Material "Exercícios de teste de hipótese" postado no Classroom em 30/11
+    "CPF": ("1RDtrHWJZPJGDfk8Wcf_ikeu__3oz8WEg", "Problema: alarme de falha com custos (Classroom, 30/11)"),
+    "CPA": ("1y6bljeyipDsLwZEIZP-raZgMF5hgPNNb", "Problema: anomalia de desempenho, com gabarito (Classroom, 30/11)"),
+    "CL4N": ("1gapIRqLjCtL7ZDQKNnOTC24ZbGBJVFvo", "Lista 4, versão de 30/11 (Classroom)"),
+    "CL5N": ("1i6tvKVoO9Si4SboUhuwb5RR9wLJ-8-F6", "Lista 5, versão de 30/11 (Classroom)"),
 }
 DRIVE_FOLDER_AULAS = "https://drive.google.com/drive/folders/1aHPftdRk7cT9nLovNcnw9wIZE1utM4AM"
 
