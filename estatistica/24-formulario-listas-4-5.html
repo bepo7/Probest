@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estatística (P2) de Probabilidade e Estatística: inferência bayesiana, MLE, intervalos de confiança e testes de hipótese, com exemplos resolvidos.">
+<title>Formulário Listas 4 e 5 · Probest P2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23176b87'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='serif'>θ</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body class="s13">
+<header class="site-header"><a class="brand" href="index.html">Probest P2 · Estatística</a><span class="header-actions"><a class="switch" href="../index.html">↔ Trocar matéria</a><button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">◐ tema</button></span></header>
+<div class="page-wrap">
+<nav class="site-nav" aria-label="Seções"><details ><summary>Seções do site</summary><ol start="0"><li><a href="index.html">Início e roteiro</a></li><li><a href="01-amostras.html">Da probabilidade à estatística</a></li><li><a href="02-bayes-discreto.html">Bayes com hipóteses discretas</a></li><li><a href="03-preditiva-odds.html">Probabilidade preditiva e odds</a></li><li><a href="04-bayes-continuo.html">Priors contínuas e conjugadas</a></li><li><a href="05-map-priors.html">MAP, escolha de priors, MAP × MLE</a></li><li><a href="06-mle.html">Máxima verossimilhança (MLE)</a></li><li><a href="07-intervalos.html">Intervalos de confiança</a></li><li><a href="08-nhst.html">Testes de hipótese: fundamentos</a></li><li><a href="09-testes.html">Catálogo de testes (z, t, χ², F)</a></li><li><a href="10-razao-verossimilhanca.html">Teste da razão de verossimilhança</a></li><li><a href="11-freq-bayes-regressao.html">Frequentista × Bayesiano, bootstrap, regressão</a></li><li><a href="12-exercicios.html">Exercícios de treino (com solução)</a></li><li><a href="13-formulario.html">Formulário + tabelas interativas</a></li><li><a href="14-mapa-listas.html">Mapa das listas, checklist e fontes</a></li><li><a href="15-materiais-mit.html">Materiais: resumos das aulas do MIT</a></li><li><a href="16-formulario-mle.html">Formulário da Lista MLE (consulta rápida)</a></li><li><a href="17-testes-bayesianos.html">Testes bayesianos: fator de Bayes e teste MAP</a></li><li><a href="18-regressao.html">Regressão: inferência, múltipla e logística</a></li><li><a href="19-formulario-lista3.html">Formulário da Lista 3 (consulta rápida)</a></li><li><a href="20-revisao-guiada.html">Revisão guiada: resumo + questão resolvida</a></li><li><a href="21-exercicios-teste-hipotese.html">Exercícios de teste de hipótese (Classroom, 30/11)</a></li><li><a href="22-lista4-resolvida.html">Lista 4 resolvida (MIT: PSets 7 e 8, prática da P2)</a></li><li><a href="23-lista5-resolvida.html">Lista 5 resolvida (Pishro-Nik, cap. 8)</a></li><li><a href="24-formulario-listas-4-5.html" aria-current="page">Formulário das Listas 4 e 5 (consulta rápida)</a></li></ol></details></nav>
+<main class="content">
+<span class="eyebrow">Extra · Consulta rápida</span>
+<h1>Formulário das Listas 4 e 5</h1>
+<p class="lead">Tudo o que você precisa para resolver a <a href="22-lista4-resolvida.html">Lista 4</a> e a <a href="23-lista5-resolvida.html">Lista 5</a> numa página: fórmulas, receitas, valores críticos e calculadoras. Os números das listas <b>não</b> estão aqui de propósito; cada bloco aponta para a seção do site com a explicação e um exemplo parecido.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Item da lista</th><th>Tipo</th><th>Bloco</th></tr></thead>
+<tbody>
+<tr><td>L4 · PSet 7 prob. 2</td><td>tabela bayesiana, prior/posterior predictive, limite $n\to\infty$</td><td><a href="#bayes">1</a></td></tr>
+<tr><td>L4 · PSet 7 prob. 3</td><td>odds a priori, a posteriori e preditivas</td><td><a href="#odds">2</a></td></tr>
+<tr><td>L4 · PSet 7 prob. 5</td><td>fator de Bayes com Poisson</td><td><a href="#odds">2</a></td></tr>
+<tr><td>L4 · PSet 8 prob. 3</td><td>teste z unilateral, limiar, potência, nº de medições</td><td><a href="#nhst">4</a>, <a href="#poder">5</a></td></tr>
+<tr><td>L4 · Prática 19</td><td>catálogo de testes (t duas amostras, χ², ANOVA, F)</td><td><a href="#catalogo">7</a></td></tr>
+<tr><td>L4 · Prática 20</td><td>pmf Binomial, MLE, χ² de aderência com parâmetro estimado</td><td><a href="#gof">8</a></td></tr>
+<tr><td>L5 · 8.3.4 (2–6a)</td><td>intervalos de confiança e tamanho de amostra</td><td><a href="#ic">3</a></td></tr>
+<tr><td>L5 · 8.4.3 (8.24–8.27)</td><td>testes z e t para a média, β(μ)</td><td><a href="#nhst">4</a>, <a href="#poder">5</a></td></tr>
+<tr><td>L5 · 8.4.6 (1, 2, 3, 5)</td><td>teste discreto, z bilateral/unilateral, p-valor</td><td><a href="#discreto">6</a>, <a href="#nhst">4</a></td></tr>
+<tr><td>Material de 30/11</td><td>fator de Bayes com prior Normal, decisão com custos</td><td><a href="#bayes-teste">9</a></td></tr>
+</tbody></table></div>
+
+<h2 id="bayes">1. Tabela bayesiana e preditivas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Hipótese</th><th class="num">Prior</th><th class="num">Likelihood $P(D\mid H_i)$</th><th class="num">Numerador</th><th class="num">Posterior</th></tr></thead>
+<tbody>
+<tr><td>$H_i$</td><td class="num">$p_i$</td><td class="num">$\ell_i$</td><td class="num">$p_i\ell_i$</td><td class="num">$p_i\ell_i/T$</td></tr>
+<tr class="total"><td>Total</td><td class="num">1</td><td class="num">—</td><td class="num">$T=P(D)$</td><td class="num">1</td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div class="card"><h3>Preditivas</h3>
+<p><b>A priori</b> (antes): $P(x)=\sum_i P(x\mid H_i)\,P(H_i)$ = total da coluna numerador.</p>
+<p><b>A posteriori</b> (próximo dado): $P(x_{\text{novo}}\mid D)=\sum_i P(x_{\text{novo}}\mid H_i)\,P(H_i\mid D)$. Use a coluna <b>posterior</b>.</p></div>
+<div class="card"><h3>Dado de $k$ faces, $n$ lançamentos</h3>
+<p>Todos $\le k$: likelihood $(1/k)^n$; algum $\gt k$: <b>0</b>.</p>
+<p>Limite $n\to\infty$: divida numerador e denominador pelo termo do <b>menor</b> dado possível; razões $(k_{\min}/k)^n\to0$, então a posterior do menor dado → 1.</p>
+<p>Ranking do próximo valor: valores gerados por <b>mais</b> dados sobreviventes são mais prováveis; empates dentro de cada faixa.</p></div>
+</div>
+<p>Teoria: <a href="02-bayes-discreto.html">§2</a>, <a href="03-preditiva-odds.html">§3.1–3.3</a>. Resolvido: <a href="22-lista4-resolvida.html#ps7-2">22.1</a>.</p>
+<div data-widget="bayes-table" data-rows="H1;1/3;|H2;1/3;|H3;1/3;"></div>
+
+<h2 id="odds">2. Odds e fator de Bayes</h2>
+<div class="grid2">
+<div class="card"><h3>Odds</h3>
+$$O(A)=\frac{P(A)}{1-P(A)},\qquad P(A)=\frac{O}{1+O}.$$
+<p>Com 3+ hipóteses, divida pela soma de <b>todas</b> as outras: $O(H_1)=\frac{P(H_1)}{1-P(H_1)}$.</p>
+<p>"1 para 10" ⇒ $O=1/10$.</p></div>
+<div class="card"><h3>Atualização</h3>
+$$O(H\mid D)=BF\times O(H),\qquad BF=\frac{P(D\mid H)}{P(D\mid H^c)}.$$
+<p>Dados independentes: $BF$s se <b>multiplicam</b> (em log, somam).</p>
+<p>Odds <b>preditivas</b>: calcule $P(\text{cara}\mid D)$ pela preditiva e depois converta para odds.</p></div>
+</div>
+<div class="box tip"><span class="box-title">BF com Poisson (atalho)</span>
+<p>$P(k\mid\lambda)=e^{-\lambda}\lambda^k/k!$. Com $n$ observações e soma $S=\sum k_j$, os fatoriais se cancelam:</p>
+$$BF=\frac{P(D\mid\lambda_1)}{P(D\mid\lambda_2)}=\Big(\frac{\lambda_1}{\lambda_2}\Big)^{S}e^{-n(\lambda_1-\lambda_2)}.$$
+<p>Só precisa da <b>soma</b> e do <b>número</b> de observações. Faça em log se os números ficarem grandes.</p></div>
+<p>Teoria: <a href="03-preditiva-odds.html#odds">3.4–3.6</a>. Resolvidos: <a href="22-lista4-resolvida.html#ps7-3">22.2</a>, <a href="22-lista4-resolvida.html#ps7-5">22.3</a>.</p>
+
+<h2 id="ic">3. Intervalos de confiança (Lista 5, 8.3.4)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Situação</th><th>Intervalo de $(1-\alpha)100\%$</th><th>Onde</th></tr></thead>
+<tbody>
+<tr><td>Média, σ conhecido (Normal, ou $n$ grande)</td><td>$\bar X\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$</td><td><a href="07-intervalos.html#z">7.3</a></td></tr>
+<tr><td>Média, σ desconhecido, $n$ grande</td><td>$\bar X\pm z_{\alpha/2}\dfrac{S}{\sqrt n}$</td><td><a href="07-intervalos.html#grande">7.4</a></td></tr>
+<tr><td>Média, Normal, σ desconhecido</td><td>$\bar X\pm t_{\alpha/2,\,n-1}\dfrac{S}{\sqrt n}$</td><td><a href="07-intervalos.html#t">7.7</a></td></tr>
+<tr><td>Variância, Normal</td><td>$\Big[\dfrac{(n-1)S^2}{\chi^2_{\alpha/2,\,n-1}},\ \dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2,\,n-1}}\Big]$</td><td><a href="07-intervalos.html#var">7.8</a></td></tr>
+<tr><td>Proporção (conservador)</td><td>$\bar X\pm\dfrac{z_{\alpha/2}}{2\sqrt n}$</td><td><a href="07-intervalos.html#prop">7.5</a></td></tr>
+<tr><td>Valores em $[a,b]$, $n$ grande</td><td>$\bar X\pm z_{\alpha/2}\dfrac{b-a}{2\sqrt n}$ (usa $\sigma\le\frac{b-a}2$)</td><td><a href="07-intervalos.html#limitado">7.6</a></td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div class="card"><h3>Tamanho de amostra</h3>
+<p>Margem $\le E$ para proporção: $n\ge\Big(\dfrac{z_{\alpha/2}}{2E}\Big)^2$.</p>
+<p>Para média com σ conhecido: $n\ge\Big(\dfrac{z_{\alpha/2}\,\sigma}{E}\Big)^2$.</p>
+<p>Sempre <b>arredonde para cima</b>.</p></div>
+<div class="card"><h3>Qual usar?</h3>
+<ol>
+<li>É variância? → χ².</li>
+<li>σ conhecido? → $z$.</li>
+<li>σ desconhecido e dados Normais com $n$ pequeno? → $t$ com $n-1$ g.l.</li>
+<li>σ desconhecido, $n$ grande (≳ 30)? → $z$ com $S$.</li>
+</ol>
+<p>Cuidado: o problema pode dar $S^2$ (variância); tire a raiz.</p></div>
+</div>
+<div data-widget="ci"></div>
+
+<h2 id="nhst">4. Testes para a média (z e t)</h2>
+<p>Estatística: $W=\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}$ (σ conhecido) ou $W=\dfrac{\bar X-\mu_0}{S/\sqrt n}$ (σ desconhecido).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>$H_1$</th><th>Rejeita $H_0$ se</th><th>p-valor (z)</th></tr></thead>
+<tbody>
+<tr><td>$\mu\ne\mu_0$ (bilateral)</td><td>$|W|\gt z_{\alpha/2}$ ou $t_{\alpha/2,n-1}$</td><td>$2\,[1-\Phi(|w|)]$</td></tr>
+<tr><td>$\mu\gt\mu_0$</td><td>$W\gt z_\alpha$ ou $t_{\alpha,n-1}$</td><td>$1-\Phi(w)$</td></tr>
+<tr><td>$\mu\lt\mu_0$</td><td>$W\lt-z_\alpha$ ou $-t_{\alpha,n-1}$</td><td>$\Phi(w)$</td></tr>
+</tbody></table></div>
+<ul>
+<li>$z$ se σ conhecido <b>ou</b> $n$ grande (troca σ por $S$); $t$ com $n-1$ g.l. se dados Normais, σ desconhecido e $n$ pequeno.</li>
+<li>$H_0$ composta ($\mu\le\mu_0$): faça as contas no <b>pior caso</b> $\mu=\mu_0$.</li>
+<li>Limiar em escala de $\bar X$: $c=\mu_0+z_\alpha\,\sigma/\sqrt n$ (unilateral à direita).</li>
+<li>Rejeita $H_0$ ⇔ p-valor $\lt\alpha$. Bilateral: aceita $H_0$ ⇔ $\mu_0$ está dentro do IC de $(1-\alpha)100\%$.</li>
+<li>Erro tipo I: rejeitar $H_0$ verdadeira (prob. α). Tipo II: aceitar $H_0$ falsa (prob. β). Potência $=1-\beta$.</li>
+<li>α é $P(\text{rejeitar}\mid H_0)$, <b>não</b> $P(H_0\mid\text{rejeitou})$; essa última exige prior (PSet 8, 3b-iii).</li>
+</ul>
+<p>Teoria: <a href="08-nhst.html">§8</a>, <a href="09-testes.html#z">9.2</a>, <a href="09-testes.html#t">9.3</a>. Resolvidos: <a href="23-lista5-resolvida.html#ex">23.2</a>, <a href="23-lista5-resolvida.html#testes">23.3</a>.</p>
+
+<h2 id="poder">5. β, potência e tamanho de amostra (teste z)</h2>
+<p>Com $\delta=\dfrac{\mu-\mu_0}{\sigma/\sqrt n}$ (distância da verdade a $H_0$ em erros-padrão):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Teste</th><th>$\beta(\mu)$ = P(aceitar $H_0$ | $\mu$)</th></tr></thead>
+<tbody>
+<tr><td>Bilateral</td><td>$\Phi(z_{\alpha/2}-\delta)-\Phi(-z_{\alpha/2}-\delta)$</td></tr>
+<tr><td>Unilateral, $H_1:\mu\gt\mu_0$</td><td>$\Phi(z_\alpha-\delta)$</td></tr>
+<tr><td>Unilateral, $H_1:\mu\lt\mu_0$</td><td>$1-\Phi(-z_\alpha-\delta)$</td></tr>
+</tbody></table></div>
+<div class="box def"><span class="box-title">Nº de medições para potência $1-\beta$ (unilateral)</span>
+$$n\ge\Big(\frac{(z_\alpha+z_\beta)\,\sigma}{\mu_1-\mu_0}\Big)^2,$$
+<p>com $z_\beta$ = valor com área β à direita (para potência 0,9, $z_{0{,}1}=1{,}2816$). Arredonde para cima e confira a potência com o $n$ achado. É a conta do PSet 8, problema 3(c).</p></div>
+<div data-widget="power" data-init="100,104,8,4,0.05,right"></div>
+<p class="kbd-hint">Troque pelos números do seu problema ($\mu_0$, a alternativa, σ, $n$, α e o lado do teste). A calculadora dá o limiar em $\bar x$, a potência e o $n$ aproximado para potência 0,9.</p>
+
+<h2 id="discreto">6. Teste com distribuição discreta (8.4.6, prob. 1)</h2>
+<ol class="steps">
+<li>Veja para que lado a estatística vai sob $H_1$ (maior ou menor) e escreva a regra "rejeita se $X\gt c$" (ou $\lt c$).</li>
+<li>Escreva $P(\text{rejeitar}\mid H_0)$ em função de $c$. Geométrica: $P(X\gt c)=(1-\theta)^c$. Binomial: some a cauda.</li>
+<li>Escolha o <b>menor</b> $c$ inteiro com $P(\text{rejeitar}\mid H_0)\le\alpha$. O nível efetivo fica abaixo de α.</li>
+<li>$\beta=P(\text{aceitar}\mid H_1)$, com a distribuição de $H_1$.</li>
+</ol>
+<p>Teoria: <a href="08-nhst.html#binomial">8.4</a>, <a href="08-nhst.html#exp">8.7</a>.</p>
+
+<h2 id="catalogo">7. Catálogo de testes (Prática 19)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Teste</th><th>Estatística</th><th>Distribuição sob $H_0$</th><th>Onde</th></tr></thead>
+<tbody>
+<tr><td>t de duas amostras (var. iguais)</td><td>$\dfrac{\bar x-\bar y}{s_p\sqrt{1/n+1/m}}$, $s_p^2=\dfrac{(n-1)s_x^2+(m-1)s_y^2}{n+m-2}$</td><td>$t_{n+m-2}$</td><td><a href="09-testes.html#t2">9.4</a></td></tr>
+<tr><td>F (variâncias iguais)</td><td>$s_x^2/s_y^2$</td><td>$F_{n-1,\,m-1}$</td><td><a href="09-testes.html#f">9.9</a></td></tr>
+<tr><td>ANOVA de um fator</td><td>$MS_B/MS_W$</td><td>$F_{k-1,\,N-k}$</td><td><a href="09-testes.html#anova">9.10</a></td></tr>
+<tr><td>χ² de aderência</td><td>$\sum\dfrac{(O-E)^2}{E}$</td><td>$\chi^2$ (ver bloco 8)</td><td><a href="09-testes.html#gof">9.7</a></td></tr>
+</tbody></table></div>
+
+<h2 id="gof">8. MLE Binomial e χ² de aderência (Prática 20)</h2>
+<div class="grid2">
+<div class="card"><h3>MLE com dados Binomiais</h3>
+<p>$m$ grupos, cada um com $N$ tentativas, $x_j$ sucessos:</p>
+$$\hat\theta=\frac{\sum x_j}{mN}=\frac{\bar x}{N}.$$
+<p>Com tabela de contagens: $\bar x=\dfrac{\sum(\text{valor}\times\text{contagem})}{\sum\text{contagens}}$.</p></div>
+<div class="card"><h3>χ² de aderência</h3>
+<ol>
+<li>Probabilidade de cada classe com $\hat\theta$ (última classe pega a cauda: $x\ge k$).</li>
+<li>$E_i=(\text{total})\times p_i$.</li>
+<li>$X^2=\sum\frac{(O_i-E_i)^2}{E_i}$.</li>
+<li>g.l. $=$ classes $-1-$ (nº de parâmetros estimados). Um parâmetro ⇒ classes $-2$.</li>
+<li>p-valor $=P(\chi^2_{gl}\gt X^2)$; rejeita se $\lt\alpha$.</li>
+</ol></div>
+</div>
+<p>Teoria: <a href="06-mle.html#agrupados">6.7</a>, <a href="09-testes.html#gof">9.7</a>. Resolvido: <a href="22-lista4-resolvida.html#ex2-20">22.6</a>.</p>
+
+<h2 id="bayes-teste">9. Testes bayesianos (material de 30/11)</h2>
+<div class="grid2">
+<div class="card"><h3>Fator de Bayes e MAP</h3>
+$$BF_{10}=\frac{p(D\mid H_1)}{p(D\mid H_0)},\qquad P(H_1\mid D)=\frac{BF\,P(H_1)}{P(H_0)+BF\,P(H_1)}.$$
+<p>MAP escolhe $H_1$ ⇔ $BF\gt P(H_0)/P(H_1)$.</p>
+<p>Prior Normal: $Y\mid\theta\sim N(\theta,\sigma^2)$, $\theta\sim N(0,\tau^2)$ ⇒ $Y\mid H_1\sim N(0,\sigma^2+\tau^2)$.</p></div>
+<div class="card"><h3>Decisão com custos</h3>
+<p>$C_{FA}$: alarme falso; $C_M$: deixar passar.</p>
+$$\text{decide }H_1\iff P(H_1\mid y)\gt\frac{C_{FA}}{C_{FA}+C_M}.$$
+<p>Custos iguais ⇒ limiar $\frac12$ (MAP).</p></div>
+</div>
+<p>Teoria e resolvidos: <a href="21-exercicios-teste-hipotese.html">§21</a>, <a href="17-testes-bayesianos.html">§17</a>.</p>
+
+<h2 id="tabelas">10. Valores críticos mais usados</h2>
+<div class="grid2">
+<div class="card"><h3>Normal: $z_a$ (área $a$ à direita)</h3>
+<div class="table-wrap"><table><thead><tr><th class="num">$a$</th><th class="num">$z_a$</th><th>Uso típico</th></tr></thead><tbody>
+<tr><td class="num">0,10</td><td class="num">1,2816</td><td>potência 0,9 ($z_\beta$)</td></tr>
+<tr><td class="num">0,05</td><td class="num">1,6449</td><td>unilateral 5%; IC 90%</td></tr>
+<tr><td class="num">0,04</td><td class="num">1,7507</td><td>unilateral 4%</td></tr>
+<tr><td class="num">0,025</td><td class="num">1,9600</td><td>bilateral 5%; IC 95%</td></tr>
+<tr><td class="num">0,01</td><td class="num">2,3263</td><td>unilateral 1%; IC 98%</td></tr>
+<tr><td class="num">0,005</td><td class="num">2,5758</td><td>bilateral 1%; IC 99%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>$t_{a,\,gl}$ e $\chi^2_{0{,}05,\,gl}$</h3>
+<div class="table-wrap"><table><thead><tr><th class="num">gl</th><th class="num">$t_{0{,}05}$</th><th class="num">$t_{0{,}025}$</th><th class="num">$\chi^2_{0{,}05}$</th></tr></thead><tbody>
+<tr><td class="num">3</td><td class="num">2,353</td><td class="num">3,182</td><td class="num">7,815</td></tr>
+<tr><td class="num">4</td><td class="num">2,132</td><td class="num">2,776</td><td class="num">9,488</td></tr>
+<tr><td class="num">8</td><td class="num">1,860</td><td class="num">2,306</td><td class="num">15,507</td></tr>
+<tr><td class="num">15</td><td class="num">1,753</td><td class="num">2,131</td><td class="num">24,996</td></tr>
+<tr><td class="num">30</td><td class="num">1,697</td><td class="num">2,042</td><td class="num">43,773</td></tr>
+</tbody></table></div></div>
+</div>
+<p>Outros valores: use a calculadora abaixo (digite a área da cauda direita).</p>
+<div data-widget="tables"></div>
+
+<h2 id="armadilhas">11. Armadilhas das listas</h2>
+<ul>
+<li>Usar a <b>prior</b> em vez da posterior na preditiva a posteriori.</li>
+<li>Odds ≠ probabilidade: converter no fim com $p=O/(1+O)$.</li>
+<li>Esquecer de tirar a raiz quando o enunciado dá $S^2$.</li>
+<li>Usar $z_\alpha$ num teste bilateral (é $z_{\alpha/2}$) ou $z_{\alpha/2}$ num IC unilateral.</li>
+<li>Usar $n$ em vez de $n-1$ nos graus de liberdade do $t$ e do χ² da variância.</li>
+<li>χ² de aderência com parâmetro estimado: subtrair 1 g.l. a mais por parâmetro.</li>
+<li>Tamanho de amostra: arredondar para <b>cima</b>, mesmo que dê 751,1.</li>
+<li>Teste discreto: o nível real fica abaixo de α; não "arredonde" o limiar para o lado que estoura α.</li>
+</ul>
+
+<div class="mit-links"><span>PDFs desta página (Drive):</span><a href="https://drive.google.com/file/d/1gapIRqLjCtL7ZDQKNnOTC24ZbGBJVFvo/view" target="_blank" rel="noopener" title="Lista 4, versão de 30/11 (Classroom)">CL4N</a><a href="https://drive.google.com/file/d/1i6tvKVoO9Si4SboUhuwb5RR9wLJ-8-F6/view" target="_blank" rel="noopener" title="Lista 5, versão de 30/11 (Classroom)">CL5N</a><a href="https://drive.google.com/file/d/1GrVVl5QZtlKpjc1ZMferBVI-sTk3rwMA/view" target="_blank" rel="noopener" title="MIT · Prática da Prova 2 (com tabelas)">MEX2</a><a href="15-materiais-mit.html">resumos das aulas →</a></div>
+<div class="pager"><a href="23-lista5-resolvida.html">← Lista 5 resolvida (Pishro-Nik, cap. 8)</a><span></span></div>
+</main>
+</div>
+</body>
+</html>
