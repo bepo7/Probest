@@ -1,0 +1,143 @@
+<span class="eyebrow">Seção 22 · Lista 4 completa</span>
+<h1>Lista 4 resolvida: problemas do MIT 18.05</h1>
+<p class="lead">A <a href="{{CL4N}}" target="_blank" rel="noopener">Lista 4 (versão de 30/11)</a> manda buscar os exercícios no site do MIT. Eles estão aqui traduzidos, com campos para conferir a resposta e a solução oficial adaptada: <b>Problem Set 7</b> (2, 3, 5), <b>Problem Set 8</b> (3) e <b>Exam 2 Practice</b> (19, 20). Tente cada item antes de abrir a solução.</p>
+
+<div class="box tip"><span class="box-title">Origem e licença</span>
+<p>Enunciados e soluções traduzidos e adaptados de J. Orloff e J. French Kamrin, <i>18.05 Introduction to Probability and Statistics</i>, Spring 2022, Massachusetts Institute of Technology: MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/" target="_blank" rel="noopener">ocw.mit.edu</a>. Licença <a href="https://ocw.mit.edu/terms/" target="_blank" rel="noopener">Creative Commons BY-NC-SA</a>; esta adaptação segue a mesma licença. Originais em PDF: <a href="{{MPS07}}" target="_blank" rel="noopener">PSet 7</a> (<a href="{{MPS07G}}" target="_blank" rel="noopener">sol.</a>) · <a href="{{MPS08}}" target="_blank" rel="noopener">PSet 8</a> (<a href="{{MPS08G}}" target="_blank" rel="noopener">sol.</a>) · <a href="{{MEX2}}" target="_blank" rel="noopener">prática da P2</a> (<a href="{{MEX2G}}" target="_blank" rel="noopener">sol.</a>).</p></div>
+
+<div class="toc"><strong>Nesta página</strong><ol>
+<li><a href="#ps7-2">PSet 7, problema 2 — previsão com dados (dice)</a></li>
+<li><a href="#ps7-3">PSet 7, problema 3 — odds com moedas</a></li>
+<li><a href="#ps7-5">PSet 7, problema 5 — Bayes no cinema (Poisson)</a></li>
+<li><a href="#ps8-3">PSet 8, problema 3 — teste z com radares</a></li>
+<li><a href="#ex2-19">Prática da P2, problema 19</a></li>
+<li><a href="#ex2-20">Prática da P2, problema 20 — Binomial, MLE e χ²</a></li>
+</ol></div>
+
+<h2 id="ps7-2">22.1 PSet 7, problema 2 — previsão</h2>
+<div class="exercise"><span class="tag">tabela bayesiana</span><span class="tag">preditiva</span>
+<p>Tenho cinco dados (de 4, 6, 8, 12 e 20 faces) e escolho um ao acaso (uniforme). Lanço esse dado $n$ vezes e digo que, milagrosamente, <b>todos os lançamentos deram 7</b>. Suponha que eu esteja falando a verdade.</p>
+<p>(a) Considere só o primeiro lançamento. Ache a probabilidade preditiva <b>a priori</b> de o primeiro lançamento dar 7 e a preditiva <b>a posteriori</b> (depois do primeiro) de o segundo dar 7. Ache também as posteriores de cada dado depois do primeiro lançamento.<br>
+(b) Ache $P(H\mid\text{dados})$ para cada dado depois dos $n$ lançamentos (em função de $n$). Qual o limite de cada uma quando $n\to\infty$? Por que faz sentido?<br>
+(c) Dado que os 10 primeiros lançamentos deram 7 ($n=10$), ordene os possíveis valores do próximo lançamento do mais provável ao menos provável, indicando empates. Não precisa fazer contas.<br>
+(d) Seja $x_i$ o resultado do $i$-ésimo lançamento. Ache a pmf preditiva a posteriori de $x_{n+1}$, isto é, $P(x_{n+1}\mid x_1=7,\dots,x_n=7)$ para $x_{n+1}=1,\dots,20$. (Use (b) e a lei da probabilidade total; muitos valores coincidem.)<br>
+(e) Para qual função a pmf de (d) converge quando $n\to\infty$? Por quê?</p>
+<span class="ans" data-label="(a) prior predictive de 7" data-answer="31/600" data-tol="0.0005"></span><span class="ans" data-label="(a) P(dado de 8 | 1º = 7)" data-answer="15/31" data-tol="0.001"></span><span class="ans" data-label="(a) posterior predictive do 2º = 7" data-answer="0.0970" data-tol="0.0005"></span>
+<details class="sol"><summary>Solução</summary><div>
+<p><b>(a)</b> Hipóteses $D_4,D_6,D_8,D_{12},D_{20}$. O 7 é impossível nos dados de 4 e 6.</p>
+<div class="table-wrap"><table><thead><tr><th>Hip.</th><th class="num">Prior</th><th class="num">Likelihood</th><th class="num">Numerador</th><th class="num">Posterior</th></tr></thead><tbody>
+<tr><td>$D_4$</td><td class="num">1/5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>$D_6$</td><td class="num">1/5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>$D_8$</td><td class="num">1/5</td><td class="num">1/8</td><td class="num">1/40</td><td class="num">15/31 ≈ 0,4839</td></tr>
+<tr><td>$D_{12}$</td><td class="num">1/5</td><td class="num">1/12</td><td class="num">1/60</td><td class="num">10/31 ≈ 0,3226</td></tr>
+<tr><td>$D_{20}$</td><td class="num">1/5</td><td class="num">1/20</td><td class="num">1/100</td><td class="num">6/31 ≈ 0,1935</td></tr>
+<tr class="total"><td>Total</td><td class="num">1</td><td></td><td class="num">$T=31/600$</td><td class="num">1</td></tr></tbody></table></div>
+<p>A preditiva a priori é o total do numerador: $P(R_1)=T=31/600\approx0{,}0517$. (O PDF do MIT tem um erro de digitação e escreve 0,0157.)</p>
+<p>Preditiva a posteriori, pela probabilidade total com as posteriores:</p>
+$$P(R_2\mid R_1)=\tfrac18(0{,}4839)+\tfrac1{12}(0{,}3226)+\tfrac1{20}(0{,}1935)\approx0{,}0970.$$
+<p><b>(b)</b> A likelihood de $n$ setes é $(1/8)^n$, $(1/12)^n$, $(1/20)^n$ (e 0 para $D_4$, $D_6$). Com $T=\frac15\big[(\frac18)^n+(\frac1{12})^n+(\frac1{20})^n\big]$, a posterior de $D_k$ é $\frac{1}{5T}(1/k)^n$. Multiplicando em cima e embaixo por $8^n$:</p>
+$$P(D_8\mid\text{dados})=\frac{1}{1+(\frac23)^n+(\frac25)^n},\quad P(D_{12}\mid\text{dados})=\frac{(\frac23)^n}{1+(\frac23)^n+(\frac25)^n},\quad P(D_{20}\mid\text{dados})=\frac{(\frac25)^n}{1+(\frac23)^n+(\frac25)^n}.$$
+<p>Como $(2/3)^n\to0$ e $(2/5)^n\to0$, $P(D_8\mid\text{dados})\to1$ e as outras $\to0$: por improvável que seja tirar $n$ setes, é muito mais provável com o dado de 8 do que com os maiores.</p>
+<p><b>(c)</b> Os dados de 4 e 6 já foram descartados. Valores 1–8 saem nos três dados restantes; 9–12 só nos de 12 e 20; 13–20 só no de 20. Dentro de cada grupo os valores são igualmente prováveis. Ordem: <b>1 a 8 (empatados) &gt; 9 a 12 (empatados) &gt; 13 a 20 (empatados)</b>.</p>
+<p><b>(d)</b> Com $T$ de (b):</p>
+$$x\in\{1,\dots,8\}:\ \tfrac{1}{5T}\Big[(\tfrac18)^n\tfrac18+(\tfrac1{12})^n\tfrac1{12}+(\tfrac1{20})^n\tfrac1{20}\Big];\qquad x\in\{9,\dots,12\}:\ \tfrac{1}{5T}\Big[(\tfrac1{12})^n\tfrac1{12}+(\tfrac1{20})^n\tfrac1{20}\Big];$$
+$$x\in\{13,\dots,20\}:\ \tfrac{1}{5T}(\tfrac1{20})^n\tfrac1{20}.$$
+<p>Bate com a ordem de (c).</p>
+<p><b>(e)</b> Converge para $1/8$ em $x=1,\dots,8$ e 0 em $9\le x\le20$: no limite, o dado é o de 8 faces com probabilidade 1.</p>
+</div></details></div>
+
+<h2 id="ps7-3">22.2 PSet 7, problema 3 — odds</h2>
+<div class="exercise"><span class="tag">odds</span><span class="tag">preditiva</span>
+<p>Uma gaveta tem 50 moedas: 10 com $p=0{,}3$ de cara, 30 com $p=0{,}5$ e 10 com $p=0{,}7$. Você tira uma ao acaso e a lança.</p>
+<p>(a) Quais as odds (a priori) de ter tirado uma moeda 0,3? E uma 0,7?<br>
+(b) Quais as odds preditivas a priori de dar cara?<br>
+(c) Suponha que deu cara. (i) Quais as odds a posteriori de a moeda ser 0,3? (ii) E 0,7?<br>
+(d) Quais as odds preditivas a posteriori de cara no segundo lançamento?</p>
+<span class="ans" data-label="(a) odds da moeda 0,3" data-answer="1/4" data-tol="0.001"></span><span class="ans" data-label="(c)(i) odds a posteriori da moeda 0,3" data-answer="12/88" data-tol="0.001"></span><span class="ans" data-label="(c)(ii) odds a posteriori da moeda 0,7" data-answer="28/72" data-tol="0.001"></span><span class="ans" data-label="(d) odds preditivas de cara" data-answer="0.532/0.468" data-tol="0.002"></span>
+<details class="sol"><summary>Solução</summary><div>
+<p><b>(a)</b> Odds de $A$ $=P(A)/P(A^c)$. As duas moedas têm $P=0{,}2$, logo odds $=0{,}2/0{,}8=1/4$.</p>
+<p><b>(b)</b> Tabela com $D_1=$ "cara no 1º lançamento":</p>
+<div class="table-wrap"><table><thead><tr><th>Hip.</th><th class="num">Prior</th><th class="num">$P(D_1\mid H)$</th><th class="num">Numerador</th><th class="num">Posterior</th></tr></thead><tbody>
+<tr><td>$C_{0,3}$</td><td class="num">0,2</td><td class="num">0,3</td><td class="num">0,06</td><td class="num">0,12</td></tr>
+<tr><td>$C_{0,5}$</td><td class="num">0,6</td><td class="num">0,5</td><td class="num">0,30</td><td class="num">0,60</td></tr>
+<tr><td>$C_{0,7}$</td><td class="num">0,2</td><td class="num">0,7</td><td class="num">0,14</td><td class="num">0,28</td></tr>
+<tr class="total"><td>Total</td><td class="num">1</td><td></td><td class="num">0,50</td><td class="num">1</td></tr></tbody></table></div>
+<p>$P(\text{cara})=0{,}50$, $P(\text{coroa})=0{,}50$, então as odds de cara são <b>1</b> (meio a meio).</p>
+<p><b>(c)</b> (i) $0{,}12/0{,}88=12/88\approx0{,}136$. (ii) $0{,}28/0{,}72=28/72\approx0{,}389$.</p>
+<p><b>(d)</b> $P(\text{cara}\mid D_1)=0{,}12(0{,}3)+0{,}60(0{,}5)+0{,}28(0{,}7)=0{,}532$; coroa: $0{,}468$. Odds $=0{,}532/0{,}468\approx1{,}137$.</p>
+</div></details></div>
+
+<h2 id="ps7-5">22.3 PSet 7, problema 5 — Bayes no cinema</h2>
+<div class="exercise"><span class="tag">fator de Bayes</span><span class="tag">Poisson</span>
+<p>Um cinema tem dois bilheteiros, Oscar e Emmy, e só um trabalha por dia. O número $X$ de ingressos recolhidos por hora segue uma Poisson de média $\lambda$: $P(X=k)=e^{-\lambda}\lambda^k/k!$, $k=0,1,2,\dots$ Oscar recolhe em média 10 por hora; Emmy, 15. Num dia em que o gerente está doente em casa, era para Emmy trabalhar, mas ele acha que as odds de Oscar estar cobrindo Emmy são de <b>1 para 10</b>. Ele acompanha as vendas e vê, em 5 horas, 12, 10, 11, 4 e 11 ingressos. Quais as odds a posteriori de Oscar estar trabalhando?</p>
+<span class="ans" data-label="fator de Bayes Oscar/Emmy" data-answer="254.09" data-tol="0.5"></span><span class="ans" data-label="odds a posteriori de Oscar" data-answer="25.41" data-tol="0.05"></span>
+<details class="sol"><summary>Solução</summary><div>
+<p>Com $\sum k=48$, os fatoriais se cancelam:</p>
+$$P(D\mid\text{Oscar})=\frac{10^{48}e^{-50}}{12!\,10!\,11!\,4!\,11!},\qquad P(D\mid\text{Emmy})=\frac{15^{48}e^{-75}}{12!\,10!\,11!\,4!\,11!},$$
+$$BF=\Big(\tfrac{10}{15}\Big)^{48}e^{25}\approx254{,}09.$$
+<p>Odds a posteriori $=$ odds a priori $\times BF=\frac1{10}\times254{,}09\approx\mathbf{25{,}41}$. Muito provavelmente é Oscar. (Mesma conta do <a href="03-preditiva-odds.html#poisson">Exemplo 3.4</a>.)</p>
+</div></details></div>
+
+<h2 id="ps8-3">22.4 PSet 8, problema 3 — teste z</h2>
+<div class="exercise"><span class="tag">teste z</span><span class="tag">potência</span><span class="tag">tamanho de amostra</span>
+<p>Três radares medem a velocidade numa estrada com limite de 40 mph. Cada radar tem erro de medida $N(0,5^2)$. Para um carro, seja $\bar x$ a média das três leituras. A suposição padrão é de que o carro não está acima do limite.</p>
+<p>(a) Descreva a situação como NHST. As hipóteses naturais são simples ou compostas?<br>
+(b) A polícia quer um limiar para $\bar x$ de modo que no máximo 4% dos motoristas que respeitam o limite sejam multados por engano (de forma conservadora: no máximo 4% de quem anda a exatamente 40 mph). (i) Que limiar usar? (ii) Esboce um gráfico. (iii) Qual a probabilidade de alguém multado não estar acima do limite? (iv) Se ninguém mais correr ali, que porcentagem das multas é dada por engano?<br>
+(c) Qual a potência do teste contra a alternativa de que o carro anda a 45 mph? Quantos radares são necessários para potência 0,9 com $\alpha=0{,}04$?</p>
+<span class="ans" data-label="(b)(i) limiar para x̄" data-answer="45.054" data-tol="0.01"></span><span class="ans" data-label="(c) potência com 3 radares" data-answer="0.493" data-tol="0.002"></span><span class="ans" data-label="(c) nº de radares para potência 0,9" data-answer="10" data-tol="0"></span>
+<details class="sol"><summary>Solução</summary><div>
+<p><b>(a)</b> Seja $\mu$ a velocidade real. $x_i\sim N(\mu,5^2)$, logo $\bar x\sim N(\mu,5^2/3)$. $H_0$: não está acima do limite, $\mu\le40$. $H_A$: está, $\mu\gt40$. As duas são <b>compostas</b>. Nas contas usamos $H_0:\mu=40$ (simples), o pior caso.</p>
+<p><b>(b)</b> (i) Multar quem não corre é erro tipo I. A região de rejeição unilateral tem o maior nível em $\mu=40$, então a distribuição nula é $\bar x\sim N(40,5^2/3)$ e</p>
+$$c_{0{,}04}=40+z_{0{,}04}\frac{5}{\sqrt3}=40+1{,}7507\cdot2{,}887\approx45{,}054.$$
+<p>Multa se a média dos três radares passar de 45,054.</p>
+<p>(ii) Desenhe $N(40,25/3)$ e pinte a cauda direita a partir de 45,054 (área 0,04). O <a href="08-nhst.html#z-poder">visualizador da seção 8.6</a> faz esse gráfico.</p>
+<p>(iii) Não dá para saber: seria $P(H_0\mid\text{multa})$, e isso exige uma prior para a fração de motoristas que correm. α é $P(\text{multa}\mid H_0)$, outra coisa.</p>
+<p>(iv) Se ninguém corre, <b>100%</b> das multas são erradas.</p>
+<p><b>(c)</b> Potência $=P(\text{rejeitar}\mid\mu=45)=P(\bar x\ge45{,}054\mid\mu=45)=1-\Phi\big(\frac{45{,}054-45}{5/\sqrt3}\big)\approx0{,}493$.</p>
+<p>Com $n$ radares, $c=40+z_{0{,}04}\frac5{\sqrt n}$ e queremos $P(\bar x\ge c\mid\mu=45)=0{,}9$. Padronizando: $\frac{-5}{5/\sqrt n}+z_{0{,}04}=z_{0{,}9}$, então</p>
+$$n=(z_{0{,}04}-z_{0{,}9})^2=(1{,}7507-(-1{,}2816))^2\approx9{,}19\ \Rightarrow\ n=\mathbf{10}.$$
+<p>Conferindo: com 9 radares a potência é 0,894; com 10, 0,921. (Aqui $z_{0{,}9}$ é o valor com 0,9 de área à direita, $-1{,}2816$.)</p>
+</div></details></div>
+
+<h2 id="ex2-19">22.5 Prática da P2, problema 19</h2>
+<div class="box def"><span class="box-title">O que o problema 19 pede</span>
+<p>No PDF do MIT, o problema 19 não tem enunciado próprio: ele diz só que há muitos bons problemas de NHST nos PSets 7 e 8, nas leituras e nos problemas de aula, incluindo <b>teste t de duas amostras, χ², ANOVA e teste F de variâncias iguais</b>. A solução manda ver os PSets 7 e 8.</p></div>
+<p>Para treinar cada um desses testes:</p>
+<div class="table-wrap"><table><thead><tr><th>Teste</th><th>Teoria e exemplo</th><th>Treino com solução</th></tr></thead><tbody>
+<tr><td>t de duas amostras</td><td><a href="09-testes.html#t2">9.4</a></td><td><a href="12-exercicios.html#b-testes">exercícios 15–19</a></td></tr>
+<tr><td>χ² (aderência e independência)</td><td><a href="09-testes.html#gof">9.7</a></td><td>problema 20 abaixo; <a href="20-revisao-guiada.html#t12">revisão, tipo 12</a></td></tr>
+<tr><td>ANOVA</td><td><a href="09-testes.html#anova">9.10</a></td><td><a href="12-exercicios.html#b-testes">bloco de testes</a></td></tr>
+<tr><td>F de variâncias iguais</td><td><a href="09-testes.html#f">9.9</a></td><td><a href="12-exercicios.html#b-testes">bloco de testes</a></td></tr>
+<tr><td>z com potência (PSet 8)</td><td><a href="08-nhst.html#z-poder">8.6</a></td><td><a href="#ps8-3">22.4</a></td></tr>
+</tbody></table></div>
+
+<h2 id="ex2-20">22.6 Prática da P2, problema 20 — probabilidade, MLE e aderência</h2>
+<div class="exercise"><span class="tag">Binomial</span><span class="tag">MLE</span><span class="tag">χ² de aderência</span>
+<p>Um estudo multicêntrico mediu a taxa de sucesso de um procedimento médico. Em cada um de 60 centros, 12 pacientes foram testados e anotou-se o número de sucessos.</p>
+<p>(a) Seja $\theta$ a probabilidade de sucesso de um paciente e $x$ o dado de um centro. Qual a pmf de $x$?<br>
+(b) Suponha $\theta$ igual em todos os centros, com dados $x_1,\dots,x_{60}$. Ache o MLE de $\theta$ em função de $\bar x$.</p>
+<p>Os itens (c)–(e) usam a tabela de contagens dos 60 centros (por ex., $x=2$ ocorreu em 17 centros; valores acima de 5 não ocorreram):</p>
+<div class="table-wrap"><table><thead><tr><th>$x$</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr></thead><tbody>
+<tr><td>centros</td><td class="num">4</td><td class="num">15</td><td class="num">17</td><td class="num">10</td><td class="num">8</td><td class="num">6</td></tr></tbody></table></div>
+<p>(c) Calcule $\bar x$.<br>
+(d) Mostre que o MLE é $\hat\theta=0{,}1958$.<br>
+(e) Faça um teste χ² de aderência para a hipótese de que a probabilidade de sucesso é a mesma em todos os centros. Ache o p-valor e use $\alpha=0{,}05$. Neste teste, os graus de liberdade são o número de classes menos 2.</p>
+<span class="ans" data-label="(c) x̄" data-answer="2.35" data-tol="0.001"></span><span class="ans" data-label="(e) estatística X²" data-answer="2.502" data-tol="0.01"></span><span class="ans" data-label="(e) p-valor" data-answer="0.644" data-tol="0.003"></span>
+<details class="sol"><summary>Solução</summary><div>
+<p><b>(a)</b> Binomial$(12,\theta)$: $p(x=k)=\binom{12}{k}\theta^k(1-\theta)^{12-k}$, $k=0,\dots,12$.</p>
+<p><b>(b)</b> $L(\theta)=\prod_i\binom{12}{x_i}\theta^{x_i}(1-\theta)^{12-x_i}=c\,\theta^{\sum x_i}(1-\theta)^{\sum(12-x_i)}$. Derivando o log e igualando a zero: $\hat\theta=\dfrac{\sum x_i}{12\cdot60}=\dfrac{\bar x}{12}$.</p>
+<p><b>(c)</b> $\bar x=\dfrac{4\cdot0+15\cdot1+17\cdot2+10\cdot3+8\cdot4+6\cdot5}{60}=\dfrac{141}{60}=2{,}35$.</p>
+<p><b>(d)</b> $\hat\theta=2{,}35/12=0{,}1958$.</p>
+<p><b>(e)</b> $H_0$: a probabilidade de sucesso é a mesma em todos os centros (isso fixa as probabilidades de cada classe). $H_A$: as probabilidades das classes são quaisquer (multinomial). Com $\hat\theta=0{,}1958$, as probabilidades vêm da Binomial$(12;\,0{,}1958)$; a última classe é $x\ge5$ (soma de 5 a 12). Esperado $=60\times$ probabilidade; $X_i^2=(O_i-E_i)^2/E_i$.</p>
+<div class="table-wrap"><table><thead><tr><th>$x$</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">≥5</th></tr></thead><tbody>
+<tr><td>prob.</td><td class="num">0,0731</td><td class="num">0,2137</td><td class="num">0,2863</td><td class="num">0,2324</td><td class="num">0,1273</td><td class="num">0,0671</td></tr>
+<tr><td>observado</td><td class="num">4</td><td class="num">15</td><td class="num">17</td><td class="num">10</td><td class="num">8</td><td class="num">6</td></tr>
+<tr><td>esperado</td><td class="num">4,39</td><td class="num">12,82</td><td class="num">17,18</td><td class="num">13,94</td><td class="num">7,64</td><td class="num">4,03</td></tr>
+<tr><td>$X_i^2$</td><td class="num">0,0344</td><td class="num">0,3692</td><td class="num">0,0018</td><td class="num">1,1149</td><td class="num">0,0170</td><td class="num">0,9643</td></tr>
+</tbody></table></div>
+<p>$X^2=\sum X_i^2=2{,}502$. Com 6 classes, $6-2=4$ graus de liberdade: $p=P(\chi^2_4\gt2{,}502)\approx0{,}644\gt0{,}05$ ⇒ <b>não rejeita $H_0$</b>.</p>
+<p>Por que menos 2: há duas restrições ao montar as contagens esperadas, o total de observações (60) e a média $\bar x=2{,}35$, usada para estimar $\theta$. (O PDF do MIT escreve 0,1058 no código R; o valor certo é 0,1958.)</p>
+<p>Teoria: <a href="06-mle.html#agrupados">MLE com dados agrupados (6.7)</a> e <a href="09-testes.html#gof">χ² de aderência (9.7)</a>.</p>
+</div></details></div>
+
+<p class="source-note">Fonte: MIT OpenCourseWare, 18.05 Spring 2022 (Problem Set 7, Problem Set 8, Exam 2 Practice e soluções), traduzido e adaptado sob CC BY-NC-SA. Números conferidos por recálculo.</p>

@@ -32,6 +32,8 @@ PAGES = [
     ("19-formulario-lista3.html", "Formulário da Lista 3 (consulta rápida)", "Formulário Lista 3", "s4", ["M11", "M12", "M13", "M15", "L03"]),
     ("20-revisao-guiada.html", "Revisão guiada: resumo + questão resolvida", "Revisão guiada", "s12", ["P2", "L03", "LMLE", "L04", "L05"]),
     ("21-exercicios-teste-hipotese.html", "Exercícios de teste de hipótese (Classroom, 30/11)", "Exercícios de teste de hipótese", "s3", ["CPF", "CPA", "CL4N", "CL5N", "CFB"]),
+    ("22-lista4-resolvida.html", "Lista 4 resolvida (MIT: PSets 7 e 8, prática da P2)", "Lista 4 resolvida", "s8", ["CL4N", "MPS07", "MPS07G", "MPS08", "MPS08G", "MEX2", "MEX2G"]),
+    ("23-lista5-resolvida.html", "Lista 5 resolvida (Pishro-Nik, cap. 8)", "Lista 5 resolvida", "s7", ["CL5N", "M22", "M18"]),
 ]
 
 # Arquivos da pasta pública da disciplina no Google Drive (código → (id, descrição curta))

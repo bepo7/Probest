@@ -1,0 +1,178 @@
+<span class="eyebrow">Seção 23 · Lista 5 completa</span>
+<h1>Lista 5 resolvida: Pishro-Nik, capítulo 8</h1>
+<p class="lead">A <a href="{{CL5N}}" target="_blank" rel="noopener">Lista 5 (versão de 30/11)</a> usa o livro online <i>Introduction to Probability, Statistics, and Random Processes</i> (H. Pishro-Nik, probabilitycourse.com): <b>8.3.4</b> problemas 2, 3, 4, 5, 6a; <b>8.4.3</b> exemplos 8.24–8.27; <b>8.4.6</b> problemas 1, 2, 3, 5. Cada item traz o que o problema pede, os dados, um campo para conferir a resposta e uma resolução passo a passo.</p>
+
+<div class="box warn"><span class="box-title">Sobre o texto do livro</span>
+<p>O livro é gratuito para ler, mas não tem licença aberta. Por isso os enunciados aparecem <b>resumidos</b> (com todos os dados) e as resoluções foram <b>escritas aqui</b>, com os resultados conferidos com os do livro. Para a redação original e a solução oficial, use o link "no livro" de cada item.</p></div>
+
+<div class="toc"><strong>Nesta página</strong><ol>
+<li><a href="#ic">8.3.4 — intervalos de confiança (problemas 2, 3, 4, 5, 6a)</a></li>
+<li><a href="#ex">8.4.3 — testes para a média (exemplos 8.24–8.27)</a></li>
+<li><a href="#testes">8.4.6 — testes (problemas 1, 2, 3, 5)</a></li>
+<li><a href="#resumo">Tabela de respostas</a></li>
+</ol></div>
+
+<h2 id="ic">23.1 Seção 8.3.4 — intervalos de confiança</h2>
+<p class="kbd-hint">No livro: <a href="https://www.probabilitycourse.com/chapter8/8_3_4_solved_probs.php" target="_blank" rel="noopener">8.3.4 Solved Problems</a>. A numeração conta o problema 1 do livro (IC para a Exponencial), que não está na lista. Teoria: <a href="07-intervalos.html">seção 7</a>; calculadora: <a href="07-intervalos.html#resumo">7.11</a>.</p>
+
+<div class="exercise"><span class="tag">IC z</span><span class="tag">σ conhecido</span>
+<p><b>8.3.4, problema 2.</b> Amostra de tamanho $n=100$ de uma distribuição com variância conhecida $\operatorname{Var}(X_i)=16$. A média amostral observada é $\bar X=23{,}5$. Ache um IC <b>aproximado</b> de 95% para $\theta=E[X_i]$.</p>
+<span class="ans" data-label="limite inferior" data-answer="22.716" data-tol="0.005"></span><span class="ans" data-label="limite superior" data-answer="24.284" data-tol="0.005"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>A distribuição não é dada, mas $n=100$ é grande: pelo TCL, $\bar X\approx N(\theta,\sigma^2/n)$.</li>
+<li>$\sigma=4$, $z_{0{,}025}=1{,}96$, margem $=1{,}96\cdot\frac{4}{\sqrt{100}}=0{,}784$.</li>
+<li>IC: $23{,}5\pm0{,}784=[22{,}716;\ 24{,}284]$.</li>
+</ol></div></details></div>
+
+<div class="exercise"><span class="tag">proporção</span><span class="tag">tamanho de amostra</span>
+<p><b>8.3.4, problema 3.</b> Quer-se estimar a fração $\theta$ de eleitores que votarão no candidato A, sorteando $n$ eleitores com reposição. Qual o menor $n$ para um IC de 90% com margem de erro de 3 pontos, isto é, $P(\bar X-0{,}03\le\theta\le\bar X+0{,}03)\ge0{,}90$?</p>
+<span class="ans" data-label="n mínimo" data-answer="752" data-tol="1"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>Margem do IC de proporção: $z_{\alpha/2}\sqrt{\theta(1-\theta)/n}$. Como $\theta$ é desconhecido, use o pior caso $\theta(1-\theta)\le\frac14$: margem $\le\dfrac{z_{\alpha/2}}{2\sqrt n}$.</li>
+<li>90% ⇒ $z_{0{,}05}=1{,}645$. Queremos $\dfrac{1{,}645}{2\sqrt n}\le0{,}03$.</li>
+<li>$n\ge\Big(\dfrac{1{,}645}{2\cdot0{,}03}\Big)^2\approx751{,}5$ ⇒ $\mathbf{n=752}$.</li>
+</ol>
+<p>Mais em <a href="07-intervalos.html#prop">7.5</a>.</p></div></details></div>
+
+<div class="exercise"><span class="tag">variância limitada</span><span class="tag">IC conservador</span>
+<p><b>8.3.4, problema 4.</b> (a) Se $a\le X\le b$ sempre, mostre que $\operatorname{Var}(X)\le\frac{(b-a)^2}{4}$. (b) Com uma amostra de tamanho $n$ grande de uma distribuição desconhecida com valores em $[a,b]$ (média e variância desconhecidas), ache um IC de $(1-\alpha)100\%$ para $\theta=E[X]$.</p>
+<details class="sol"><summary>Resolução</summary><div>
+<p><b>(a)</b> Para qualquer constante $c$, $E[(X-c)^2]=\operatorname{Var}(X)+(EX-c)^2\ge\operatorname{Var}(X)$: a média é o ponto que minimiza o erro quadrático. Tome $c=\frac{a+b}2$, o centro do intervalo. Como $|X-c|\le\frac{b-a}2$ sempre,</p>
+$$\operatorname{Var}(X)\le E\Big[\Big(X-\tfrac{a+b}2\Big)^2\Big]\le\Big(\tfrac{b-a}2\Big)^2=\frac{(b-a)^2}{4}.$$
+<p>A igualdade vale quando $X$ assume só $a$ e $b$, com probabilidade $\frac12$ cada.</p>
+<p><b>(b)</b> Pelo TCL, $\bar X\approx N(\theta,\sigma^2/n)$, com $\sigma\le\frac{b-a}{2}$. Trocando $\sigma$ por esse limite, o intervalo fica mais largo, ou seja, conservador:</p>
+$$\Big[\bar X-z_{\alpha/2}\frac{b-a}{2\sqrt n},\ \ \bar X+z_{\alpha/2}\frac{b-a}{2\sqrt n}\Big].$$
+<p>Com $[a,b]=[0,1]$ é exatamente o IC conservador de proporção do problema 3. Mais em <a href="07-intervalos.html#limitado">7.6</a>.</p></div></details></div>
+
+<div class="exercise"><span class="tag">IC z</span><span class="tag">n grande, usa S</span>
+<p><b>8.3.4, problema 5.</b> Amostra de tamanho $n=144$ de uma distribuição com variância desconhecida. Observou-se $\bar X=55{,}2$ e $S^2=34{,}5$. Ache um IC de 99% para $\theta=E[X_i]$.</p>
+<span class="ans" data-label="limite inferior" data-answer="53.94" data-tol="0.01"></span><span class="ans" data-label="limite superior" data-answer="56.46" data-tol="0.01"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>Sem normalidade, mas $n=144$ é grande: troque $\sigma$ por $S$ e use $z$.</li>
+<li>$z_{0{,}005}=2{,}576$; $S=\sqrt{34{,}5}=5{,}874$; margem $=2{,}576\cdot\frac{5{,}874}{12}\approx1{,}261$.</li>
+<li>IC: $55{,}2\pm1{,}261=[53{,}94;\ 56{,}46]$.</li>
+</ol>
+<p>Mais em <a href="07-intervalos.html#grande">7.4</a>.</p></div></details></div>
+
+<div class="exercise"><span class="tag">IC t</span><span class="tag">Normal, σ desconhecido</span>
+<p><b>8.3.4, problema 6a.</b> Amostra de tamanho $n=16$ de uma Normal com média e variância desconhecidas; $\bar X=16{,}7$ e $S^2=7{,}5$. Ache um IC de 95% para $\mu$. (O item b, fora da lista, pede o IC de 95% para $\sigma^2$.)</p>
+<span class="ans" data-label="limite inferior" data-answer="15.24" data-tol="0.01"></span><span class="ans" data-label="limite superior" data-answer="18.16" data-tol="0.01"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>Normal com σ desconhecido e $n$ pequeno ⇒ $t$ com $n-1=15$ graus de liberdade.</li>
+<li>$t_{0{,}025;15}=2{,}131$; $S=\sqrt{7{,}5}=2{,}739$; margem $=2{,}131\cdot\frac{2{,}739}{4}\approx1{,}459$.</li>
+<li>IC: $16{,}7\pm1{,}459=[15{,}24;\ 18{,}16]$.</li>
+</ol>
+<p>Extra (item b): $\Big[\frac{15\cdot7{,}5}{\chi^2_{0{,}025;15}},\ \frac{15\cdot7{,}5}{\chi^2_{0{,}975;15}}\Big]=\Big[\frac{112{,}5}{27{,}49},\ \frac{112{,}5}{6{,}26}\Big]\approx[4{,}09;\ 17{,}97]$. Mais em <a href="07-intervalos.html#t">7.7</a> e <a href="07-intervalos.html#var">7.8</a>.</p></div></details></div>
+
+<h2 id="ex">23.2 Seção 8.4.3 — testes para a média (exemplos 8.24–8.27)</h2>
+<p class="kbd-hint">No livro: <a href="https://www.probabilitycourse.com/chapter8/8_4_3_hypothesis_testing_for_mean.php" target="_blank" rel="noopener">8.4.3 Hypothesis Testing for the Mean</a>. Teoria: <a href="09-testes.html#z">9.2</a>, <a href="09-testes.html#t">9.3</a>, <a href="08-nhst.html#beta-mu">8.8</a>.</p>
+
+<div class="exercise"><span class="tag">teste z bilateral</span>
+<p><b>Exemplo 8.24.</b> Amostra de $N(\mu,\sigma^2)$ com $\sigma$ conhecido. Construa um teste de nível $\alpha$ para $H_0:\mu=\mu_0$ contra $H_1:\mu\ne\mu_0$.</p>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>Estatística: $W=\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}$. Sob $H_0$, $W\sim N(0,1)$ <b>exatamente</b> (os dados são Normais).</li>
+<li>Regra: aceite $H_0$ se $|W|\le c$. Para o erro tipo I valer $\alpha$: $P(|W|\gt c\mid H_0)=2(1-\Phi(c))=\alpha$ ⇒ $c=z_{\alpha/2}$.</li>
+<li>Teste: <b>aceite $H_0$ se $|W|\le z_{\alpha/2}$; rejeite caso contrário.</b></li>
+</ol>
+<p><b>Ligação com IC:</b> $|W|\le z_{\alpha/2}\iff\mu_0\in\big[\bar X-z_{\alpha/2}\frac{\sigma}{\sqrt n},\ \bar X+z_{\alpha/2}\frac{\sigma}{\sqrt n}\big]$. Aceitar $H_0$ é o mesmo que $\mu_0$ cair dentro do IC de $(1-\alpha)100\%$.</p></div></details></div>
+
+<div class="exercise"><span class="tag">erro tipo II</span><span class="tag">β(μ)</span>
+<p><b>Exemplo 8.25.</b> Para o teste do Exemplo 8.24, ache $\beta$, a probabilidade de erro tipo II, em função do valor verdadeiro $\mu$.</p>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>Se a média verdadeira é $\mu$, então $W=\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(\delta,1)$, com $\delta=\dfrac{\mu-\mu_0}{\sigma/\sqrt n}$.</li>
+<li>Erro tipo II = aceitar $H_0$ sendo $\mu\ne\mu_0$: $\beta(\mu)=P(-z_{\alpha/2}\le W\le z_{\alpha/2})$.</li>
+<li>Padronizando $W-\delta\sim N(0,1)$:
+$$\beta(\mu)=\Phi\Big(z_{\alpha/2}-\frac{\mu-\mu_0}{\sigma/\sqrt n}\Big)-\Phi\Big(-z_{\alpha/2}-\frac{\mu-\mu_0}{\sigma/\sqrt n}\Big).$$</li>
+</ol>
+<p>Leitura: em $\mu=\mu_0$, $\beta=1-\alpha$; quanto mais longe $\mu$ está de $\mu_0$ (ou quanto maior $n$), menor $\beta$. Potência $=1-\beta(\mu)$. Veja o <a href="08-nhst.html#z-poder">visualizador de α, β e potência</a>.</p></div></details></div>
+
+<div class="exercise"><span class="tag">teste t bilateral</span>
+<p><b>Exemplo 8.26.</b> Mesma situação do 8.24, mas agora $\mu$ <b>e</b> $\sigma$ são desconhecidos. Construa um teste de nível $\alpha$ para $H_0:\mu=\mu_0$ contra $H_1:\mu\ne\mu_0$.</p>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>Troque $\sigma$ pelo desvio amostral $S$: $W=\dfrac{\bar X-\mu_0}{S/\sqrt n}$.</li>
+<li>Com dados Normais, sob $H_0$, $W\sim t_{n-1}$ (exato, para qualquer $n$).</li>
+<li>Teste: <b>aceite $H_0$ se $|W|\le t_{\alpha/2,\,n-1}$</b>; rejeite caso contrário.</li>
+</ol>
+<p>Se os dados não forem Normais mas $n$ for grande, $W\approx N(0,1)$ e usa-se $z_{\alpha/2}$.</p></div></details></div>
+
+<div class="exercise"><span class="tag">teste t</span><span class="tag">dados</span>
+<p><b>Exemplo 8.27.</b> A altura média dos homens adultos de um país é 170 cm. Suspeita-se que numa certa cidade a média seja diferente. Uma amostra de 9 homens da cidade deu (cm): 176,2; 157,9; 160,1; 180,9; 165,1; 167,2; 162,9; 155,7; 166,2. Supondo alturas Normais, teste $H_0:\mu=170$ contra $H_1:\mu\ne170$ com $\alpha=0{,}05$.</p>
+<span class="ans" data-label="x̄" data-answer="165.8" data-tol="0.01"></span><span class="ans" data-label="S" data-answer="8.25" data-tol="0.02"></span><span class="ans" data-label="estatística W" data-answer="-1.53" data-tol="0.02"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>$\bar X=1492{,}2/9=165{,}8$; $S\approx8{,}25$.</li>
+<li>$W=\dfrac{165{,}8-170}{8{,}25/3}\approx-1{,}53$.</li>
+<li>Limiar: $t_{0{,}025;8}=2{,}306$. Como $|W|=1{,}53\le2{,}306$, <b>não rejeitamos $H_0$</b>: os dados não dão evidência suficiente de que a média da cidade seja diferente de 170 cm. (p-valor bilateral ≈ 0,165.)</li>
+</ol></div></details></div>
+
+<h2 id="testes">23.3 Seção 8.4.6 — testes (problemas 1, 2, 3, 5)</h2>
+<p class="kbd-hint">No livro: <a href="https://www.probabilitycourse.com/chapter8/8_4_6_solved_probs.php" target="_blank" rel="noopener">8.4.6 Solved Problems</a>. Teoria: <a href="08-nhst.html">seção 8</a>, <a href="09-testes.html#z">9.2</a>.</p>
+
+<div class="exercise"><span class="tag">distribuição discreta</span><span class="tag">limiar inteiro</span>
+<p><b>8.4.6, problema 1.</b> $X\sim$ Geométrica$(\theta)$ (número de tentativas até o 1º sucesso, $P(X=k)=(1-\theta)^{k-1}\theta$). Com uma observação de $X$, decida entre $H_0:\theta=0{,}5$ e $H_1:\theta=0{,}1$. Construa um teste de nível $\alpha=0{,}05$ e ache $\beta$.</p>
+<span class="ans" data-label="limiar c (aceita H₀ se X ≤ c)" data-answer="5" data-tol="0.01"></span><span class="ans" data-label="β" data-answer="0.40951" data-tol="0.002"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>Sob $H_1$ o sucesso é raro, então $X$ tende a ser <b>grande</b>. Regra: aceite $H_0$ se $X\le c$, rejeite se $X\gt c$, com $c$ inteiro.</li>
+<li>Erro tipo I: $P(X\gt c\mid\theta=0{,}5)=(1-0{,}5)^c=0{,}5^c$ (precisa de $c$ fracassos seguidos).</li>
+<li>Queremos $0{,}5^c\le0{,}05$ ⇒ $c\ge\frac{\ln0{,}05}{\ln0{,}5}\approx4{,}32$ ⇒ $\mathbf{c=5}$. Com $c=4$ o erro seria 0,0625, acima de 5%; com $c=5$ é 0,03125.</li>
+<li>Regra: aceite $H_0$ se $X\in\{1,2,3,4,5\}$.</li>
+<li>$\beta=P(X\le5\mid\theta=0{,}1)=1-0{,}9^5\approx\mathbf{0{,}41}$.</li>
+</ol>
+<p>Repare: com dado discreto, o nível <b>efetivo</b> (0,031) fica abaixo do α pedido. Mais em <a href="08-nhst.html#binomial">8.4</a> e <a href="08-nhst.html#exp">8.7</a>.</p></div></details></div>
+
+<div class="exercise"><span class="tag">teste z bilateral</span><span class="tag">β(μ)</span>
+<p><b>8.4.6, problema 2.</b> Amostra de tamanho 4 de $N(\mu,1)$ com valores 2,82; 2,71; 3,22; 2,67. (a) Com $\alpha=0{,}1$, teste $H_0:\mu=2$ contra $H_1:\mu\ne2$. (b) Para nível $\alpha$ genérico, ache $\beta$ em função de $\mu$ e $\alpha$.</p>
+<span class="ans" data-label="(a) estatística W" data-answer="1.71" data-tol="0.02"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<p><b>(a)</b> σ conhecido (=1), dados Normais: $W=\frac{\bar X-2}{1/\sqrt4}=2(\bar X-2)$. $\bar X=11{,}42/4=2{,}855$, logo $W=1{,}71$. Com $\alpha=0{,}1$, $z_{0{,}05}=1{,}645$. Como $|W|=1{,}71\gt1{,}645$, <b>rejeitamos $H_0$</b> (p-valor ≈ 0,087, por pouco abaixo de 0,1).</p>
+<p><b>(b)</b> Se a média verdadeira é $\mu$, $\bar X\sim N(\mu,\frac14)$ e $W=2(\bar X-2)\sim N(2(\mu-2),1)$. Aceita-se $H_0$ se $|W|\le z_{\alpha/2}$:</p>
+$$\beta(\mu)=\Phi\big(z_{\alpha/2}-2\mu+4\big)-\Phi\big(-z_{\alpha/2}-2\mu+4\big).$$
+<p>É a fórmula do Exemplo 8.25 com $\mu_0=2$, $\sigma=1$, $n=4$.</p></div></details></div>
+
+<div class="exercise"><span class="tag">teste z unilateral</span><span class="tag">n grande</span>
+<p><b>8.4.6, problema 3.</b> Amostra de tamanho 100 de uma distribuição desconhecida, com $\bar X=21{,}32$ e $S^2=27{,}6$. Construa um teste de nível 0,05 para $H_0:\mu=20$ contra $H_1:\mu\gt20$. Aceita ou rejeita $H_0$?</p>
+<span class="ans" data-label="estatística W" data-answer="2.51" data-tol="0.02"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>Sem normalidade, mas $n=100$: $W=\dfrac{\bar X-\mu_0}{S/\sqrt n}\approx N(0,1)$ sob $H_0$.</li>
+<li>$W=\dfrac{21{,}32-20}{\sqrt{27{,}6}/10}=\dfrac{1{,}32}{0{,}525}\approx2{,}51$.</li>
+<li>Unilateral à direita: rejeite se $W\gt z_{0{,}05}=1{,}645$. Como $2{,}51\gt1{,}645$, <b>rejeitamos $H_0$</b> (p-valor ≈ 0,006).</li>
+</ol></div></details></div>
+
+<div class="exercise"><span class="tag">p-valor</span><span class="tag">unilateral à esquerda</span>
+<p><b>8.4.6, problema 5.</b> Amostra de tamanho 81 de uma distribuição desconhecida, com $\bar X=8{,}25$ e $S^2=14{,}6$. Construa um teste para $H_0:\mu=9$ contra $H_1:\mu\lt9$ e calcule o p-valor.</p>
+<span class="ans" data-label="estatística W" data-answer="-1.767" data-tol="0.01"></span><span class="ans" data-label="p-valor" data-answer="0.0386" data-tol="0.001"></span>
+<details class="sol"><summary>Resolução</summary><div>
+<ol class="steps">
+<li>$n=81$ grande: $W=\dfrac{\bar X-9}{S/\sqrt{81}}\approx N(0,1)$ sob $H_0$. Rejeita-se $H_0$ para $W$ <b>pequeno</b>: $W\lt-z_\alpha$.</li>
+<li>$W=\dfrac{8{,}25-9}{\sqrt{14{,}6}/9}=\dfrac{-0{,}75}{0{,}4246}\approx-1{,}767$.</li>
+<li>p-valor = menor α que rejeitaria com esse dado $=P(W\le-1{,}767\mid H_0)=\Phi(-1{,}767)\approx\mathbf{0{,}039}$.</li>
+<li>Conclusão: rejeita $H_0$ a 5%, mas não a 1%.</li>
+</ol></div></details></div>
+
+<h2 id="resumo">23.4 Tabela de respostas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Resposta</th></tr></thead>
+<tbody>
+<tr><td>8.3.4 p. 2</td><td>$[22{,}716;\ 24{,}284]$</td></tr>
+<tr><td>8.3.4 p. 3</td><td>$n=752$</td></tr>
+<tr><td>8.3.4 p. 4</td><td>$\bar X\pm z_{\alpha/2}\frac{b-a}{2\sqrt n}$</td></tr>
+<tr><td>8.3.4 p. 5</td><td>$[53{,}94;\ 56{,}46]$</td></tr>
+<tr><td>8.3.4 p. 6a</td><td>$[15{,}24;\ 18{,}16]$</td></tr>
+<tr><td>Ex. 8.24 / 8.26</td><td>aceita $H_0$ se $|W|\le z_{\alpha/2}$ / $|W|\le t_{\alpha/2,n-1}$</td></tr>
+<tr><td>Ex. 8.25</td><td>$\beta(\mu)=\Phi(z_{\alpha/2}-\delta)-\Phi(-z_{\alpha/2}-\delta)$, $\delta=\frac{\mu-\mu_0}{\sigma/\sqrt n}$</td></tr>
+<tr><td>Ex. 8.27</td><td>$W\approx-1{,}53$, $|W|\lt2{,}306$: não rejeita</td></tr>
+<tr><td>8.4.6 p. 1</td><td>aceita se $X\le5$; $\beta\approx0{,}41$</td></tr>
+<tr><td>8.4.6 p. 2</td><td>$W=1{,}71\gt1{,}645$: rejeita</td></tr>
+<tr><td>8.4.6 p. 3</td><td>$W\approx2{,}51\gt1{,}645$: rejeita</td></tr>
+<tr><td>8.4.6 p. 5</td><td>$W\approx-1{,}767$, p-valor ≈ 0,039</td></tr>
+</tbody></table></div>
+<p class="source-note">Problemas da Lista 5: H. Pishro-Nik, <i>Introduction to Probability, Statistics, and Random Processes</i>, Kappa Research, 2014, disponível em probabilitycourse.com (seções 8.3.4, 8.4.3, 8.4.6). Enunciados resumidos e resoluções próprias; números recalculados.</p>
