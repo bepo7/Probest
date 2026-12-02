@@ -8,19 +8,19 @@
 <li><a href="#t3">Prior discreta com likelihood Uniforme</a> · L03 Q3</li>
 <li><a href="#t4">Normal-Normal e número de medições</a> · L03 Q4</li>
 <li><a href="#t5">Odds, fator de Bayes e odds preditivas</a> · L04 (PSet 7)</li>
-<li><a href="#t6">Máxima verossimilhança (MLE)</a> · Lista MLE</li>
-<li><a href="#t7">Intervalos de confiança (z, proporção, t, χ²)</a> · L05 (8.3.4)</li>
-<li><a href="#t8">Teste z: limiar, potência e tamanho de amostra</a> · L04 (PSet 8), L05</li>
-<li><a href="#t9">Teste com distribuição discreta</a> · L05 (8.4.6)</li>
-<li><a href="#t10">t de duas amostras (variâncias iguais)</a> · P2 Q3</li>
-<li><a href="#t11">Razão de verossimilhança generalizada (GLRT)</a> · P2 Q2 (Binomial)</li>
-<li><a href="#t12">χ² de aderência com parâmetro estimado</a> · L04 (MEX2 20)</li>
-<li><a href="#t13">Conceitos (verdadeiro ou falso)</a> · P2 Q4</li>
-<li><a href="#t14">Fator de Bayes com prior contínua (H₀ pontual × H₁ Uniforme)</a> · P2 2025.2 Q3</li>
-<li><a href="#t15">BF com prior Normal, MAP e decisão com custos</a> · aula 30/11</li>
-<li><a href="#t16">GLRT com a Exponencial</a> · P2 2025.2 Q2</li>
-<li><a href="#t17">Regressão linear: b₁ e hipóteses do modelo</a> · P2 2025.2 Q4</li>
-<li><a href="#t18">Regressão logística</a> · P2 2025.2 Q5</li>
+<li><a href="#t6">Fator de Bayes com prior contínua (H₀ pontual × H₁ Uniforme)</a> · P2 2025.2 Q3</li>
+<li><a href="#t7">BF com prior Normal, MAP e decisão com custos</a> · aula 30/11</li>
+<li><a href="#t8">Máxima verossimilhança (MLE)</a> · Lista MLE</li>
+<li><a href="#t9">Intervalos de confiança (z, proporção, t, χ²)</a> · L05 (8.3.4)</li>
+<li><a href="#t10">Teste z: limiar, potência e tamanho de amostra</a> · L04 (PSet 8), L05</li>
+<li><a href="#t11">Teste com distribuição discreta</a> · L05 (8.4.6)</li>
+<li><a href="#t12">t de duas amostras (variâncias iguais)</a> · P2 Q3</li>
+<li><a href="#t13">Razão de verossimilhança generalizada (GLRT)</a> · P2 Q2 (Binomial)</li>
+<li><a href="#t14">GLRT com a Exponencial</a> · P2 2025.2 Q2</li>
+<li><a href="#t15">χ² de aderência com parâmetro estimado</a> · L04 (MEX2 20)</li>
+<li><a href="#t16">Regressão linear: b₁ e hipóteses do modelo</a> · P2 2025.2 Q4</li>
+<li><a href="#t17">Regressão logística</a> · P2 2025.2 Q5</li>
+<li><a href="#t18">Conceitos (verdadeiro ou falso)</a> · P2 Q4</li>
 </ol></div>
 
 <div class="box tip"><span class="box-title">Como usar esta seção</span>
@@ -173,7 +173,59 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 <p class="kbd-hint">Aprofunde: <a href="03-preditiva-odds.html#odds">3.4</a>, <a href="03-preditiva-odds.html#bf">3.5</a>, <a href="03-preditiva-odds.html#pred-odds">3.7</a>.</p>
 
 <!-- ===================================================== T6 -->
-<h2 id="t6">6. Máxima verossimilhança (MLE)</h2>
+<h2 id="t6">6. Fator de Bayes com prior contínua (H₀ pontual × H₁ Uniforme)</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>$H_0$ fixa o parâmetro (ex.: $p=p_0$): $P(D\mid H_0)$ é só a likelihood, $\binom nk p_0^k(1-p_0)^{n-k}$. <b>Sem integral.</b></li>
+<li>$H_1$ deixa o parâmetro incerto, com prior $\pi(p)$: $P(D\mid H_1)=\int_0^1\binom nk p^k(1-p)^{n-k}\,\pi(p)\,dp$ (verossimilhança <b>marginal</b>: média da likelihood pesada pela prior).</li>
+<li>Integral da Beta: $\displaystyle\int_0^1p^m(1-p)^r\,dp=\frac{m!\,r!}{(m+r+1)!}$.</li>
+<li><b>Atalho com prior Uniforme(0,1):</b> $P(D\mid H_1)=\binom nk\frac{k!(n-k)!}{(n+1)!}=\dfrac{1}{n+1}$, para qualquer $k$.</li>
+<li>$B_{01}=\dfrac{P(D\mid H_0)}{P(D\mid H_1)}$; $B_{01}\gt1$ favorece $H_0$. Com priors iguais, $P(H_0\mid D)=\dfrac{B_{01}}{1+B_{01}}$.</li>
+<li>Atenção ao índice: $B_{01}$ é "$H_0$ contra $H_1$" e $B_{10}=1/B_{01}$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">fator de Bayes</span><span class="tag">integral da Beta</span><span class="tag">P2 2025.2 Q3</span>
+<p><b>Questão 6.</b> Um sensor dispara (sucesso) com probabilidade $p$ a cada teste. $H_0$: $p=\frac12$. $H_1$: $p$ desconhecido, com prior Uniforme(0, 1). Em $n=5$ testes houve $k=4$ disparos.</p>
+<p>(a) Calcule $P(D\mid H_0)$. (b) Calcule $P(D\mid H_1)$. (c) Calcule $B_{01}$ e diga qual hipótese os dados favorecem. (d) Com $P(H_0)=P(H_1)=\frac12$, ache $P(H_0\mid D)$.</p>
+<span class="ans" data-label="(a) P(D | H₀)" data-answer="5/32" data-tol="0.001"></span><span class="ans" data-label="(b) P(D | H₁)" data-answer="1/6" data-tol="0.001"></span><span class="ans" data-label="(c) B₀₁" data-answer="15/16" data-tol="0.002"></span><span class="ans" data-label="(d) P(H₀ | D)" data-answer="15/31" data-tol="0.002"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>(a)</b> $P(D\mid H_0)=\binom54\left(\frac12\right)^4\left(\frac12\right)^1=5\cdot\frac1{32}=\frac5{32}\approx0{,}156$.</li>
+<li><b>(b)</b> $P(D\mid H_1)=\int_0^1\binom54p^4(1-p)\cdot1\,dp=5\cdot\frac{4!\,1!}{6!}=5\cdot\frac{24}{720}=\frac16\approx0{,}167$. (Pelo atalho: $\frac1{n+1}=\frac16$.)</li>
+<li><b>(c)</b> $B_{01}=\dfrac{5/32}{1/6}=\dfrac{30}{32}=\dfrac{15}{16}\approx0{,}94$. Menor que 1: os dados favorecem <b>levemente $H_1$</b>, mas a evidência é praticamente nula (fica perto de 1).</li>
+<li><b>(d)</b> Com priors iguais, posterior odds $=B_{01}$: $P(H_0\mid D)=\dfrac{15/16}{1+15/16}=\dfrac{15}{31}\approx0{,}484$.</li>
+</ol>
+<p>Leitura: 4 em 5 parece longe de $\frac12$, mas $H_1$ "espalha" sua aposta por todos os $p$ e paga por isso. A prova de 2025.2 teve exatamente este formato ($p_0=\frac34$, $n=4$, $k=3$).</p>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="17-testes-bayesianos.html#marginal">17.4</a>, <a href="17-testes-bayesianos.html#escala">17.2</a>, <a href="04-bayes-continuo.html">§4</a>.</p>
+
+<!-- ===================================================== T7 -->
+<h2 id="t7">7. BF com prior Normal, MAP e decisão com custos (aula de 30/11)</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>Modelo: $Y\mid\theta\sim N(\theta,\sigma^2)$. $H_0:\theta=0$ ⇒ $Y\mid H_0\sim N(0,\sigma^2)$. $H_1:\theta\sim N(0,\tau^2)$ ⇒ $Y=\theta+\varepsilon$, logo <b>$Y\mid H_1\sim N(0,\ \sigma^2+\tau^2)$</b> (variâncias independentes somam).</li>
+<li>Com $\sigma^2=1$: $BF_{10}=\dfrac{1}{\sqrt{1+\tau^2}}\exp\!\Big(\dfrac{y^2}{2}\cdot\dfrac{\tau^2}{1+\tau^2}\Big)$.</li>
+<li>Efeito de $\tau^2$: prior muito vaga ($\tau^2\to\infty$) leva $BF_{10}\to0$; nem sempre "mais vago" diminui o BF (com $y^2\gt1$, o máximo é em $\tau^2=y^2-1$).</li>
+<li>Posterior: $P(H_1\mid y)=\dfrac{BF\,P(H_1)}{P(H_0)+BF\,P(H_1)}$. <b>MAP</b> escolhe $H_1$ só se $BF_{10}\gt\dfrac{P(H_0)}{P(H_1)}$.</li>
+<li><b>Custos:</b> $C_{FA}$ = alarme falso (decidir $H_1$ sendo $H_0$); $C_M$ = deixar passar (decidir $H_0$ sendo $H_1$). Riscos: $R(H_1\mid y)=P(H_0\mid y)\,C_{FA}$ e $R(H_0\mid y)=P(H_1\mid y)\,C_M$; escolha o <b>menor</b>.</li>
+<li>Forma de limiar: decide $H_1$ se $P(H_1\mid y)\gt\dfrac{C_{FA}}{C_{FA}+C_M}$. Custos iguais ⇒ limiar $\frac12$ = MAP.</li>
+</ul></div>
+<div class="exercise"><span class="tag">BF</span><span class="tag">prior Normal</span><span class="tag">custos</span><span class="tag">aula 30/11</span>
+<p><b>Questão 7.</b> Um monitor mede uma leitura normalizada $Y\mid\theta\sim N(\theta,1)$. $H_0$: sistema normal, $\theta=0$. $H_1$: sistema alterado, $\theta\sim N(0,3)$. A priori, $P(H_0)=0{,}8$ e $P(H_1)=0{,}2$. Observou-se $y=2$. (Dado: $e^{1{,}5}\approx4{,}48$.)</p>
+<p>(a) Qual a distribuição de $Y\mid H_1$? (b) Calcule $BF_{10}$. (c) Calcule $P(H_1\mid y)$ e dê a decisão MAP. (d) Se deixar passar uma alteração custa 4 vezes um alarme falso, o sistema deve alertar?</p>
+<span class="ans" data-label="(b) BF₁₀" data-answer="2.24" data-tol="0.02"></span><span class="ans" data-label="(c) P(H₁ | y)" data-answer="0.359" data-tol="0.003"></span><span class="ans" data-label="(d) limiar para P(H₁ | y)" data-answer="0.2" data-tol="0.001"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>(a)</b> $Y=\theta+\varepsilon$ com $\theta\sim N(0,3)$ e $\varepsilon\sim N(0,1)$ independentes: $Y\mid H_1\sim N(0,4)$.</li>
+<li><b>(b)</b> $BF_{10}=\dfrac{\frac{1}{\sqrt{2\pi\cdot4}}e^{-4/8}}{\frac{1}{\sqrt{2\pi}}e^{-4/2}}=\dfrac12\,e^{-0{,}5+2}=\dfrac12e^{1{,}5}\approx\dfrac{4{,}48}{2}=2{,}24$. (Pela fórmula: $\frac1{\sqrt4}\exp\big(\frac42\cdot\frac34\big)$, mesmo valor.)</li>
+<li><b>(c)</b> Posterior odds $=2{,}24\cdot\frac{0{,}2}{0{,}8}=0{,}56$, logo $P(H_1\mid y)=\frac{0{,}56}{1{,}56}\approx0{,}359$ e $P(H_0\mid y)\approx0{,}641$. <b>MAP: $H_0$</b> (o MAP só escolheria $H_1$ com $BF\gt0{,}8/0{,}2=4$).</li>
+<li><b>(d)</b> Limiar $\frac{C_{FA}}{C_{FA}+4C_{FA}}=\frac15=0{,}2$. Como $0{,}359\gt0{,}2$: <b>alertar</b>. Pelos riscos: alertar custa $0{,}641\,C_{FA}$; não alertar, $0{,}359\cdot4\,C_{FA}=1{,}436\,C_{FA}$.</li>
+</ol>
+<p>Mesmo dado, decisões diferentes: o BF mede só a evidência, o MAP junta a prior, e a regra com custos junta também o preço de cada erro.</p>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="21-exercicios-teste-hipotese.html">§21</a> (as duas questões da aula, resolvidas, e a calculadora do BF), <a href="17-testes-bayesianos.html#bf-map">17.5</a>.</p>
+
+<!-- ===================================================== T8 -->
+<h2 id="t8">8. Máxima verossimilhança (MLE)</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <ol>
 <li>$L(\theta)=\prod_i f(x_i\mid\theta)$ → $\ell=\ln L$ → $\ell'(\theta)=0$ → confira o domínio.</li>
@@ -181,7 +233,7 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 <li>Invariância: o MLE de $g(\theta)$ é $g(\hat\theta)$.</li>
 </ol></div>
 <div class="exercise"><span class="tag">derivada</span><span class="tag">sem derivada</span>
-<p><b>Questão 6.</b> (a) Os dados $3,1,4,2$ vêm de uma Geométrica$(p)$ (nº de tentativas até o 1º sucesso, contando ele). Ache o MLE de $p$ e o MLE da média $\frac1p$. (b) Uma rifa tem bilhetes numerados de 1 a $N$. Três bilhetes sorteados sem reposição têm números $4, 12, 9$. Ache o MLE de $N$.</p>
+<p><b>Questão 8.</b> (a) Os dados $3,1,4,2$ vêm de uma Geométrica$(p)$ (nº de tentativas até o 1º sucesso, contando ele). Ache o MLE de $p$ e o MLE da média $\frac1p$. (b) Uma rifa tem bilhetes numerados de 1 a $N$. Três bilhetes sorteados sem reposição têm números $4, 12, 9$. Ache o MLE de $N$.</p>
 <span class="ans" data-label="(a) p̂" data-answer="0.4" data-tol="0.002"></span><span class="ans" data-label="(b) N̂" data-answer="12" data-tol="0.1"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
 <p><b>(a) Geométrica</b></p>
@@ -203,8 +255,8 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="06-mle.html#receita">6</a>, <a href="06-mle.html#uniforme">6.5</a> e o <a href="16-formulario-mle.html">formulário da Lista MLE</a>.</p>
 
-<!-- ===================================================== T7 -->
-<h2 id="t7">7. Intervalos de confiança</h2>
+<!-- ===================================================== T9 -->
+<h2 id="t9">9. Intervalos de confiança</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <div class="table-wrap"><table>
 <thead><tr><th>Situação</th><th>Intervalo</th></tr></thead><tbody>
@@ -217,7 +269,7 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 </tbody></table></div>
 <p>95%: $z_{0{,}025}=1{,}96$. 90%: $z_{0{,}05}=1{,}645$. 99%: $z_{0{,}005}=2{,}576$. Para achar $z_{\alpha/2}$ na tabela $\Phi$: procure $1-\alpha/2$ no corpo. O enunciado pode dar $s^2$: tire a raiz.</p></div>
 <div class="exercise"><span class="tag">IC</span>
-<p><b>Questão 7.</b> (a) 25 medições de um sensor com $\sigma=2$ conhecido dão $\bar x=12{,}4$. Ache o IC de 95% para $\mu$. (b) Quantas pessoas entrevistar para estimar uma proporção com margem de erro de 3 pontos percentuais e 95% de confiança, sem nenhuma ideia prévia de $p$? (c) 9 medições (normais) dão $\bar x=20$ e $s=3$. Ache o IC de 95% para $\mu$ e para $\sigma^2$.</p>
+<p><b>Questão 9.</b> (a) 25 medições de um sensor com $\sigma=2$ conhecido dão $\bar x=12{,}4$. Ache o IC de 95% para $\mu$. (b) Quantas pessoas entrevistar para estimar uma proporção com margem de erro de 3 pontos percentuais e 95% de confiança, sem nenhuma ideia prévia de $p$? (c) 9 medições (normais) dão $\bar x=20$ e $s=3$. Ache o IC de 95% para $\mu$ e para $\sigma^2$.</p>
 <span class="ans" data-label="(b) n" data-answer="1068" data-tol="0.1"></span><span class="ans" data-label="(c) limite superior do IC de μ" data-answer="22.306" data-tol="0.01"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
 <p><b>(a)</b></p>
@@ -242,8 +294,8 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="07-intervalos.html#z">7.3</a>, <a href="07-intervalos.html#prop">7.5</a>, <a href="07-intervalos.html#t">7.7</a>, <a href="07-intervalos.html#var">7.8</a>. Tabelas interativas: <a href="13-formulario.html">seção 13</a>.</p>
 
-<!-- ===================================================== T8 -->
-<h2 id="t8">8. Teste z: limiar, potência e tamanho de amostra</h2>
+<!-- ===================================================== T10 -->
+<h2 id="t10">10. Teste z: limiar, potência e tamanho de amostra</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <ul>
 <li>Estatística: $Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)$ sob $H_0$.</li>
@@ -255,7 +307,7 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 <li><b>σ desconhecido</b>: troque σ por $s$; dados normais e $n$ pequeno ⇒ $T=\frac{\bar X-\mu_0}{s/\sqrt n}\sim t_{n-1}$; $n$ grande ⇒ continua $z$. Se o enunciado <b>dá</b> σ, use σ e $z$.</li>
 </ul></div>
 <div class="exercise"><span class="tag">limiar</span><span class="tag">potência</span>
-<p><b>Questão 8.</b> Um sensor mede uma grandeza com erro de desvio-padrão $\sigma=4$. Usa-se a média de $n=16$ medições para testar $H_0:\mu=10$ contra $H_1:\mu=12$, com $\alpha=0{,}05$.</p>
+<p><b>Questão 10.</b> Um sensor mede uma grandeza com erro de desvio-padrão $\sigma=4$. Usa-se a média de $n=16$ medições para testar $H_0:\mu=10$ contra $H_1:\mu=12$, com $\alpha=0{,}05$.</p>
 <p>(a) Qual o limiar de rejeição para $\bar x$? (b) Qual a potência do teste? (c) Se $\bar x=11{,}9$, qual o p-valor e a decisão? (d) Quantas medições são necessárias para potência 0,9?</p>
 <span class="ans" data-label="(a) limiar" data-answer="11.645" data-tol="0.01"></span><span class="ans" data-label="(b) potência" data-answer="0.639" data-tol="0.005"></span><span class="ans" data-label="(d) n" data-answer="35" data-tol="0.1"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
@@ -270,8 +322,8 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="08-nhst.html#z-poder">8.6</a>, <a href="09-testes.html#z">9.2</a>.</p>
 
-<!-- ===================================================== T9 -->
-<h2 id="t9">9. Teste com distribuição discreta</h2>
+<!-- ===================================================== T11 -->
+<h2 id="t11">11. Teste com distribuição discreta</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <ul>
 <li>A estatística é uma contagem (Binomial, Geométrica…): a região de rejeição é "$X\ge c$" com $c$ <b>inteiro</b>.</li>
@@ -279,7 +331,7 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 <li>Potência = $P(X\ge c\mid H_1)$.</li>
 </ul></div>
 <div class="exercise"><span class="tag">Binomial</span><span class="tag">limiar inteiro</span>
-<p><b>Questão 9.</b> Para testar se uma moeda favorece cara, ela é lançada 10 vezes. $H_0:p=0{,}5$ contra $H_1:p\gt0{,}5$; rejeita-se $H_0$ se o número de caras $X$ for $\ge c$.</p>
+<p><b>Questão 11.</b> Para testar se uma moeda favorece cara, ela é lançada 10 vezes. $H_0:p=0{,}5$ contra $H_1:p\gt0{,}5$; rejeita-se $H_0$ se o número de caras $X$ for $\ge c$.</p>
 <p>(a) Ache o menor $c$ com nível $\le0{,}05$ e o nível real. (b) Qual a potência se $p=0{,}8$?</p>
 <span class="ans" data-label="(a) c" data-answer="9" data-tol="0.1"></span><span class="ans" data-label="(b) potência" data-answer="0.376" data-tol="0.005"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
@@ -293,8 +345,8 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="08-nhst.html#binomial">8.4</a>, <a href="08-nhst.html#exp">8.7</a>.</p>
 
-<!-- ===================================================== T10 -->
-<h2 id="t10">10. t de duas amostras com variâncias iguais</h2>
+<!-- ===================================================== T12 -->
+<h2 id="t12">12. t de duas amostras com variâncias iguais</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <ul>
 <li><b>Hipóteses:</b> $H_0:\mu_X=\mu_Y$ (nada mudou). O que você quer <b>provar</b> vai em $H_1$ (ex.: $\mu_X\gt\mu_Y$).</li>
@@ -303,7 +355,7 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 <li>Note o <b>sinal de +</b> em $\frac1{n_X}+\frac1{n_Y}$.</li>
 </ul></div>
 <div class="exercise"><span class="tag">pooled</span><span class="tag">unilateral</span>
-<p><b>Questão 10.</b> Um banco de dados antigo (X) e um novo (Y) foram medidos: $n_X=8$, $\bar x=62$ ms, $s_X^2=40$; $n_Y=10$, $\bar y=55$ ms, $s_Y^2=50$. Suponha dados normais com variâncias iguais.</p>
+<p><b>Questão 12.</b> Um banco de dados antigo (X) e um novo (Y) foram medidos: $n_X=8$, $\bar x=62$ ms, $s_X^2=40$; $n_Y=10$, $\bar y=55$ ms, $s_Y^2=50$. Suponha dados normais com variâncias iguais.</p>
 <p>(a) Formule um teste para saber se o banco novo responde mais rápido. (b) Calcule a estatística, as regiões de aceitação e rejeição para $\alpha=0{,}05$ e decida.</p>
 <span class="ans" data-label="(b) T observado" data-answer="2.185" data-tol="0.01"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
@@ -323,8 +375,8 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="09-testes.html#t2">9.4</a>.</p>
 
-<!-- ===================================================== T11 -->
-<h2 id="t11">11. Razão de verossimilhança generalizada (GLRT)</h2>
+<!-- ===================================================== T13 -->
+<h2 id="t13">13. Razão de verossimilhança generalizada (GLRT)</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <ul>
 <li>$\Lambda=\dfrac{\max_{\theta\in\Theta_0}L(\theta)}{\max_{\theta\in\Theta}L(\theta)}=\dfrac{L(\theta_0)}{L(\hat\theta_{\text{MLE}})}$ quando $H_0$ é simples. $0\le\Lambda\le1$; $\Lambda$ pequeno contra $H_0$.</li>
@@ -332,7 +384,7 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 <li>Rejeite se $-2\ln\Lambda\gt\chi^2_{\alpha,k}$ (com 1 g.l. e $\alpha=0{,}05$: $3{,}841$). p-valor $=P(\chi^2_k\gt-2\ln\Lambda)$.</li>
 </ul></div>
 <div class="exercise"><span class="tag">GLRT</span><span class="tag">Binomial</span>
-<p><b>Questão 11.</b> Em $n$ tentativas de transmissão houve $x$ sucessos, $X\sim\text{Bin}(n,p)$. Teste $H_0:p=0{,}5$ contra $H_1:p\ne0{,}5$ com o GLRT.</p>
+<p><b>Questão 13.</b> Em $n$ tentativas de transmissão houve $x$ sucessos, $X\sim\text{Bin}(n,p)$. Teste $H_0:p=0{,}5$ contra $H_1:p\ne0{,}5$ com o GLRT.</p>
 <p>(a) Escreva $\Lambda$ em função de $n$ e $x$. (b) Com $x=60$ e $n=100$, decida para $\alpha=0{,}05$. (c) Calcule o p-valor.</p>
 <span class="ans" data-label="(b) −2 ln Λ" data-answer="4.027" data-tol="0.01"></span><span class="ans" data-label="(c) p-valor" data-answer="0.0448" data-tol="0.002"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
@@ -350,8 +402,32 @@ $$\Lambda(x)=\frac{0{,}5^n}{\left(\frac xn\right)^x\left(\frac{n-x}{n}\right)^{n
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="10-razao-verossimilhanca.html">seção 10</a>.</p>
 
-<!-- ===================================================== T12 -->
-<h2 id="t12">12. χ² de aderência com parâmetro estimado</h2>
+<!-- ===================================================== T14 -->
+<h2 id="t14">14. GLRT com a Exponencial</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li>$L(\lambda)=\prod\lambda e^{-\lambda x_i}=\lambda^ne^{-\lambda n\bar x}$. MLE: $\ell'(\lambda)=\frac n\lambda-n\bar x=0$ ⇒ $\hat\lambda=\frac1{\bar x}$.</li>
+<li>$\Lambda=\dfrac{L(\lambda_0)}{L(1/\bar x)}=\dfrac{\lambda_0^ne^{-\lambda_0n\bar x}}{\bar x^{-n}e^{-n}}=(\lambda_0\bar x)^n\,e^{\,n(1-\lambda_0\bar x)}$.</li>
+<li>Forma para a tabela: $\boxed{-2\ln\Lambda=2n\big[\lambda_0\bar x-1-\ln(\lambda_0\bar x)\big]}\approx\chi^2_1$ sob $H_0$.</li>
+<li>Rejeite se $-2\ln\Lambda\gt3{,}841$ ($\alpha=0{,}05$). p-valor sem calculadora: $P(\chi^2_1\ge c)=2\,P(Z\ge\sqrt c)$, com a tabela Normal.</li>
+<li>Se $\lambda_0\bar x=1$ (dados batem com $H_0$), $\Lambda=1$ e $-2\ln\Lambda=0$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">GLRT</span><span class="tag">Exponencial</span><span class="tag">P2 2025.2 Q2</span>
+<p><b>Questão 14.</b> Os tempos (em s) entre requisições a um servidor são modelados por Exponencial($\lambda$). Teste $H_0:\lambda=1$ contra $H_1:\lambda\ne1$ com o GLRT. (Use $\ln2\approx0{,}693$.)</p>
+<p>(a) Escreva $\Lambda$ em função de $n$ e $\bar x$. (b) Com $n=8$ tempos de média $\bar x=2$ s, decida para $\alpha=0{,}05$. (c) Calcule o p-valor.</p>
+<span class="ans" data-label="(b) −2 ln Λ" data-answer="4.91" data-tol="0.02"></span><span class="ans" data-label="(c) p-valor" data-answer="0.027" data-tol="0.002"></span>
+<details class="sol"><summary>Resolução passo a passo</summary><div>
+<ol class="steps">
+<li><b>(a)</b> Com $\lambda_0=1$: $\Lambda=\bar x^{\,n}e^{\,n(1-\bar x)}$.</li>
+<li><b>(b)</b> $\lambda_0\bar x=2$: $-2\ln\Lambda=2\cdot8\,[2-1-\ln2]=16\cdot0{,}307\approx4{,}91$. Como $4{,}91\gt3{,}841$: <b>rejeita $H_0$</b>.</li>
+<li><b>(c)</b> $\sqrt{4{,}91}\approx2{,}22$; da tabela, $\Phi(2{,}22)=0{,}9868$. p-valor $=2(1-0{,}9868)\approx0{,}027\lt0{,}05$, coerente com (b).</li>
+</ol>
+<p>Compare com a réplica da P2 ($\lambda_0\bar x=2$ também, mas $n=5$): lá deu $3{,}07$ e <b>não</b> rejeitou. Mesma discrepância, mais dados ⇒ mais evidência (a estatística cresce com $n$).</p>
+</div></details></div>
+<p class="kbd-hint">Aprofunde: <a href="10-razao-verossimilhanca.html#receita">10.4</a>, <a href="10-razao-verossimilhanca.html#wilks">10.3</a>; a versão Binomial está no <a href="#t13">tópico 13</a>.</p>
+
+<!-- ===================================================== T15 -->
+<h2 id="t15">15. χ² de aderência com parâmetro estimado</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <ol>
 <li>Estime o parâmetro pelo MLE com os dados agrupados.</li>
@@ -360,7 +436,7 @@ $$\Lambda(x)=\frac{0{,}5^n}{\left(\frac xn\right)^x\left(\frac{n-x}{n}\right)^{n
 <li>Rejeite o modelo se $\chi^2\gt\chi^2_{\alpha,\,\text{g.l.}}$.</li>
 </ol></div>
 <div class="exercise"><span class="tag">aderência</span><span class="tag">MLE agrupado</span>
-<p><b>Questão 12.</b> Em 100 lotes, testam-se 2 peças por lote. Número de peças defeituosas por lote: 0 em 60 lotes, 1 em 30 lotes, 2 em 10 lotes. Teste, a 5%, se o número de defeituosas por lote segue uma Bin$(2,\theta)$.</p>
+<p><b>Questão 15.</b> Em 100 lotes, testam-se 2 peças por lote. Número de peças defeituosas por lote: 0 em 60 lotes, 1 em 30 lotes, 2 em 10 lotes. Teste, a 5%, se o número de defeituosas por lote segue uma Bin$(2,\theta)$.</p>
 <span class="ans" data-label="θ̂" data-answer="0.25" data-tol="0.002"></span><span class="ans" data-label="χ² observado" data-answer="4" data-tol="0.01"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
 <ol class="steps">
@@ -374,105 +450,8 @@ $$\Lambda(x)=\frac{0{,}5^n}{\left(\frac xn\right)^x\left(\frac{n-x}{n}\right)^{n
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="06-mle.html#agrupados">6.7</a>, <a href="09-testes.html#gof">9.7</a>.</p>
 
-<!-- ===================================================== T13 -->
-<h2 id="t13">13. Conceitos (verdadeiro ou falso)</h2>
-<div class="box def"><span class="box-title">Resumo</span>
-<ul>
-<li><b>Espaço de dados × espaço de hipóteses:</b> o tipo da variável (discreta/contínua) é uma coisa; o conjunto de valores possíveis do parâmetro é outra.</li>
-<li><b>MAP</b> maximiza a posterior; <b>MLE</b> maximiza a likelihood. Com prior uniforme, coincidem.</li>
-<li>α menor ⟹ região de rejeição menor ⟹ <b>potência menor</b>.</li>
-<li><b>p-valor</b> = probabilidade, <b>sob $H_0$</b>, de um resultado tão ou mais extremo que o observado. Não é $P(H_0\mid\text{dados})$.</li>
-</ul></div>
-<div class="exercise"><span class="tag">conceitos</span>
-<p><b>Questão 13.</b> Clique em Verdadeiro ou Falso; antes de clicar, justifique em uma frase no papel.</p>
-<div class="vf" data-ans="F"><p><b>1.</b> Se $X\sim\text{Poisson}(\lambda)$ com $\lambda\gt0$ desconhecido, a variável é discreta e o espaço de hipóteses também é discreto.</p><div class="fb">$X$ é discreta (contagens), mas $\lambda$ pode ser qualquer real positivo: o espaço de hipóteses é <b>contínuo</b>.</div></div>
-<div class="vf" data-ans="V"><p><b>2.</b> Com prior Beta$(3,3)$ e 4 sucessos em 6 ensaios, a posterior é Beta$(7,5)$.</p><div class="fb">4 sucessos somam em $a$ e $6-4=2$ fracassos em $b$: Beta$(3+4,\ 3+2)=$ Beta$(7,5)$.</div></div>
-<div class="vf" data-ans="V"><p><b>3.</b> Se a prior de $\theta$ é uniforme no domínio do parâmetro, o MAP e o MLE de $\theta$ são iguais.</p><div class="fb">Posterior ∝ likelihood × constante, então os máximos coincidem.</div></div>
-<div class="vf" data-ans="F"><p><b>4.</b> Diminuir o nível de significância de 5% para 1% aumenta a potência do teste.</p><div class="fb">α menor exige evidência mais forte para rejeitar; a região de rejeição encolhe e a potência <b>cai</b> (β aumenta).</div></div>
-<div class="vf" data-ans="F"><p><b>5.</b> Um p-valor de 0,03 significa que a probabilidade de $H_0$ ser verdadeira é 3%.</p><div class="fb">O p-valor é calculado <b>supondo</b> $H_0$ verdadeira: é $P(\text{dados tão extremos}\mid H_0)$, não $P(H_0\mid\text{dados})$.</div></div>
-<div class="vf" data-ans="F"><p><b>6.</b> Não rejeitar $H_0$ a 5% prova que $H_0$ é verdadeira.</p><div class="fb">Só diz que os dados não trouxeram evidência suficiente contra $H_0$ (pode faltar potência).</div></div>
-</div>
-<p class="kbd-hint">Aprofunde: <a href="04-bayes-continuo.html#espacos">4.10</a>, <a href="05-map-priors.html#map-mle">5.5</a>, <a href="08-nhst.html#erros">8.3</a>, <a href="08-nhst.html#pvalor">8.5</a>.</p>
-
-
-<!-- ===================================================== T14 -->
-<h2 id="t14">14. Fator de Bayes com prior contínua (H₀ pontual × H₁ Uniforme)</h2>
-<div class="box def"><span class="box-title">Resumo</span>
-<ul>
-<li>$H_0$ fixa o parâmetro (ex.: $p=p_0$): $P(D\mid H_0)$ é só a likelihood, $\binom nk p_0^k(1-p_0)^{n-k}$. <b>Sem integral.</b></li>
-<li>$H_1$ deixa o parâmetro incerto, com prior $\pi(p)$: $P(D\mid H_1)=\int_0^1\binom nk p^k(1-p)^{n-k}\,\pi(p)\,dp$ (verossimilhança <b>marginal</b>: média da likelihood pesada pela prior).</li>
-<li>Integral da Beta: $\displaystyle\int_0^1p^m(1-p)^r\,dp=\frac{m!\,r!}{(m+r+1)!}$.</li>
-<li><b>Atalho com prior Uniforme(0,1):</b> $P(D\mid H_1)=\binom nk\frac{k!(n-k)!}{(n+1)!}=\dfrac{1}{n+1}$, para qualquer $k$.</li>
-<li>$B_{01}=\dfrac{P(D\mid H_0)}{P(D\mid H_1)}$; $B_{01}\gt1$ favorece $H_0$. Com priors iguais, $P(H_0\mid D)=\dfrac{B_{01}}{1+B_{01}}$.</li>
-<li>Atenção ao índice: $B_{01}$ é "$H_0$ contra $H_1$" e $B_{10}=1/B_{01}$.</li>
-</ul></div>
-<div class="exercise"><span class="tag">fator de Bayes</span><span class="tag">integral da Beta</span><span class="tag">P2 2025.2 Q3</span>
-<p><b>Questão 14.</b> Um sensor dispara (sucesso) com probabilidade $p$ a cada teste. $H_0$: $p=\frac12$. $H_1$: $p$ desconhecido, com prior Uniforme(0, 1). Em $n=5$ testes houve $k=4$ disparos.</p>
-<p>(a) Calcule $P(D\mid H_0)$. (b) Calcule $P(D\mid H_1)$. (c) Calcule $B_{01}$ e diga qual hipótese os dados favorecem. (d) Com $P(H_0)=P(H_1)=\frac12$, ache $P(H_0\mid D)$.</p>
-<span class="ans" data-label="(a) P(D | H₀)" data-answer="5/32" data-tol="0.001"></span><span class="ans" data-label="(b) P(D | H₁)" data-answer="1/6" data-tol="0.001"></span><span class="ans" data-label="(c) B₀₁" data-answer="15/16" data-tol="0.002"></span><span class="ans" data-label="(d) P(H₀ | D)" data-answer="15/31" data-tol="0.002"></span>
-<details class="sol"><summary>Resolução passo a passo</summary><div>
-<ol class="steps">
-<li><b>(a)</b> $P(D\mid H_0)=\binom54\left(\frac12\right)^4\left(\frac12\right)^1=5\cdot\frac1{32}=\frac5{32}\approx0{,}156$.</li>
-<li><b>(b)</b> $P(D\mid H_1)=\int_0^1\binom54p^4(1-p)\cdot1\,dp=5\cdot\frac{4!\,1!}{6!}=5\cdot\frac{24}{720}=\frac16\approx0{,}167$. (Pelo atalho: $\frac1{n+1}=\frac16$.)</li>
-<li><b>(c)</b> $B_{01}=\dfrac{5/32}{1/6}=\dfrac{30}{32}=\dfrac{15}{16}\approx0{,}94$. Menor que 1: os dados favorecem <b>levemente $H_1$</b>, mas a evidência é praticamente nula (fica perto de 1).</li>
-<li><b>(d)</b> Com priors iguais, posterior odds $=B_{01}$: $P(H_0\mid D)=\dfrac{15/16}{1+15/16}=\dfrac{15}{31}\approx0{,}484$.</li>
-</ol>
-<p>Leitura: 4 em 5 parece longe de $\frac12$, mas $H_1$ "espalha" sua aposta por todos os $p$ e paga por isso. A prova de 2025.2 teve exatamente este formato ($p_0=\frac34$, $n=4$, $k=3$).</p>
-</div></details></div>
-<p class="kbd-hint">Aprofunde: <a href="17-testes-bayesianos.html#marginal">17.4</a>, <a href="17-testes-bayesianos.html#escala">17.2</a>, <a href="04-bayes-continuo.html">§4</a>.</p>
-
-<!-- ===================================================== T15 -->
-<h2 id="t15">15. BF com prior Normal, MAP e decisão com custos (aula de 30/11)</h2>
-<div class="box def"><span class="box-title">Resumo</span>
-<ul>
-<li>Modelo: $Y\mid\theta\sim N(\theta,\sigma^2)$. $H_0:\theta=0$ ⇒ $Y\mid H_0\sim N(0,\sigma^2)$. $H_1:\theta\sim N(0,\tau^2)$ ⇒ $Y=\theta+\varepsilon$, logo <b>$Y\mid H_1\sim N(0,\ \sigma^2+\tau^2)$</b> (variâncias independentes somam).</li>
-<li>Com $\sigma^2=1$: $BF_{10}=\dfrac{1}{\sqrt{1+\tau^2}}\exp\!\Big(\dfrac{y^2}{2}\cdot\dfrac{\tau^2}{1+\tau^2}\Big)$.</li>
-<li>Efeito de $\tau^2$: prior muito vaga ($\tau^2\to\infty$) leva $BF_{10}\to0$; nem sempre "mais vago" diminui o BF (com $y^2\gt1$, o máximo é em $\tau^2=y^2-1$).</li>
-<li>Posterior: $P(H_1\mid y)=\dfrac{BF\,P(H_1)}{P(H_0)+BF\,P(H_1)}$. <b>MAP</b> escolhe $H_1$ só se $BF_{10}\gt\dfrac{P(H_0)}{P(H_1)}$.</li>
-<li><b>Custos:</b> $C_{FA}$ = alarme falso (decidir $H_1$ sendo $H_0$); $C_M$ = deixar passar (decidir $H_0$ sendo $H_1$). Riscos: $R(H_1\mid y)=P(H_0\mid y)\,C_{FA}$ e $R(H_0\mid y)=P(H_1\mid y)\,C_M$; escolha o <b>menor</b>.</li>
-<li>Forma de limiar: decide $H_1$ se $P(H_1\mid y)\gt\dfrac{C_{FA}}{C_{FA}+C_M}$. Custos iguais ⇒ limiar $\frac12$ = MAP.</li>
-</ul></div>
-<div class="exercise"><span class="tag">BF</span><span class="tag">prior Normal</span><span class="tag">custos</span><span class="tag">aula 30/11</span>
-<p><b>Questão 15.</b> Um monitor mede uma leitura normalizada $Y\mid\theta\sim N(\theta,1)$. $H_0$: sistema normal, $\theta=0$. $H_1$: sistema alterado, $\theta\sim N(0,3)$. A priori, $P(H_0)=0{,}8$ e $P(H_1)=0{,}2$. Observou-se $y=2$. (Dado: $e^{1{,}5}\approx4{,}48$.)</p>
-<p>(a) Qual a distribuição de $Y\mid H_1$? (b) Calcule $BF_{10}$. (c) Calcule $P(H_1\mid y)$ e dê a decisão MAP. (d) Se deixar passar uma alteração custa 4 vezes um alarme falso, o sistema deve alertar?</p>
-<span class="ans" data-label="(b) BF₁₀" data-answer="2.24" data-tol="0.02"></span><span class="ans" data-label="(c) P(H₁ | y)" data-answer="0.359" data-tol="0.003"></span><span class="ans" data-label="(d) limiar para P(H₁ | y)" data-answer="0.2" data-tol="0.001"></span>
-<details class="sol"><summary>Resolução passo a passo</summary><div>
-<ol class="steps">
-<li><b>(a)</b> $Y=\theta+\varepsilon$ com $\theta\sim N(0,3)$ e $\varepsilon\sim N(0,1)$ independentes: $Y\mid H_1\sim N(0,4)$.</li>
-<li><b>(b)</b> $BF_{10}=\dfrac{\frac{1}{\sqrt{2\pi\cdot4}}e^{-4/8}}{\frac{1}{\sqrt{2\pi}}e^{-4/2}}=\dfrac12\,e^{-0{,}5+2}=\dfrac12e^{1{,}5}\approx\dfrac{4{,}48}{2}=2{,}24$. (Pela fórmula: $\frac1{\sqrt4}\exp\big(\frac42\cdot\frac34\big)$, mesmo valor.)</li>
-<li><b>(c)</b> Posterior odds $=2{,}24\cdot\frac{0{,}2}{0{,}8}=0{,}56$, logo $P(H_1\mid y)=\frac{0{,}56}{1{,}56}\approx0{,}359$ e $P(H_0\mid y)\approx0{,}641$. <b>MAP: $H_0$</b> (o MAP só escolheria $H_1$ com $BF\gt0{,}8/0{,}2=4$).</li>
-<li><b>(d)</b> Limiar $\frac{C_{FA}}{C_{FA}+4C_{FA}}=\frac15=0{,}2$. Como $0{,}359\gt0{,}2$: <b>alertar</b>. Pelos riscos: alertar custa $0{,}641\,C_{FA}$; não alertar, $0{,}359\cdot4\,C_{FA}=1{,}436\,C_{FA}$.</li>
-</ol>
-<p>Mesmo dado, decisões diferentes: o BF mede só a evidência, o MAP junta a prior, e a regra com custos junta também o preço de cada erro.</p>
-</div></details></div>
-<p class="kbd-hint">Aprofunde: <a href="21-exercicios-teste-hipotese.html">§21</a> (as duas questões da aula, resolvidas, e a calculadora do BF), <a href="17-testes-bayesianos.html#bf-map">17.5</a>.</p>
-
 <!-- ===================================================== T16 -->
-<h2 id="t16">16. GLRT com a Exponencial</h2>
-<div class="box def"><span class="box-title">Resumo</span>
-<ul>
-<li>$L(\lambda)=\prod\lambda e^{-\lambda x_i}=\lambda^ne^{-\lambda n\bar x}$. MLE: $\ell'(\lambda)=\frac n\lambda-n\bar x=0$ ⇒ $\hat\lambda=\frac1{\bar x}$.</li>
-<li>$\Lambda=\dfrac{L(\lambda_0)}{L(1/\bar x)}=\dfrac{\lambda_0^ne^{-\lambda_0n\bar x}}{\bar x^{-n}e^{-n}}=(\lambda_0\bar x)^n\,e^{\,n(1-\lambda_0\bar x)}$.</li>
-<li>Forma para a tabela: $\boxed{-2\ln\Lambda=2n\big[\lambda_0\bar x-1-\ln(\lambda_0\bar x)\big]}\approx\chi^2_1$ sob $H_0$.</li>
-<li>Rejeite se $-2\ln\Lambda\gt3{,}841$ ($\alpha=0{,}05$). p-valor sem calculadora: $P(\chi^2_1\ge c)=2\,P(Z\ge\sqrt c)$, com a tabela Normal.</li>
-<li>Se $\lambda_0\bar x=1$ (dados batem com $H_0$), $\Lambda=1$ e $-2\ln\Lambda=0$.</li>
-</ul></div>
-<div class="exercise"><span class="tag">GLRT</span><span class="tag">Exponencial</span><span class="tag">P2 2025.2 Q2</span>
-<p><b>Questão 16.</b> Os tempos (em s) entre requisições a um servidor são modelados por Exponencial($\lambda$). Teste $H_0:\lambda=1$ contra $H_1:\lambda\ne1$ com o GLRT. (Use $\ln2\approx0{,}693$.)</p>
-<p>(a) Escreva $\Lambda$ em função de $n$ e $\bar x$. (b) Com $n=8$ tempos de média $\bar x=2$ s, decida para $\alpha=0{,}05$. (c) Calcule o p-valor.</p>
-<span class="ans" data-label="(b) −2 ln Λ" data-answer="4.91" data-tol="0.02"></span><span class="ans" data-label="(c) p-valor" data-answer="0.027" data-tol="0.002"></span>
-<details class="sol"><summary>Resolução passo a passo</summary><div>
-<ol class="steps">
-<li><b>(a)</b> Com $\lambda_0=1$: $\Lambda=\bar x^{\,n}e^{\,n(1-\bar x)}$.</li>
-<li><b>(b)</b> $\lambda_0\bar x=2$: $-2\ln\Lambda=2\cdot8\,[2-1-\ln2]=16\cdot0{,}307\approx4{,}91$. Como $4{,}91\gt3{,}841$: <b>rejeita $H_0$</b>.</li>
-<li><b>(c)</b> $\sqrt{4{,}91}\approx2{,}22$; da tabela, $\Phi(2{,}22)=0{,}9868$. p-valor $=2(1-0{,}9868)\approx0{,}027\lt0{,}05$, coerente com (b).</li>
-</ol>
-<p>Compare com a réplica da P2 ($\lambda_0\bar x=2$ também, mas $n=5$): lá deu $3{,}07$ e <b>não</b> rejeitou. Mesma discrepância, mais dados ⇒ mais evidência (a estatística cresce com $n$).</p>
-</div></details></div>
-<p class="kbd-hint">Aprofunde: <a href="10-razao-verossimilhanca.html#receita">10.4</a>, <a href="10-razao-verossimilhanca.html#wilks">10.3</a>; a versão Binomial está no <a href="#t11">tópico 11</a>.</p>
-
-<!-- ===================================================== T17 -->
-<h2 id="t17">17. Regressão linear: interpretar b₁ e as hipóteses do modelo</h2>
+<h2 id="t16">16. Regressão linear: interpretar b₁ e as hipóteses do modelo</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <ul>
 <li>Modelo: $Y=\beta_0+\beta_1X+\varepsilon$; reta ajustada $\hat y=b_0+b_1x$ (mínimos quadrados: $b_1=\frac{S_{xy}}{S_{xx}}$, $b_0=\bar y-b_1\bar x$).</li>
@@ -482,7 +461,7 @@ $$\Lambda(x)=\frac{0{,}5^n}{\left(\frac xn\right)^x\left(\frac{n-x}{n}\right)^{n
 <li>Regressão mostra associação, não causalidade; prever fora da faixa dos $x$ observados (extrapolar) é arriscado.</li>
 </ul></div>
 <div class="exercise"><span class="tag">regressão linear</span><span class="tag">P2 2025.2 Q4</span>
-<p><b>Questão 17.</b> Um modelo prevê o tempo de compilação $Y$ (em s) de um projeto a partir do número $X$ de arquivos modificados: $\hat y=12+0{,}8x$.</p>
+<p><b>Questão 16.</b> Um modelo prevê o tempo de compilação $Y$ (em s) de um projeto a partir do número $X$ de arquivos modificados: $\hat y=12+0{,}8x$.</p>
 <p>(a) Interprete $b_1$ e $b_0$ neste problema. (b) Qual o tempo previsto com 25 arquivos modificados? (c) Cite e explique duas hipóteses do modelo de regressão linear.</p>
 <span class="ans" data-label="(b) tempo previsto (s)" data-answer="32" data-tol="0.01"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
@@ -494,8 +473,8 @@ $$\Lambda(x)=\frac{0{,}5^n}{\left(\frac xn\right)^x\left(\frac{n-x}{n}\right)^{n
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="18-regressao.html#modelo">18.1</a>, <a href="18-regressao.html#mq">18.2</a>, <a href="18-regressao.html#armadilhas">18.11</a>.</p>
 
-<!-- ===================================================== T18 -->
-<h2 id="t18">18. Regressão logística</h2>
+<!-- ===================================================== T17 -->
+<h2 id="t17">17. Regressão logística</h2>
 <div class="box def"><span class="box-title">Resumo</span>
 <ul>
 <li>Resposta <b>binária</b> $Y\in\{0,1\}$. Modela $p(x)=P(Y=1\mid x)=\dfrac{1}{1+e^{-(b_0+b_1x)}}$ (sigmoide): sempre entre 0 e 1.</li>
@@ -505,7 +484,7 @@ $$\Lambda(x)=\frac{0{,}5^n}{\left(\frac xn\right)^x\left(\frac{n-x}{n}\right)^{n
 <li>Coeficientes estimados por <b>máxima verossimilhança</b> (numericamente), não por mínimos quadrados. Não exige erros normais nem homocedasticidade.</li>
 </ul></div>
 <div class="exercise"><span class="tag">regressão logística</span><span class="tag">P2 2025.2 Q5</span>
-<p><b>Questão 18.</b> Um modelo prevê se um login é um ataque ($Y=1$) a partir do número $x$ de tentativas falhas anteriores: $\ln\frac{p}{1-p}=-3+0{,}6x$. (Dados: $e^{3}\approx20{,}1$, $e^{-1{,}2}\approx0{,}30$, $e^{0{,}6}\approx1{,}82$.)</p>
+<p><b>Questão 17.</b> Um modelo prevê se um login é um ataque ($Y=1$) a partir do número $x$ de tentativas falhas anteriores: $\ln\frac{p}{1-p}=-3+0{,}6x$. (Dados: $e^{3}\approx20{,}1$, $e^{-1{,}2}\approx0{,}30$, $e^{0{,}6}\approx1{,}82$.)</p>
 <p>(a) Com quantas tentativas falhas a probabilidade prevista de ataque é 0,5? (b) Qual a probabilidade prevista com $x=0$? E com $x=7$? (c) O que acontece com as odds de ataque a cada tentativa falha a mais? (d) Verdadeiro ou falso: "cada tentativa a mais soma 0,6 à probabilidade de ataque".</p>
 <span class="ans" data-label="(a) x" data-answer="5" data-tol="0.01"></span><span class="ans" data-label="(b) p com x = 0" data-answer="0.047" data-tol="0.002"></span><span class="ans" data-label="(b) p com x = 7" data-answer="0.77" data-tol="0.005"></span><span class="ans" data-label="(c) fator das odds" data-answer="1.82" data-tol="0.01"></span>
 <details class="sol"><summary>Resolução passo a passo</summary><div>
@@ -518,5 +497,25 @@ $$\Lambda(x)=\frac{0{,}5^n}{\left(\frac xn\right)^x\left(\frac{n-x}{n}\right)^{n
 </div></details></div>
 <p class="kbd-hint">Aprofunde: <a href="18-regressao.html#logistica">18.10</a>.</p>
 
+<!-- ===================================================== T18 -->
+<h2 id="t18">18. Conceitos (verdadeiro ou falso)</h2>
+<div class="box def"><span class="box-title">Resumo</span>
+<ul>
+<li><b>Espaço de dados × espaço de hipóteses:</b> o tipo da variável (discreta/contínua) é uma coisa; o conjunto de valores possíveis do parâmetro é outra.</li>
+<li><b>MAP</b> maximiza a posterior; <b>MLE</b> maximiza a likelihood. Com prior uniforme, coincidem.</li>
+<li>α menor ⟹ região de rejeição menor ⟹ <b>potência menor</b>.</li>
+<li><b>p-valor</b> = probabilidade, <b>sob $H_0$</b>, de um resultado tão ou mais extremo que o observado. Não é $P(H_0\mid\text{dados})$.</li>
+</ul></div>
+<div class="exercise"><span class="tag">conceitos</span>
+<p><b>Questão 18.</b> Clique em Verdadeiro ou Falso; antes de clicar, justifique em uma frase no papel.</p>
+<div class="vf" data-ans="F"><p><b>1.</b> Se $X\sim\text{Poisson}(\lambda)$ com $\lambda\gt0$ desconhecido, a variável é discreta e o espaço de hipóteses também é discreto.</p><div class="fb">$X$ é discreta (contagens), mas $\lambda$ pode ser qualquer real positivo: o espaço de hipóteses é <b>contínuo</b>.</div></div>
+<div class="vf" data-ans="V"><p><b>2.</b> Com prior Beta$(3,3)$ e 4 sucessos em 6 ensaios, a posterior é Beta$(7,5)$.</p><div class="fb">4 sucessos somam em $a$ e $6-4=2$ fracassos em $b$: Beta$(3+4,\ 3+2)=$ Beta$(7,5)$.</div></div>
+<div class="vf" data-ans="V"><p><b>3.</b> Se a prior de $\theta$ é uniforme no domínio do parâmetro, o MAP e o MLE de $\theta$ são iguais.</p><div class="fb">Posterior ∝ likelihood × constante, então os máximos coincidem.</div></div>
+<div class="vf" data-ans="F"><p><b>4.</b> Diminuir o nível de significância de 5% para 1% aumenta a potência do teste.</p><div class="fb">α menor exige evidência mais forte para rejeitar; a região de rejeição encolhe e a potência <b>cai</b> (β aumenta).</div></div>
+<div class="vf" data-ans="F"><p><b>5.</b> Um p-valor de 0,03 significa que a probabilidade de $H_0$ ser verdadeira é 3%.</p><div class="fb">O p-valor é calculado <b>supondo</b> $H_0$ verdadeira: é $P(\text{dados tão extremos}\mid H_0)$, não $P(H_0\mid\text{dados})$.</div></div>
+<div class="vf" data-ans="F"><p><b>6.</b> Não rejeitar $H_0$ a 5% prova que $H_0$ é verdadeira.</p><div class="fb">Só diz que os dados não trouxeram evidência suficiente contra $H_0$ (pode faltar potência).</div></div>
+</div>
+<p class="kbd-hint">Aprofunde: <a href="04-bayes-continuo.html#espacos">4.10</a>, <a href="05-map-priors.html#map-mle">5.5</a>, <a href="08-nhst.html#erros">8.3</a>, <a href="08-nhst.html#pvalor">8.5</a>.</p>
+
 <div class="box tip"><span class="box-title">O que cai na P2 (provas antigas)</span>
-<p>A P2 de 2025.2 (lembrada pelos alunos) teve: <b>Q1</b> tabela bayesiana com dados, prior e posterior predictive e MAP (<a href="#t1">tópico 1</a>); <b>Q2</b> GLRT com Exponencial (<a href="#t16">16</a>; versão Binomial no <a href="#t11">11</a>); <b>Q3</b> fator de Bayes com $H_0$ pontual e $H_1$ Uniforme (<a href="#t14">14</a>); <b>Q4</b> regressão linear, interpretar $b_1$ e duas hipóteses (<a href="#t17">17</a>); <b>Q5</b> regressão logística, múltipla escolha (<a href="#t18">18</a>). A matéria das Listas 4 e 5 e da aula de 30/11 está nos tópicos 5, 7–9, 12 e <a href="#t15">15</a>. Para aprofundar: seções <a href="17-testes-bayesianos.html">17</a>, <a href="18-regressao.html">18</a>, <a href="21-exercicios-teste-hipotese.html">21</a>, <a href="22-lista4-resolvida.html">22</a> e <a href="23-lista5-resolvida.html">23</a>.</p></div>
+<p>A P2 de 2025.2 (lembrada pelos alunos) teve: <b>Q1</b> tabela bayesiana com dados, prior e posterior predictive e MAP (<a href="#t1">tópico 1</a>); <b>Q2</b> GLRT com Exponencial (<a href="#t14">14</a>; versão Binomial no <a href="#t13">13</a>); <b>Q3</b> fator de Bayes com $H_0$ pontual e $H_1$ Uniforme (<a href="#t6">6</a>); <b>Q4</b> regressão linear, interpretar $b_1$ e duas hipóteses (<a href="#t16">16</a>); <b>Q5</b> regressão logística, múltipla escolha (<a href="#t17">17</a>). A matéria das Listas 4 e 5 e da aula de 30/11 está nos tópicos 5, 7, 9–11, 15. Para aprofundar: seções <a href="17-testes-bayesianos.html">17</a>, <a href="18-regressao.html">18</a>, <a href="21-exercicios-teste-hipotese.html">21</a>, <a href="22-lista4-resolvida.html">22</a> e <a href="23-lista5-resolvida.html">23</a>.</p></div>
