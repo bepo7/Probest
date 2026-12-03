@@ -301,7 +301,8 @@ $$a=\frac1{\sigma_0^2},\quad b=\frac{n}{\sigma^2},\quad \mu_{\text{post}}=\frac{
 <li>Estatística: $Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)$ sob $H_0$.</li>
 <li>Unilateral à direita, nível $\alpha$: rejeite se $\bar x\gt\mu_0+z_\alpha\frac{\sigma}{\sqrt n}$ (o <b>limiar</b>).</li>
 <li><b>Potência</b> em $\mu_1$: $P(\bar X\gt\text{limiar}\mid\mu=\mu_1)$ (agora a normal está centrada em $\mu_1$).</li>
-<li>$n$ para potência $1-\beta$: $\frac{\mu_1-\mu_0}{\sigma/\sqrt n}\ge z_\alpha+z_\beta$.</li>
+<li><b>Unilateral à esquerda</b> ($H_1:\mu\lt\mu_0$): rejeite se $\bar x\lt\mu_0-z_\alpha\frac{\sigma}{\sqrt n}$; potência em $\mu_1\lt\mu_0$: $P(\bar X\lt\text{limiar}\mid\mu=\mu_1)$. A região de rejeição fica do lado para onde $H_1$ aponta.</li>
+<li>$n$ para potência $1-\beta$ (unilateral, qualquer lado): $\frac{|\mu_1-\mu_0|}{\sigma/\sqrt n}\ge z_\alpha+z_\beta$, ou seja, $n\ge\Big(\frac{(z_\alpha+z_\beta)\,\sigma}{\mu_1-\mu_0}\Big)^2$.</li>
 <li>p-valor: $P(Z\ge z_{\text{obs}}\mid H_0)$ (à esquerda: $\Phi(z_{\text{obs}})$; bilateral: $2[1-\Phi(|z_{\text{obs}}|)]$).</li>
 <li><b>Bilateral</b>: rejeite se $|Z|\gt z_{\alpha/2}$; $\beta(\mu)=\Phi(z_{\alpha/2}-\delta)-\Phi(-z_{\alpha/2}-\delta)$, com $\delta=\frac{\mu-\mu_0}{\sigma/\sqrt n}$.</li>
 <li><b>σ desconhecido</b>: troque σ por $s$; dados normais e $n$ pequeno ⇒ $T=\frac{\bar X-\mu_0}{s/\sqrt n}\sim t_{n-1}$; $n$ grande ⇒ continua $z$. Se o enunciado <b>dá</b> σ, use σ e $z$.</li>
